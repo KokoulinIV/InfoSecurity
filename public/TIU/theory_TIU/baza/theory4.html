@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 4: Физическая безопасность | Основы кибербезопасности</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Специальные стили для данной лекции */
+        .physical-icon {
+            color: #00eaff;
+            margin-right: 8px;
+        }
+        .threat-card {
+            background: rgba(255, 85, 85, 0.15);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            position: relative;
+        }
+        .threat-card::before {
+            content: "⚠";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #ff5555;
+            color: #161a1f;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .measure-card {
+            background: rgba(0, 255, 136, 0.12);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .measure-card h4 {
+            color: #00ff88;
+            margin-top: 0;
+        }
+        .security-layers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .layer {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            background: rgba(0, 234, 255, 0.1);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 234, 255, 0.2);
+        }
+        .layer-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #00eaff;
+        }
+        .access-icon {
+            color: #ae81ff;
+            margin-right: 10px;
+        }
+        .access-control {
+            background: rgba(174, 129, 255, 0.12);
+            border: 1px solid rgba(174, 129, 255, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .protection-diagram {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            position: relative;
+        }
+        .protection-ring {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: rgba(22, 26, 31, 0.9);
+            border: 2px solid #00eaff;
+            box-shadow: 0 0 20px rgba(0, 234, 255, 0.3);
+        }
+        .ring-item {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 234, 255, 0.15);
+            border: 1px solid rgba(0, 234, 255, 0.3);
+            font-size: 1.5rem;
+        }
+        .ring-center {
+            width: 100px;
+            height: 100px;
+            background: rgba(174, 129, 255, 0.2);
+            border: 2px solid #ae81ff;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+        .responsibility-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00eaff, #ae81ff);
+            color: #161a1f;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 4: Физическая безопасность</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Физическая безопасность: Фундамент защиты информации</h3>
+                    <p>Как физические меры защиты дополняют цифровую безопасность</p>
+                </div>
+                
+                <p><i class="fas fa-shield-alt physical-icon"></i> Кибербезопасность начинается не только с цифровых барьеров, но и с физических. <span class="term">Физическая безопасность</span> – это совокупность мер, направленных на предотвращение несанкционированного доступа к оборудованию, носителям информации и защищаемым помещениям.</p>
+                
+                <div class="regulation-highlight">
+                    <h3><i class="fas fa-gavel"></i> Нормативная база:</h3>
+                    <ul>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">ФЗ-152 "О персональных данных" (ст. 19)</span>: Требует физической защиты помещений и носителей</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">Приказы ФСТЭК России</span>: Требования к защите информации в ГИС и СЗИ</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">ГОСТ Р ИСО/МЭК 27001-2022</span>: Раздел A.11 "Физическая безопасность"</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">Локальные акты организации</span>: Политика физической безопасности, Регламент доступа в помещения</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-block">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Важность физической безопасности</h3>
+                    <p>Недооценка физической защиты может свести на нет все технические меры ИБ. Самые совершенные системы шифрования бесполезны, если злоумышленник может физически украсть сервер или ноутбук с данными.</p>
+                </div>
+                
+                <h3>Основные угрозы физической безопасности</h3>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-door-open access-icon"></i> Несанкционированный доступ в помещения</h4>
+                    <p>Проникновение посторонних лиц в серверные, архивы, офисы с конфиденциальной информацией.</p>
+                    <div class="scenario-block">
+                        <p><i class="fas fa-user-secret"></i> Пример: <span class="term">"Хвостинг" (tailgating)</span> – когда посторонний проходит следом за сотрудником через турникет или дверь с контролем доступа, не предъявляя свой пропуск.</p>
+                    </div>
+                </div>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-laptop access-icon"></i> Кража оборудования</h4>
+                    <p>Ноутбуков, серверов, мобильных устройств, внешних носителей, содержащих критически важные или персональные данные.</p>
+                    <p class="warning">Нарушает ст. 13.14 КоАП РФ и ст. 183 УК РФ, а также требования ФЗ-152.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-hammer access-icon"></i> Вандализм или диверсия</h4>
+                    <p>Преднамеренное повреждение оборудования, серверов, сетевой инфраструктуры.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-eye access-icon"></i> Подглядывание (Shoulder Surfing)</h4>
+                    <p>Считывание конфиденциальной информации (пароли, документы) с экрана сотрудника посторонним лицом.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-file access-icon"></i> Кража или копирование документов</h4>
+                    <p>Физических носителей с конфиденциальной информацией, оставленных без присмотра.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-usb access-icon"></i> Подключение вредоносных устройств</h4>
+                    <p>Использование оставленных без присмотра рабочих мест для подключения флешек с вредоносным ПО.</p>
+                </div>
+                
+                <h3>Ключевые принципы и меры физической безопасности</h3>
+                
+                <div class="protection-diagram">
+                    <div class="protection-ring">
+                        <div class="ring-center">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Ценные активы</span>
+                        </div>
+                        <div class="ring-item" style="top: 20px; left: 90px;">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="ring-item" style="top: 90px; left: 20px;">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="ring-item" style="top: 90px; right: 20px;">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="ring-item" style="bottom: 20px; left: 90px;">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="measure-card">
+                    <h4><i class="fas fa-id-card rule-icon"></i> 1. Контроль доступа</h4>
+                    <div class="access-control">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Используйте пропускную систему (пропуска, карты доступа, биометрия) для всех защищаемых зон</li>
+                            <li><i class="fas fa-check-circle"></i> Строго соблюдайте зонирование доступа</li>
+                            <li><i class="fas fa-ban"></i> НЕ допускайте "хвостинг"! Всегда убеждайтесь, что дверь закрылась за вами</li>
+                            <li><i class="fas fa-check-circle"></i> Немедленно сообщайте о потерянных или украденных пропусках</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="measure-card">
+                    <h4><i class="fas fa-desktop rule-icon"></i> 2. Защита рабочих мест</h4>
+                    <ul>
+                        <li><i class="fas fa-lock"></i> <span class="term">Правило чистого рабочего стола</span>: Всегда блокируйте компьютер (Win+L), уходя с рабочего места</li>
+                        <li><i class="fas fa-file-alt"></i> Убирайте конфиденциальные документы в запираемые ящики</li>
+                        <li><i class="fas fa-eye-slash"></i> Используйте фильтры конфиденциальности (privacy screen) для мониторов</li>
+                        <li><i class="fas fa-sticky-note"></i> Никогда не оставляйте пароли на стикерах на видных местах</li>
+                    </ul>
+                </div>
+                
+                <div class="measure-card">
+                    <h4><i class="fas fa-laptop rule-icon"></i> 3. Защита мобильных устройств и носителей</h4>
+                    <ul>
+                        <li><i class="fas fa-lock"></i> Не оставляйте ноутбуки и смартфоны без присмотра в общественных местах</li>
+                        <li><i class="fas fa-key"></i> Используйте замки безопасности для ноутбуков при работе вне офиса</li>
+                        <li><i class="fas fa-database"></i> Храните съёмные носители с конфиденциальной информацией в сейфах</li>
+                        <li><i class="fas fa-trash"></i> Уничтожайте ненужные носители в соответствии с корпоративными правилами</li>
+                    </ul>
+                </div>
+                
+                <div class="security-layers">
+                    <div class="layer">
+                        <div class="layer-icon"><i class="fas fa-user-shield"></i></div>
+                        <h4>Бдительность</h4>
+                        <p>Внимательность к незнакомым лицам в рабочих зонах</p>
+                    </div>
+                    
+                    <div class="layer">
+                        <div class="layer-icon"><i class="fas fa-bullhorn"></i></div>
+                        <h4>Отчётность</h4>
+                        <p>Немедленное сообщение о подозрительных событиях</p>
+                    </div>
+                    
+                    <div class="layer">
+                        <div class="layer-icon"><i class="fas fa-file-shredder"></i></div>
+                        <h4>Уничтожение</h4>
+                        <p>Безопасное уничтожение конфиденциальных документов</p>
+                    </div>
+                    
+                    <div class="layer">
+                        <div class="layer-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4>Обучение</h4>
+                        <p>Постоянное повышение осведомленности сотрудников</p>
+                    </div>
+                </div>
+                
+                <div class="measure-card">
+                    <h4><i class="fas fa-file-shredder rule-icon"></i> 5. Уничтожение информации</h4>
+                    <p>Убедитесь, что конфиденциальные документы и носители уничтожаются безопасно:</p>
+                    <ul>
+                        <li><i class="fas fa-cut"></i> Шредеры с высоким уровнем секретности</li>
+                        <li><i class="fas fa-industry"></i> Сертифицированные службы утилизации</li>
+                        <li><i class="fas fa-ban"></i> Никогда не выбрасывайте конфиденциальные документы в обычный мусор</li>
+                    </ul>
+                    <p class="emphasis">Это прямое требование ФЗ-152 для ПДн.</p>
+                </div>
+                
+                <div class="responsibility-block">
+                    <h3><i class="fas fa-users"></i> Ответственность сотрудников</h3>
+                    <p><span class="responsibility-badge">Каждый сотрудник несет личную ответственность</span></p>
+                    <p>Соблюдение правил физической безопасности - часть общей политики ИБ компании. Технические средства бесполезны, если злоумышленник может физически добраться до сервера или украсть ноутбук с данными.</p>
+                    <p class="term">Физическая безопасность – фундамент всей системы защиты информации</p>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Физическая безопасность без цифровой — как замок на двери с открытым окном</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/baza/test4.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory3.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory5.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

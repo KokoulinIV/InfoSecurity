@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест №3: Безопасная работа с удалённым доступом</title>
+  <link rel="stylesheet" href="style_test_test.css">
+</head>
+<body>
+  <nav class="navigation">
+    <ul>
+      <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+      <li><a href="../../theory/theory0.html"><i class="icon-book"></i>Теория</a></li>
+      <li><a href="../test0.html"><i class="icon-test"></i>Тесты</a></li>
+  </ul>
+  <a href="../../theory/baza\theory3.html" class="back-to-lecture">← Вернуться к лекции</a>
+</nav>
+  <div class="test-container">
+    <h1>Тест №3: Безопасная работа с удалённым доступом</h1>
+    <p>Инструкция: Выберите один или несколько правильных ответов.</p>
+
+    <div class="question" id="q1">
+      <h3>1. Какой метод аутентификации является ОБЯЗАТЕЛЬНЫМ для безопасного удалённого доступа к корпоративным ресурсам согласно современным стандартам и требованиям ФСТЭК?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q1" value="a"> Только логин и сложный пароль</label></li>
+        <li><label><input type="radio" name="q1" value="b"> Многофакторная аутентификация (MFA)</label></li>
+        <li><label><input type="radio" name="q1" value="c"> Секретный вопрос (например, девичья фамилия матери)</label></li>
+        <li><label><input type="radio" name="q1" value="d"> Автоматический вход с запоминанием пароля</label></li>
+      </ul>
+      <div class="explanation" id="exp-q1"></div>
+    </div>
+
+    <div class="question" id="q2">
+      <h3>2. Вы работаете из кафе. Как безопаснее всего подключиться к корпоративной сети?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q2" value="a"> Через открытый Wi-Fi кафе без пароля, так быстрее</label></li>
+        <li><label><input type="radio" name="q2" value="b"> Через мобильный интернет (3G/4G/5G) своего телефона без VPN</label></li>
+        <li><label><input type="radio" name="q2" value="c"> Через Wi-Fi кафе, но с ОБЯЗАТЕЛЬНЫМ предварительным включением корпоративного VPN</label></li>
+        <li><label><input type="radio" name="q2" value="d"> Использовать личный TeamViewer для доступа к рабочему компьютеру в офисе</label></li>
+      </ul>
+      <div class="explanation" id="exp-q2"></div>
+    </div>
+
+    <div class="question" id="q3">
+      <h3>3. Какое требование к устройству сотрудника является КРИТИЧЕСКИ важным для безопасного удалённого доступа? (Выберите несколько)</h3>
+      <ul class="options">
+        <li><label><input type="checkbox" name="q3" value="a"> Наличие игровых приложений</label></li>
+        <li><label><input type="checkbox" name="q3" value="b"> Последняя версия операционной системы со всеми обновлениями безопасности</label></li>
+        <li><label><input type="checkbox" name="q3" value="c"> Антивирусное ПО с актуальными базами сигнатур</label></li>
+        <li><label><input type="checkbox" name="q3" value="d"> Установленная пиратская версия Windows</label></li>
+      </ul>
+      <div class="explanation" id="exp-q3"></div>
+    </div>
+
+    <div class="question" id="q4">
+      <h3>4. Какой российский закон напрямую обязывает обеспечивать защиту персональных данных при их передаче по каналам удалённого доступа?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q4" value="a"> ФЗ-149 "Об информации..."</label></li>
+        <li><label><input type="radio" name="q4" value="b"> ФЗ-152 "О персональных данных"</label></li>
+        <li><label><input type="radio" name="q4" value="c"> КоАП РФ (Кодекс об административных правонарушениях)</label></li>
+        <li><label><input type="radio" name="q4" value="d"> Уголовный кодекс РФ</label></li>
+      </ul>
+      <div class="explanation" id="exp-q4"></div>
+    </div>
+
+    <div class="question" id="q5">
+      <h3>5. Почему сохранение конфиденциальных корпоративных файлов (особенно с ПДн) на домашний компьютер сотрудника, используемый для удалённого доступа, считается нарушением?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q5" value="a"> Домашний компьютер медленнее</label></li>
+        <li><label><input type="radio" name="q5" value="b"> Это нарушает принцип минимальных привилегий</label></li>
+        <li><label><input type="radio" name="q5" value="c"> Домашний компьютер обычно не соответствует требованиям защиты информации компании и может быть скомпрометирован, что ведёт к утечке</label></li>
+        <li><label><input type="radio" name="q5" value="d"> Это требует много места на диске</label></li>
+      </ul>
+      <div class="explanation" id="exp-q5"></div>
+    </div>
+
+    <div class="question" id="q6">
+      <h3>6. Что необходимо сделать НЕМЕДЛЕННО при потере ноутбука, который использовался для удалённого доступа к корпоративной сети?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q6" value="a"> Купить новый ноутбук</label></li>
+        <li><label><input type="radio" name="q6" value="b"> Надеяться, что его вернут</label></li>
+        <li><label><input type="radio" name="q6" value="c"> Немедленно сообщить в ИБ-отдел для блокировки учётной записи и сессий</label></li>
+        <li><label><input type="radio" name="q6" value="d"> Сменить пароль от личной почты</label></li>
+      </ul>
+      <div class="explanation" id="exp-q6"></div>
+    </div>
+
+    <div class="question" id="q7">
+      <h3>7. Какое действие НЕ разрешено при использовании корпоративных средств удалённого доступа (VPN/VDI) без явного согласования с ИБ?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q7" value="a"> Использование утверждённого VPN-клиента</label></li>
+        <li><label><input type="radio" name="q7" value="b"> Подключение к корпоративному VDI</label></li>
+        <li><label><input type="radio" name="q7" value="c"> Установка и использование сторонних программ типа AnyDesk/TeamViewer для доступа к рабочему месту</label></li>
+        <li><label><input type="radio" name="q7" value="d"> Аутентификация с помощью MFA</label></li>
+      </ul>
+      <div class="explanation" id="exp-q7"></div>
+    </div>
+
+    <div class="question" id="q8">
+      <h3>8. Принцип минимальных привилегий при удалённой работе означает:</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q8" value="a"> Работу под учётной записью администратора для удобства</label></li>
+        <li><label><input type="radio" name="q8" value="b"> Использование самого дешёвого интернет-тарифа</label></li>
+        <li><label><input type="radio" name="q8" value="c"> Работу под учётной записью с ровно теми правами, которые необходимы для выполнения текущих задач</label></li>
+        <li><label><input type="radio" name="q8" value="d"> Минимизацию времени подключения</label></li>
+      </ul>
+      <div class="explanation" id="exp-q8"></div>
+    </div>
+
+    <button class="submit-btn" onclick="checkAnswers()">Проверить ответы</button>
+    <div id="result"></div>
+
+    <button id="retryBtn" onclick="resetTest()">Пройти тест заново</button>
+  </div>
+
+  <script>
+  function checkAnswers() {
+    const answers = {
+      q1: ['b'],
+      q2: ['c'],
+      q3: ['b', 'c'],
+      q4: ['b'],
+      q5: ['c'],
+      q6: ['c'],
+      q7: ['c'],
+      q8: ['c']
+    };
+
+    const explanations = {
+      q1: 'Многофакторная аутентификация (MFA) — обязательный стандарт для удалённого доступа.',
+      q2: 'VPN защищает ваши данные даже в публичных сетях.',
+      q3: 'Для безопасности устройства важны обновления ОС и антивирус с актуальными базами.',
+      q4: 'ФЗ-152 "О персональных данных" регулирует защиту ПДн при удалённом доступе.',
+      q5: 'Домашний ПК не соответствует требованиям защиты и может привести к утечке данных.',
+      q6: 'Сообщите в ИБ-отдел для немедленной блокировки доступа и предотвращения утечек.',
+      q7: 'Использование сторонних программ для удалённого доступа запрещено без согласования с ИБ.',
+      q8: 'Минимальные привилегии — только необходимые права для работы, не больше.'
+    };
+
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    // Сброс подсветки и пояснений
+    document.querySelectorAll('.options li').forEach(li => {
+      li.style.backgroundColor = 'transparent';
+    });
+    document.querySelectorAll('.explanation').forEach(div => {
+      div.textContent = '';
+    });
+
+    for (let key in answers) {
+      const correct = answers[key];
+      const isCheckbox = key === 'q3';
+      const selected = isCheckbox
+        ? Array.from(document.querySelectorAll(`input[name="${key}"]:checked`)).map(i => i.value)
+        : Array.from(document.querySelectorAll(`input[name="${key}"]:checked`)).map(i => i.value);
+      const options = document.querySelectorAll(`#${key} .options li`);
+
+      options.forEach(li => {
+        const input = li.querySelector('input');
+        const isChecked = input.checked;
+        if (correct.includes(input.value)) {
+          li.style.backgroundColor = '#003f2f'; // зелёный для правильного
+        } else if (isChecked) {
+          li.style.backgroundColor = '#3f0000'; // красный для выбранного, но неправильного
+        }
+      });
+
+      // Проверка: все правильные выбраны и ничего лишнего не выбрано
+      if (
+        selected.length === correct.length &&
+        selected.every(val => correct.includes(val))
+      ) {
+        score++;
+      }
+
+      // Пояснение
+      const explanationEl = document.getElementById(`exp-${key}`);
+      explanationEl.textContent = explanations[key];
+      explanationEl.style.marginTop = '10px';
+      explanationEl.style.color = '#8de0d0';
+      explanationEl.style.fontStyle = 'italic';
+    }
+
+    const resultEl = document.getElementById('result');
+    resultEl.textContent = `Ваш результат: ${score} из ${total}`;
+  }
+
+  function resetTest() {
+    // Снимаем выбор
+    document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(input => {
+      input.checked = false;
+    });
+
+    // Удаляем подсветку
+    document.querySelectorAll('.options li').forEach(li => {
+      li.style.backgroundColor = 'transparent';
+    });
+
+    // Очищаем пояснения и результат
+    document.querySelectorAll('.explanation').forEach(div => {
+      div.textContent = '';
+    });
+    document.getElementById('result').textContent = '';
+  }
+  </script>
+</body>
+</html>

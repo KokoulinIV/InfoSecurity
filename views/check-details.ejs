@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ру">
+<head>
+  <meta charset="UTF-8">
+  <title>Статистика проверки</title>
+  <link rel="stylesheet" href="/style_camp.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9fb;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background-color: #f0f0f5;
+      padding: 12px 20px;
+      border-bottom: 1px solid #ccc;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #007acc;
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    h1, h2 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    .email-content {
+      background: #eef1f7;
+      padding: 15px;
+      border-left: 4px solid #007acc;
+      margin-bottom: 30px;
+      border-radius: 5px;
+    }
+    .stats-summary {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      gap: 15px;
+    }
+    .stat-box {
+      flex: 1;
+      background-color: #f3f6fa;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .stat-box h2 {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+    .stat-box.total { border-left: 4px solid #007acc; }
+    .stat-box.clicked { border-left: 4px solid #8fd19e; }
+    .stat-box.not-clicked { border-left: 4px solid #f38181; }
+    .table-block {
+      margin-top: 40px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #e0e0e0;
+      background-color: #fff;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background-color: #f2f5fa;
+      font-weight: bold;
+      color: #555;
+    }
+    tr.success {
+      background-color: #eafaf1;
+    }
+    tr.fail {
+      background-color: #ffeaea;
+    }
+    canvas {
+      margin: 20px auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/admin.html">Админка</a>
+      <a href="/campaigns.html">Проверки</a>
+      <form action="/logout" method="POST" class="logout-form">
+        <a><button type="submit">Выйти</button></a>
+      </form>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="info-card">
+      <%
+  // Преобразуем clicked к булевому типу для корректной фильтрации
+  const statsBool = stats.map(s => ({
+    ...s,
+    clicked: !!s.clicked
+  }));
+  const createdDate = new Date(check.created_at);
+  const options = {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  };
+  const timecreate = createdDate.toLocaleString('ru-RU', options).replace(',', '');
+  const hasRedirect = statsBool.some(s => s.redirect_url && s.redirect_url.trim() !== '');
+%>
+<p><strong>Дата создания:</strong> <%= timecreate %></p>
+<div class="email-content"><%- check.content %></div>
+
+      <div class="stats-summary">
+        <div class="stat-box total">
+          <h2><%= statsBool.length %></h2>
+          <p>Пользователей</p>
+        </div>
+        <% if (hasRedirect) { %>
+        <div class="stat-box not-clicked" style="border-left: 4px solid #8fd19e;">
+          <h2><%= statsBool.filter(s => !s.clicked).length %></h2>
+          <p>Не перешли</p>
+        </div>
+        <div class="stat-box clicked" style="border-left: 4px solid #f38181;">
+          <h2><%= statsBool.filter(s => s.clicked).length %></h2>
+          <p>Перешли</p>
+        </div>
+        <% } %>
+        <div id="downloaded-box-placeholder"></div>
+      </div>
+
+      <% if (hasRedirect) { %>
+      <canvas id="clickChart" width="400" height="200"></canvas>
+      <% } %>
+      <div id="downloads-block"></div>
+    </section>
+    <section class="table-block">
+      <h2>Введённые данные</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Данные</th>
+            <th>Время</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% phishData.forEach(data => { %>
+            <tr>
+              <td><%= data.email %></td>
+              <td><%= JSON.parse(data.input_data).login %> / <%= JSON.parse(data.input_data).password %></td>
+              <td><%= new Date(data.timestamp).toLocaleString() %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+    <% if (hasRedirect) { %>
+    <section class="table-block">
+      <h2>Подробности по переходам</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% statsBool.forEach(stat => { %>
+            <tr class="<%= stat.clicked ? 'fail' : 'success' %>">
+              <td><%= stat.email %></td>
+              <td><%= stat.clicked ? 'Перешёл' : 'Не перешёл' %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+    <% } %>
+  </main>
+
+  <script>
+    window.hasRedirect = <%- JSON.stringify(hasRedirect) %>;
+    window.statsClicked = <%= statsBool.filter(s => s.clicked).length %>;
+    window.statsNotClicked = <%= statsBool.filter(s => !s.clicked).length %>;
+    window.statsRaw = <%- JSON.stringify(statsBool).replace(/</g, '\u003c') %>;
+    console.log('DEBUG stats:', window.statsRaw);
+  </script>
+  <script>
+    (async function() {
+      const checkId = <%= check.id %>;
+      const resp = await fetch(`/api/download-logs/${checkId}`);
+      const logs = await resp.json();
+      const hasDownloads = Array.isArray(logs) && logs.length > 0;
+      // Показываем только нужные блоки
+      if (!window.hasRedirect) {
+        // Скрыть блоки переходов
+        const clickChart = document.getElementById('clickChart');
+        if (clickChart) clickChart.style.display = 'none';
+        const tableBlock = document.querySelector('.table-block');
+        if (tableBlock) tableBlock.style.display = 'none';
+      }
+      if (!hasDownloads) {
+        // Скрыть блок скачиваний
+        const downloadsBlock = document.getElementById('downloads-block');
+        if (downloadsBlock) downloadsBlock.style.display = 'none';
+        // Скрыть "Скачали файлы" в stats-summary
+        const downloadedBox = document.querySelector('.stat-box:not(.total):not(.clicked):not(.not-clicked)');
+        if (downloadedBox) downloadedBox.style.display = 'none';
+      }
+      // Если есть переходы — рисуем диаграмму переходов
+      if (window.hasRedirect) {
+        console.log('Рисую диаграмму переходов', window.statsClicked, window.statsNotClicked, document.getElementById('clickChart'));
+        const ctx = document.getElementById('clickChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Перешли', 'Не перешли'],
+            datasets: [{
+              data: [window.statsClicked, window.statsNotClicked],
+              backgroundColor: ['#f38181', '#8fd19e']
+            }]
+          },
+          options: {
+            plugins: {
+              legend: { position: 'bottom' },
+              title: { display: true, text: 'Диаграмма переходов' }
+            }
+          }
+        });
+      }
+      // Если есть скачивания — рисуем блок скачиваний (оставить существующий код)
+      if (hasDownloads) {
+        const downloadedUsers = new Set(logs.map(log => log.email));
+        const totalUsers = <%= statsBool.length %>;
+        const downloadedCount = downloadedUsers.size;
+        const notDownloadedCount = totalUsers - downloadedCount;
+        // Добавляем окошко "Скачали файлы" в stats-summary
+        const box = document.createElement('div');
+        box.className = 'stat-box';
+        box.style.borderLeft = '4px solid #f38181';
+        box.innerHTML = `<h2>${downloadedCount}</h2><p>Скачали файлы</p>`;
+        const placeholder = document.getElementById('downloaded-box-placeholder');
+        if (placeholder) placeholder.replaceWith(box);
+        // Вставляем блок с диаграммой и таблицей
+        document.getElementById('downloads-block').innerHTML = `
+          <h2>Скачивания файлов</h2>
+          <canvas id="downloadChart" width="400" height="200"></canvas>
+          <h2 style="margin-top:20px;">Подробности по скачиваниям</h2>
+          <table style="margin-top:10px;">
+            <thead><tr><th>Email</th><th>Файл</th><th>Время</th></tr></thead>
+            <tbody>
+              ${logs.map(log => `<tr><td>${log.email}</td><td>${log.original_name || log.filename}</td><td>${new Date(log.downloaded_at).toLocaleString('ru-RU')}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+        // Рисуем диаграмму "Скачали/Не скачали"
+        const ctx2 = document.getElementById('downloadChart').getContext('2d');
+        new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: ['Скачали', 'Не скачали'],
+            datasets: [{
+              data: [downloadedCount, notDownloadedCount],
+              backgroundColor: ['#f38181', '#8fd19e']
+            }]
+          },
+          options: {
+            plugins: {
+              legend: { position: 'bottom' },
+              title: { display: true, text: 'Диаграмма скачиваний файлов' }
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

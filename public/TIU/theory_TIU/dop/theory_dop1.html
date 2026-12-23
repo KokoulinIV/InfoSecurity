@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 1: Умный дом и IoT</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .threats-list li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            list-style: none;
+        }
+        
+        .threats-list li::before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.8rem;
+            color: #ff5555;
+        }
+        
+        .law-icon {
+            color: #00eaff;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .iot-device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .iot-device {
+            text-align: center;
+            background: rgba(0, 234, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .iot-device:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 234, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 234, 255, 0.3);
+        }
+        
+        .iot-device i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ae81ff;
+        }
+        
+        .network-diagram {
+            text-align: center;
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(22, 26, 31, 0.8);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 234, 255, 0.2);
+        }
+        
+        .network-diagram img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.2);
+        }
+        
+        .compliance-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00eaff, #ae81ff);
+            color: #161a1f;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 0 5px;
+            font-size: 0.9rem;
+            box-shadow: 0 0 10px rgba(0, 234, 255, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 1: Умный дом и IoT</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3><i class="fas fa-house-signal"></i> Удобство vs Безопасность: IoT как троянский конь</h3>
+                    <p>Каждое умное устройство - потенциальный шлюз для киберпреступников в вашу сеть</p>
+                </div>
+                
+                <p>Технологии "умного" дома (Smart Home) и Интернета Вещей (IoT) стремительно входят в нашу жизнь, предлагая беспрецедентное удобство и автоматизацию. Умные лампы, розетки, камеры, колонки, холодильники, чайники, системы климата – все это элементы IoT, создающие цифровой комфорт. Однако подключая эти устройства к домашней сети, сотрудник, работающий удаленно, невольно создает новые риски не только для личной безопасности, но и для корпоративной информационной среды.</p>
+                
+                <div class="iot-device-grid">
+                    <div class="iot-device">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>Умные лампы</div>
+                    </div>
+                    <div class="iot-device">
+                        <i class="fas fa-plug"></i>
+                        <div>Розетки</div>
+                    </div>
+                    <div class="iot-device">
+                        <i class="fas fa-camera"></i>
+                        <div>Камеры</div>
+                    </div>
+                    <div class="iot-device">
+                        <i class="fas fa-microphone"></i>
+                        <div>Колонки</div>
+                    </div>
+                    <div class="iot-device">
+                        <i class="fas fa-snowflake"></i>
+                        <div>Холодильники</div>
+                    </div>
+                    <div class="iot-device">
+                        <i class="fas fa-temperature-high"></i>
+                        <div>Климат-системы</div>
+                    </div>
+                </div>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Критическая угроза:</h4>
+                    <p>Слабо защищенное устройство IoT может стать "лазейкой" для злоумышленника, чтобы проникнуть в домашнюю сеть сотрудника и, через нее, получить доступ к <span class="term">корпоративным ресурсам</span>.</p>
+                </div>
+                
+                <h3><i class="fas fa-gavel"></i> Правовое регулирование IoT</h3>
+                
+                <p>Работа с умными устройствами требует особой осторожности и регламентируется:</p>
+                
+                <ul>
+                    <li><i class="fas fa-balance-scale law-icon"></i> <span class="term">Федеральный закон № 152-ФЗ "О персональных данных"</span>:
+                        <ul>
+                            <li>Применим, если IoT-устройство собирает, записывает или обрабатывает данные, позволяющие идентифицировать человека</li>
+                            <li>Сотрудник, использующий такие устройства дома, потенциально становится оператором ПДн</li>
+                            <li>Компания несет риски, если корпоративные ПДн могут быть скомпрометированы через уязвимое домашнее устройство</li>
+                        </ul>
+                    </li>
+                    
+                    <li><i class="fas fa-shield-alt law-icon"></i> <span class="term">Федеральный закон № 187-ФЗ "О безопасности критической информационной инфраструктуры РФ"</span>:
+                        <ul>
+                            <li>Задает общий контекст важности защиты информационных систем</li>
+                        </ul>
+                    </li>
+                    
+                    <li><i class="fas fa-file-contract law-icon"></i> <span class="term">Локальные акты организации</span> (на основе ФСТЭК/ФСБ):
+                        <ul>
+                            <li><span class="emphasis">Инструкция по безопасной удаленной работе (ИБ15-1/2025)</span></li>
+                            <li>Политика информационной безопасности</li>
+                            <li>Политика использования личных устройств (BYOD)</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="compliance-badge">ФЗ-152</div>
+                <div class="compliance-badge">ИБ15-1/2025</div>
+                <div class="compliance-badge">BYOD</div>
+                
+                <h3><i class="fas fa-skull"></i> Основные угрозы безопасности IoT</h3>
+                
+                <ul class="threats-list">
+                    <li>
+                        <span class="term">Слабые учетные данные и отсутствие обновлений</span>: 
+                        Стандартные/простые пароли (admin/1234), устаревшее ПО/прошивки с известными уязвимостями
+                    </li>
+                    <li>
+                        <span class="term">Небезопасные сетевые службы</span>: 
+                        Открытые порты на роутере, нешифрованная передача данных
+                    </li>
+                    <li>
+                        <span class="term">Отсутствие сегментации сети</span>: 
+                        <span class="warning">Главная угроза!</span> Все устройства в одной сети. Взлом уязвимой камеры → доступ к рабочему ноутбуку
+                    </li>
+                    <li>
+                        <span class="term">Сбор и утечка персональных данных</span>: 
+                        Камеры и колонки записывают ПДн с неясными условиями хранения
+                    </li>
+                    <li>
+                        <span class="term">Использование устройств в ботнетах</span>: 
+                        Зараженные устройства для DDoS-атак или рассылки спама
+                    </li>
+                    <li>
+                        <span class="term">Физический доступ к устройству</span>: 
+                        Возможность сбросить настройки или извлечь данные
+                    </li>
+                </ul>
+                
+                <div class="network-diagram">
+                    <h4><i class="fas fa-project-diagram"></i> Риски отсутствия сегментации сети</h4>
+                    <p>Взлом одного IoT-устройства → Доступ ко всей сети → Компрометация рабочего ноутбука</p>
+                    <div style="font-size: 3rem; margin: 20px 0;">
+                        <i class="fas fa-camera" style="color: #ff5555;"></i> 
+                        <i class="fas fa-arrow-right" style="color: #00eaff;"></i> 
+                        <i class="fas fa-network-wired" style="color: #ae81ff;"></i> 
+                        <i class="fas fa-arrow-right" style="color: #00eaff;"></i> 
+                        <i class="fas fa-laptop" style="color: #00ff88;"></i>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-user-shield"></i> Ключевые меры безопасности</h3>
+                
+                <div class="solution-block">
+                    <h4>Стратегия защиты умного дома для удаленных сотрудников</h4>
+                    <ul class="reasons-list">
+                        <li>
+                            <span class="term">Сегментация домашней сети (КРИТИЧНО!)</span>: 
+                            Выделите отдельную сеть (гостевую/VLAN) исключительно для IoT-устройств. 
+                            <span class="emphasis">Главное требование ИБ15-1/2025</span>
+                        </li>
+                        <li>
+                            <span class="term">Смена паролей по умолчанию</span>: 
+                            Установите уникальные сложные пароли для каждого устройства
+                        </li>
+                        <li>
+                            <span class="term">Регулярное обновление</span>: 
+                            Включайте автообновления и регулярно проверяйте сайты производителей
+                        </li>
+                        <li>
+                            <span class="term">Отключение ненужных функций</span>: 
+                            UPnP, удаленный доступ из интернета (если не нужен)
+                        </li>
+                        <li>
+                            <span class="term">Внимание к разрешениям</span>: 
+                            Контролируйте доступ приложений к микрофону, камере, местоположению
+                        </li>
+                        <li>
+                            <span class="term">Физическая безопасность</span>: 
+                            Покупайте устройства проверенных производителей, отключайте неиспользуемые гаджеты
+                        </li>
+                        <li>
+                            <span class="term">Соблюдение корпоративных политик</span>: 
+                            Информируйте ИБ-отдел о IoT-устройствах, используйте корпоративный VPN, 
+                            <span class="warning">запрет на корпоративные данные на личных IoT</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3><i class="fas fa-lightbulb"></i> Важные напоминания</h3>
+                    <p>Удобство "умного" дома не должно идти вразрез с безопасностью компании. Устройства IoT – потенциально слабые звенья в цепи защиты.</p>
+                    
+                    <p class="emphasis">Сегментация сети – не рекомендация, а обязательное требование безопасности при удаленной работе.</p>
+                    
+                    <p>Строгое соблюдение правил настройки IoT-устройств, внимательное отношение к приватности и неукоснительное выполнение требований локальных актов компании (ИБ15-1/2025) – это ваша прямая ответственность за защиту корпоративных активов и персональных данных.</p>
+                    
+                    <p class="term" style="text-align: center; font-size: 1.5rem; margin-top: 20px;">Безопасность вашего "умного" дома – часть безопасности компании</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/dop/test_dop1.html" class="test-button">Пройти тест</a> 
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <div style="margin: 0 auto; width: fit-content;">
+                <a href="theory_dop2.html" class="nav-button next-button">Следующая лекция →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

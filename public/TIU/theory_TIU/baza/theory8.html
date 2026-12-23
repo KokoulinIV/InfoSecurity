@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 8: Правила чистого рабочего стола</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Убираем маркеры у всех списков */
+        ul, ol {
+            list-style-type: none !important;
+        }
+        
+        /* Явно задаем цифры для нумерованных списков */
+        ol {
+            list-style-type: decimal !important;
+            padding-left: 30px !important;
+        }
+        
+        .warning-icon {
+            color: #ff5555;
+            margin-right: 8px;
+        }
+        .rule-icon {
+            color: #00ff88;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        .security-rule {
+            background: rgba(0, 234, 255, 0.1);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .security-rule h4 {
+            color: #00eaff;
+            margin-top: 0;
+        }
+        .desk-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            vertical-align: middle;
+            color: #00eaff;
+        }
+        
+        /* Дополнительные отступы для компенсации отсутствия маркеров */
+        .reasons-list li,
+        .attack-list li,
+        .scenario-block li,
+        .reflection-block li,
+        .security-rule li {
+            padding-left: 10px;
+        }
+        
+        /* Специальные стили для нумерованного списка */
+        .reasons-list {
+            counter-reset: item;
+            padding-left: 30px;
+        }
+        .reasons-list li {
+            display: block;
+            margin-bottom: 15px;
+            padding-left: 50px;
+        }
+        .reasons-list li:before {
+            content: counter(item);
+            counter-increment: item;
+            font-weight: bold;
+            color: #00eaff;
+            margin-right: 10px;
+        }
+        
+        /* Новые стили для визуализации */
+        .risk-card {
+            background: rgba(255, 85, 85, 0.1);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .regulation-highlight {
+            background: rgba(174, 129, 255, 0.15);
+            border-left: 4px solid #ae81ff;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .rule-emphasis {
+            text-align: center;
+            padding: 25px;
+            background: rgba(0, 234, 255, 0.15);
+            border: 2px solid #00eaff;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d3f9f8;
+            text-shadow: 0 0 10px rgba(0, 234, 255, 0.5);
+        }
+        
+        .lock-animation {
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 8: Правила чистого рабочего стола</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Чистый стол: Не эстетика, а безопасность</h3>
+                    <p>Как порядок на рабочем месте защищает от утечек и штрафов</p>
+                </div>
+                
+                <p><i class="fas fa-desk desk-icon"></i> "Чистый рабочий стол" — это не просто требование порядка. Это ключевая организационная мера физической безопасности и защиты конфиденциальной информации, напрямую связанная с соблюдением <span class="term">Федерального закона № 152-ФЗ "О персональных данных"</span> и корпоративных политик.</p>
+                
+                <div class="rule-emphasis">
+                    Принцип чистого стола: Когда вы не на месте — на столе не должно быть ничего, что может привести к утечке информации
+                </div>
+                
+                <h3>Почему это критически важно? Риски "грязного" стола</h3>
+                
+                <div class="risk-card">
+                    <h4><i class="fas fa-exclamation-triangle warning-icon"></i> Основные риски:</h4>
+                    <ol class="reasons-list">
+                        <li><span class="term">Несанкционированный физический доступ</span>: Посторонние лица (посетители, уборщики, "хвостинг") могут получить доступ к информации</li>
+                        <li><span class="term">Кража информации</span>: Документы, флешки и ноутбуки — легкая добыча для злоумышленников</li>
+                        <li><span class="term">Подглядывание (Shoulder Surfing)</span>: Проходящие мимо могут увидеть конфиденциальные данные</li>
+                        <li><span class="term">Нарушение ФЗ-152</span>: Оставленные на виду ПДн клиентов — прямое нарушение закона</li>
+                        <li><span class="term">Потеря или повреждение</span>: Документы могут быть случайно выброшены или испорчены</li>
+                    </ol>
+                </div>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-user-secret"></i> Пример нарушения:</h4>
+                    <p>Сотрудник оставил на столе распечатку с персональными данными клиентов. Уборщик сфотографировал её на телефон, данные утекли на "черный рынок". Результат: <span class="warning">штраф от Роскомнадзора и репутационный ущерб</span>.</p>
+                </div>
+                
+                <h3>5 ключевых правил чистого рабочего стола</h3>
+                
+                <div class="solution-block">
+                    <div class="security-rule">
+                        <h4><i class="fas fa-lock lock-animation rule-icon"></i> 1. Всегда блокируйте компьютер</h4>
+                        <ul>
+                            <li>Используйте <span class="term">Win + L</span> (Windows) или <span class="term">Ctrl + Cmd + Q</span> (MacOS)</li>
+                            <li>Даже при отходе на 1 минуту!</li>
+                            <li>Установите автоматическую блокировку через 5-10 минут бездействия</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-file-contract rule-icon"></i> 2. Убирайте физические документы</h4>
+                        <ul>
+                            <li>Конфиденциальные документы — в запираемые ящики</li>
+                            <li>Стремитесь к <span class="term">"правилу пустого стола"</span></li>
+                            <li>Не оставляйте документы на принтере/МФУ</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-usb rule-icon"></i> 3. Защищайте электронные носители</h4>
+                        <ul>
+                            <li>Флешки и диски — в запираемые ящики</li>
+                            <li>Ноутбуки пристегивайте замком Kensington</li>
+                            <li>Никогда не оставляйте технику без присмотра</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-key rule-icon"></i> 4. Никаких записанных паролей</h4>
+                        <ul>
+                            <li>Запрет на пароли на стикерах!</li>
+                            <li>Используйте менеджер паролей</li>
+                            <li>Храните пароли только в защищенных системах</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-desktop rule-icon"></i> 5. Чистота цифрового "стола"</h4>
+                        <ul>
+                            <li>Не храните конфиденциальные файлы на "Рабочем столе" ОС</li>
+                            <li>Используйте защищенные сетевые диски</li>
+                            <li>Регулярно очищайте "Рабочий стол" и "Корзину"</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="regulation-highlight">
+                    <h3><i class="fas fa-gavel"></i> Нормативная база:</h3>
+                    <ul>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">ФЗ-152 "О персональных данных" (ст. 19)</span>: Требует защиты ПДн от неправомерного доступа</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">Корпоративные политики</span>: Политика ИБ и положение о работе с конфиденциальной информацией</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">Аудиты и проверки</span>: Соблюдение правила — стандартный пункт проверок</li>
+                    </ul>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Ответственность сотрудника:</h3>
+                    <p><span class="emphasis">Соблюдение Правила чистого рабочего стола — личная обязанность каждого сотрудника.</span></p>
+                    <p>Это не прихоть ИБ-отдела, а необходимое условие для выполнения требований закона и защиты активов компании, её репутации и данных клиентов.</p>
+                    <p class="term">Ваш порядок = безопасность компании</p>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Оставленный незаблокированным компьютер с документами на столе — это как открытый сейф с деньгами в переполненном торговом центре</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/baza/test8.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory7.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory9.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

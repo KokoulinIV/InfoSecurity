@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Кибербезопасность</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_index.css" />
+</head>
+<body>
+
+  <!-- Плавающая кнопка "Админ" -->
+  <a href="admin.html" class="admin-floating-btn" id="admin-panel" style="display: none;">Админ</a>
+
+  <div class="container">
+    <header>
+      <h1>🛡КИБЕРБЕЗОПАСНОСТЬ🛡</h1>
+      <p class="subtitle">основы цифровой гигиены</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="TIU/glavna.html">Обучение от университета</a>
+        <a href="theory/theory0.html">Общее обучение</a>
+        
+    </nav>
+
+    <main>
+
+      <!-- Карточка приветствия -->
+      <section class="card">
+        <h2 id="welcomeMain">🚀 Добро пожаловать</h2>
+        <p id="welcomeDesc">Этот сайт поможет вам разобраться в основах информационной безопасности.</p>
+      </section>
+
+      <!-- Карточка входа -->
+      <section class="card" id="authCard">
+        <div id="authGuest">
+          <p>Для продолжения выберите действие:</p>
+          <div class="login-actions actions">
+            <a href="login.html" class="btn">Войти</a>
+            <a href="register.html" class="btn secondary">Зарегистрироваться</a>
+          </div>
+        </div>
+
+        <button id="logoutBtn" onclick="logout()" class="btn secondary" style="display:none;">Выйти</button>
+      </section>
+
+      <!-- Плейсхолдер для блока сертификатов -->
+      <section class="card" id="certificatesCard" style="display:none;">
+        <h2>Сертификаты</h2>
+        <div id="certPlaceholder"></div>
+      </section>
+
+      <!-- Отдельная карточка для кнопки выхода (для авторизованных) -->
+      <section class="card" id="logoutCard" style="display:none;">
+        <div style="display:flex;justify-content:center;">
+          <button id="logoutCardBtn" class="btn secondary">Выйти</button>
+        </div>
+      </section>
+
+      <script src="lectures_cert.js"></script>
+      <script>
+        fetch('/me')
+          .then((r) => {
+            if (!r.ok) throw new Error('no auth');
+            return r.json();
+          })
+          .then((data) => {
+            const main = document.getElementById('welcomeMain');
+            if (main) main.innerText = `🚀 Добро пожаловать, ${data.name}!`;
+      
+            const certCard = document.getElementById('certificatesCard');
+            const logoutCard = document.getElementById('logoutCard');
+            const authCard = document.getElementById('authCard');
+            const adminPanel = document.getElementById('admin-panel');
+            const edublock_tiy = document.getElementById('university-btn');
+            const cheat = document.getElementById('cheat');
+      
+            if (certCard) certCard.style.display = '';
+            if (logoutCard) logoutCard.style.display = '';
+            if (authCard) authCard.style.display = 'none';
+            if (cheat) cheat.style.display = 'none';
+            if (adminPanel) adminPanel.style.display = 'none';
+            if (edublock_tiy) edublock_tiy.style.display = 'none';
+      
+            // Проверяем роли
+            if (data.role === 'admin') {
+              // Админ: видит и админку, и обучение
+              adminPanel.style.display = 'block';
+              edublock_tiy.style.display = 'block';
+              cheat.style.display = 'block';
+            } else if (data.role === 'prepod' || data.role === 'student') {
+              // Препод или студент: только обучение
+              edublock_tiy.style.display = 'block';
+            }
+            // Все остальные роли — ничего не видят (ни админку, ни обучение)
+          })
+          .catch(() => {
+            // Гость: не авторизован
+            const guest = document.getElementById('authGuest');
+            const certCard = document.getElementById('certificatesCard');
+            const logoutCard = document.getElementById('logoutCard');
+            const authCard = document.getElementById('authCard');
+            const adminPanel = document.getElementById('admin-panel');
+            const edublock_tiy = document.getElementById('university-btn');
+      
+            if (guest) guest.style.display = '';
+            if (certCard) certCard.style.display = 'none';
+            if (logoutCard) logoutCard.style.display = 'none';
+            if (authCard) authCard.style.display = ''; // можно показать кнопку входа
+            if (adminPanel) adminPanel.style.display = 'none';
+            if (edublock_tiy) edublock_tiy.style.display = 'none';
+            if(cheat) cheat.style.display = 'none'
+      
+            console.log('Пользователь не авторизован (гость)');
+          });
+      
+        function logout() {
+          fetch('/logout').then(() => (window.location.href = '/login.html'));
+        }
+      
+        // Обработчик кнопки выхода
+        const logoutCardBtn = document.getElementById('logoutCardBtn');
+        if (logoutCardBtn) {
+          logoutCardBtn.addEventListener('click', logout);
+        }
+      </script>
+      
+    </main>
+  </div>
+</body>
+</html>

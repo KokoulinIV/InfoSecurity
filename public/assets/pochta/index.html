@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Почта России — Вход</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <div class="left">
+    <h1>ПОЧТА ID</h1>
+    <div class="login-box">
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this)">По коду</div>
+        <div class="tab" onclick="switchTab(this)">По паролю</div>
+      </div>
+      <input type="text" placeholder="Телефон или e-mail">
+      <button class="login-button">Далее</button>
+      <div class="gosuslugi-link">
+        Войти или <a href="#">Зарегистрироваться</a> через Госуслуги
+      </div>
+    </div>
+  </div>
+  <!-- Правая сторона -->
+<div class="right">
+  <div class="bonus-text" id="bonus-text">
+    <!-- Сюда подставляется текст JS-скриптом -->
+  </div>
+  <img id="bonus-image" src="" alt="Bonus Illustration" width="400">
+</div>
+</body>
+</html>

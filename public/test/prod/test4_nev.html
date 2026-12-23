@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Тест: Безопасность разработки (Secure Coding, DevSecOps, тестирование)</title>
+  <link rel="stylesheet" href="style_test_nev.css" />
+</head>
+<body>
+  <nav class="navigation">
+    <ul>
+      <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+      <li><a href="../../theory/theory0.html"><i class="icon-book"></i>Теория</a></li>
+      <li><a href="../test0.html"><i class="icon-test"></i>Тесты</a></li>
+  </ul>
+  <a href="../../theory/prod/theory2_nev.html" class="back-to-lecture">← Вернуться к лекции</a>
+  </nav>
+
+  <div class="test-container">
+    <h1>Тест: Безопасность разработки (Secure Coding, DevSecOps, тестирование)</h1>
+<div class="test-container">
+
+  <div class="question" id="q1">
+    <h3>1. Что из нижеперечисленного лучше всего описывает принцип "наименьших привилегий" (Least Privilege)?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q1" value="a"> Пользователь должен иметь доступ ко всем компонентам системы</label></li>
+      <li><label><input type="radio" name="q1" value="b"> Компонент работает только с минимально необходимыми правами</label></li>
+      <li><label><input type="radio" name="q1" value="c"> Доступ предоставляется только администраторам</label></li>
+      <li><label><input type="radio" name="q1" value="d"> Все пользователи имеют равный уровень доступа</label></li>
+    </ul>
+    <div class="explanation" id="exp-q1"></div>
+  </div>
+
+  <div class="question" id="q2">
+    <h3>2. Какой из методов тестирования безопасности не требует запуска приложения?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q2" value="a"> DAST</label></li>
+      <li><label><input type="radio" name="q2" value="b"> Фаззинг</label></li>
+      <li><label><input type="radio" name="q2" value="c"> SAST</label></li>
+      <li><label><input type="radio" name="q2" value="d"> Тестирование на проникновение</label></li>
+    </ul>
+    <div class="explanation" id="exp-q2"></div>
+  </div>
+
+  <div class="question" id="q3">
+    <h3>3. Какой из вариантов предотвращает SQL-инъекции наиболее эффективно?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q3" value="a"> Логирование ошибок</label></li>
+      <li><label><input type="radio" name="q3" value="b"> Использование регулярных выражений</label></li>
+      <li><label><input type="radio" name="q3" value="c"> Прямой SQL-запрос из строки</label></li>
+      <li><label><input type="radio" name="q3" value="d"> Валидация и параметризация входных данных</label></li>
+    </ul>
+    <div class="explanation" id="exp-q3"></div>
+  </div>
+
+  <div class="question" id="q4">
+    <h3>4. Что из следующего является задачей анализа состава (SCA)?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q4" value="a"> Проверка устойчивости к крашам</label></li>
+      <li><label><input type="radio" name="q4" value="b"> Поиск XSS-уязвимостей в веб-приложении</label></li>
+      <li><label><input type="radio" name="q4" value="c"> Выявление уязвимых зависимостей и библиотек</label></li>
+      <li><label><input type="radio" name="q4" value="d"> Проверка соответствия требованиям ГОСТ</label></li>
+    </ul>
+    <div class="explanation" id="exp-q4"></div>
+  </div>
+
+  <div class="question" id="q5">
+    <h3>5. Что подразумевается под концепцией DevSecOps?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q5" value="a"> Безопасность подключается только после этапа релиза</label></li>
+      <li><label><input type="radio" name="q5" value="b"> Тестирование производится вручную после завершения разработки</label></li>
+      <li><label><input type="radio" name="q5" value="c"> Интеграция безопасности на всех этапах CI/CD</label></li>
+      <li><label><input type="radio" name="q5" value="d"> Использование антивирусов в DevOps-пайплайне</label></li>
+    </ul>
+    <div class="explanation" id="exp-q5"></div>
+  </div>
+
+  <div class="question" id="q6">
+    <h3>6. Какая практика помогает ограничить распространение атаки внутри системы?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q6" value="a"> Установка фреймворков</label></li>
+      <li><label><input type="radio" name="q6" value="b"> Разделение кода на микросервисы</label></li>
+      <li><label><input type="radio" name="q6" value="c"> Изоляция компонентов с помощью контейнеров или SELinux</label></li>
+      <li><label><input type="radio" name="q6" value="d"> Увеличение количества логов</label></li>
+    </ul>
+    <div class="explanation" id="exp-q6"></div>
+  </div>
+
+  <div class="question" id="q7">
+    <h3>7. Почему важно регулярно обновлять зависимости в проекте?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q7" value="a"> Чтобы улучшить читаемость кода</label></li>
+      <li><label><input type="radio" name="q7" value="b"> Чтобы увеличить объём кода</label></li>
+      <li><label><input type="radio" name="q7" value="c"> Чтобы исправлять известные уязвимости в сторонних библиотеках</label></li>
+      <li><label><input type="radio" name="q7" value="d"> Чтобы обновить внешний вид интерфейса</label></li>
+    </ul>
+    <div class="explanation" id="exp-q7"></div>
+  </div>
+
+  <div class="question" id="q8">
+    <h3>8. Что необходимо сделать при обработке ошибок в безопасной системе?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q8" value="a"> Показывать стек вызовов пользователю</label></li>
+      <li><label><input type="radio" name="q8" value="b"> Подробно описывать внутренние ошибки в интерфейсе</label></li>
+      <li><label><input type="radio" name="q8" value="c"> Возвращать пользователю краткое сообщение и логировать подробности для администратора</label></li>
+      <li><label><input type="radio" name="q8" value="d"> Игнорировать ошибки</label></li>
+    </ul>
+    <div class="explanation" id="exp-q8"></div>
+  </div>
+
+  <div class="question" id="q9">
+    <h3>9. Какой инструмент относится к динамическому анализу (DAST)?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q9" value="a"> SonarQube</label></li>
+      <li><label><input type="radio" name="q9" value="b"> OWASP ZAP</label></li>
+      <li><label><input type="radio" name="q9" value="c"> GitHub Dependabot</label></li>
+      <li><label><input type="radio" name="q9" value="d"> Semgrep</label></li>
+    </ul>
+    <div class="explanation" id="exp-q9"></div>
+  </div>
+
+  <div class="question" id="q10">
+    <h3>10. Что означает “shift-left” подход в контексте безопасности?</h3>
+    <ul class="options">
+      <li><label><input type="radio" name="q10" value="a"> Упрощение политики безопасности</label></li>
+      <li><label><input type="radio" name="q10" value="b"> Перенос тестов на фазу эксплуатации</label></li>
+      <li><label><input type="radio" name="q10" value="c"> Интеграция безопасности как можно раньше в ЖЦПО</label></li>
+      <li><label><input type="radio" name="q10" value="d"> Использование левых библиотек</label></li>
+    </ul>
+    <div class="explanation" id="exp-q10"></div>
+  </div>
+
+  <button class="submit-btn" onclick="checkAnswers()">Проверить ответы</button>
+  <div id="result"></div>
+  <button id="retryBtn" onclick="resetTest()">Пройти тест заново</button>
+</div>
+
+  <p id="result"></p>
+
+</div>
+
+<script>
+  function checkAnswers() {
+    const answers = {
+      q1: 'b',
+      q2: 'c',
+      q3: 'd',
+      q4: 'c',
+      q5: 'c',
+      q6: 'c',
+      q7: 'c',
+      q8: 'c',
+      q9: 'b',
+      q10: 'c'
+    };
+
+    const explanations = {
+      q1: 'Принцип наименьших привилегий означает, что любой компонент системы (пользователь, процесс, сервис) должен выполнять задачи, используя минимально возможные права. Это ограничивает масштаб последствий в случае компрометации.',
+      q2: 'Статический анализ (SAST) анализирует исходный код без его исполнения. Это позволяет находить ошибки логики и потенциальные уязвимости на ранней стадии.',
+      q3: 'SQL-инъекции предотвращаются путём фильтрации и проверки входных данных, а также использованием подготовленных выражений (prepared statements) и ORM.',
+      q4: 'SCA (Software Composition Analysis) выявляет сторонние библиотеки, содержащие уязвимости. Используется для оценки рисков в open-source и сторонних модулях.',
+      q5: 'DevSecOps — это подход, при котором меры безопасности внедряются на всех этапах разработки, от планирования до эксплуатации.',
+      q6: 'Изоляция компонентов позволяет при компрометации одного из них предотвратить распространение атаки на другие. Используются контейнеры, виртуализация, AppArmor, SELinux.',
+      q7: 'Устаревшие зависимости могут содержать уязвимости, информация о которых уже известна в CVE-базах. Актуальные версии библиотек снижают риск эксплуатации.',
+      q8: 'Ошибки не должны раскрывать технические детали системы пользователям. Подробные сведения фиксируются в логах для разработчиков и администраторов.',
+      q9: 'OWASP ZAP — популярный инструмент динамического анализа, проверяющий работающие приложения на наличие уязвимостей типа XSS, CSRF, SQLi.',
+      q10: 'Shift-left означает внедрение процессов безопасности на ранних стадиях (например, во время планирования и кодинга), а не только на финальной стадии тестирования или релиза.'
+    };
+
+    let score = 0;
+    const total = Object.keys(answers).length;
+
+    document.querySelectorAll('.options li').forEach(li => {
+      li.style.backgroundColor = 'transparent';
+    });
+    document.querySelectorAll('.explanation').forEach(div => {
+      div.textContent = '';
+    });
+
+    for (const q in answers) {
+      const correct = answers[q];
+      const selected = document.querySelector(`input[name="${q}"]:checked`);
+      const options = document.querySelectorAll(`#${q} .options li`);
+
+      options.forEach(li => {
+        const input = li.querySelector('input');
+        if (input.value === correct) {
+          li.style.backgroundColor = '#003f2f'; // зеленый - правильный ответ
+        }
+        if (selected && input.value === selected.value && selected.value !== correct) {
+          li.style.backgroundColor = '#3f0000'; // красный - неверный ответ
+        }
+      });
+
+      if (selected && selected.value === correct) score++;
+
+      const explanationDiv = document.getElementById(`exp-${q}`);
+      explanationDiv.textContent = explanations[q];
+      explanationDiv.style.marginTop = '10px';
+      explanationDiv.style.color = '#8de0d0';
+      explanationDiv.style.fontStyle = 'italic';
+    }
+
+    document.getElementById('result').textContent = `Ваш результат: ${score} из ${total}`;
+  }
+
+  function resetTest() {
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+      input.checked = false;
+    });
+    document.querySelectorAll('.options li').forEach(li => {
+      li.style.backgroundColor = 'transparent';
+    });
+    document.querySelectorAll('.explanation').forEach(div => {
+      div.textContent = '';
+    });
+    document.getElementById('result').textContent = '';
+  }
+</script>

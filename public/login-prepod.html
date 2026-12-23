@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Регистрация преподавателя</title>
+</head>
+<body>
+  <h2>Регистрация преподавателя</h2>
+  <form method="POST" action="/register">
+    <input name="login" type="text" placeholder="Логин" required />
+    <input name="name" type="text" placeholder="Имя" required />
+    <input name="email" type="email" placeholder="Email" required />
+    <input name="password" type="password" placeholder="Пароль" required />
+    <!-- Скрытое поле: роль prepod -->
+    <input name="role" type="hidden" value="prepod" />
+    <button type="submit">Зарегистрироваться как преподаватель</button>
+  </form>
+  <a href="/register-student.html">Зарегистрироваться как студент</a>
+</body>
+</html>

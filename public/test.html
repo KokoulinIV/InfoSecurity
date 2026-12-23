@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Конструктор тестов</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles_test.css" />
+</head>
+<body>
+    <a href="../admin.html" class="home-link">Главная</a>
+  
+    <header style="text-align:center; margin-top: 70px; margin-bottom: 30px;">
+        <h1 style="font-family: 'Share Tech Mono', monospace; font-size: 2.6rem; color: #ae81ff; letter-spacing: 2px;">
+          Конструктор тестов
+        </h1>
+      </header>
+
+    <div class="test-container">
+      
+  
+      <label for="testTitle">Название теста:</label>
+      <input type="text" id="testTitle" placeholder="Введите название теста" />
+  
+      <div id="quiz-container"></div>
+  
+      <button id="addQuestionBtn" class="submit-btn">+ Добавить вопрос</button>
+      <button id="generateHTMLBtn" class="submit-btn">Сгенерировать HTML</button>
+      <button id="generateTestBtn" class="submit-btn">Предпросмотр теста</button>
+  
+      <h2>HTML-код теста:</h2>
+      <textarea id="output" readonly rows="10" placeholder="Здесь появится сгенерированный HTML код теста"></textarea>
+      <button id="downloadBtn" class="submit-btn">Скачать HTML</button>
+  
+      <h2>Предпросмотр теста:</h2>
+      <div id="testPreview"></div>
+    </div>
+  <script src="anti_cheat.js"></script>
+  <script src="script_test.js"></script>
+</body>
+</html>

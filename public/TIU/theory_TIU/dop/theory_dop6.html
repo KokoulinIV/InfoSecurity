@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 6: Цифровые следы и репутация</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .footprint-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 25px;
+            list-style: none;
+        }
+        
+        .footprint-list li::before {
+            content: "👣";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+        
+        .law-icon {
+            color: #00eaff;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .reputation-meter {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            padding: 15px;
+            background: rgba(22, 26, 31, 0.7);
+            border-radius: 10px;
+            border: 1px solid rgba(174, 129, 255, 0.3);
+        }
+        
+        .meter-item {
+            text-align: center;
+            flex: 1;
+            padding: 15px;
+        }
+        
+        .meter-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .positive { color: #00ff88; }
+        .negative { color: #ff5555; }
+        .neutral { color: #00eaff; }
+        
+        .footprint-visual {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .footprint-item {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            background: rgba(174, 129, 255, 0.15);
+            border: 1px solid rgba(174, 129, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .footprint-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(174, 129, 255, 0.5);
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+            border-left: 3px solid #00eaff;
+        }
+        
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -36px;
+            top: 8px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00eaff, #ae81ff);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: #00eaff;
+            margin-bottom: 5px;
+        }
+        
+        .search-demo {
+            background: rgba(22, 26, 31, 0.7);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            font-family: monospace;
+        }
+        
+        .search-bar {
+            display: flex;
+            background: #0a0c10;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #d3f9f8;
+            font-family: monospace;
+            padding: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .search-results {
+            color: #8de0d0;
+            line-height: 1.6;
+        }
+        .lecture-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 1px solid rgba(0, 234, 255, 0.2);
+    background: rgba(0, 234, 255, 0.05);
+    border-radius: 12px;
+}
+
+.nav-button {
+    background: rgba(0, 234, 255, 0.15);
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: #00eaff;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 234, 255, 0.1);
+}
+
+.nav-button:hover {
+    background-color: rgba(0, 234, 255, 0.25);
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 6: Цифровые следы и репутация</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Цифровой след: Ваша визитная карточка и ахиллесова пята</h3>
+                    <p>Каждое ваше действие в сети формирует репутацию и оставляет след, который могут использовать злоумышленники</p>
+                </div>
+                
+                <p>В цифровую эпоху информация о нас и нашей профессиональной деятельности активно формирует наш онлайн-образ - <span class="term">цифровую репутацию</span>. Однако <span class="emphasis">цифровой след</span> - вся информация, которую мы сознательно или невольно оставляем в интернете - может представлять серьезные риски для личной и корпоративной безопасности.</p>
+                
+                <div class="footprint-visual">
+                    <div class="footprint-item">Соцсети</div>
+                    <div class="footprint-item">Форумы</div>
+                    <div class="footprint-item">Фото/Видео</div>
+                    <div class="footprint-item">Комментарии</div>
+                    <div class="footprint-item">Регистрации</div>
+                    <div class="footprint-item">Отметки</div>
+                </div>
+                
+                <div class="reputation-meter">
+                    <div class="meter-item">
+                        <div class="meter-value positive">+42%</div>
+                        <div>Карьерный рост при чистой репутации</div>
+                    </div>
+                    <div class="meter-item">
+                        <div class="meter-value negative">-78%</div>
+                        <div>Доверие после компрометирующих данных</div>
+                    </div>
+                    <div class="meter-item">
+                        <div class="meter-value neutral">1:5</div>
+                        <div>Соотношение найма после проверки digital footprint</div>
+                    </div>
+                </div>
+                
+                <h3>Законодательная база: не только политика компании, но и закон</h3>
+                
+                <p>Деятельность сотрудников в сети регламентирована законодательством РФ:</p>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-gavel"></i> Ключевые законодательные акты:</h4>
+                    <ul>
+                        <li><span class="term">Федеральный закон № 152-ФЗ "О персональных данных"</span>:
+                            <ul>
+                                <li>Статьи 6, 7: Ограничивают обработку ПДн, требуя согласия субъекта</li>
+                                <li>Статья 13.11 КоАП РФ: Штрафы за нарушение законодательства о ПДн</li>
+                            </ul>
+                        </li>
+                        <li><span class="term">Федеральный закон № 98-ФЗ "О коммерческой тайне"</span>:
+                            <ul>
+                                <li>Статья 10: Запрещает разглашение информации, составляющей коммерческую тайну</li>
+                            </ul>
+                        </li>
+                        <li><span class="term">Локальные акты организации</span>:
+                            <ul>
+                                <li>Политика использования социальных сетей (ИБ15-1/2025)</li>
+                                <li>Положение о конфиденциальной информации</li>
+                                <li>Корпоративный кодекс этики</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <p class="warning">Публикация ПДн коллег или клиентов без согласия - прямое нарушение ФЗ-152. Разглашение коммерческой тайны в соцсетях может привести к уголовной ответственности.</p>
+                
+                <h3>Пять смертельных рисков цифрового следа</h3>
+                
+                <ul class="footprint-list">
+                    <li>
+                        <span class="term">Компрометация учетных записей</span>: 
+                        Взлом личных аккаунтов, используемых для рабочих сервисов. Результат - доступ к корпоративным системам и действиям от вашего имени.
+                    </li>
+                    <li>
+                        <span class="term">Социальная инженерия и OSINT</span>: 
+                        Избыточная информация в профилях - золотая жила для подготовки целевых фишинговых атак. Узнали о коллегах? Готов spear phishing!
+                    </li>
+                    <li>
+                        <span class="term">Раскрытие конфиденциальной информации</span>: 
+                        Невольное разглашение в постах, фото, комментариях:
+                        <ul>
+                            <li>Коммерческой тайны (проекты, финансы, клиенты)</li>
+                            <li>Персональных данных коллег и партнеров</li>
+                            <li>Служебной информации (скриншоты, документы на столе)</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <span class="term">Репутационный ущерб</span>: 
+                        Личный (компрометирующие материалы → увольнение) и корпоративный (действия сотрудника = репутация компании). 
+                        <span class="warning">Использование логотипа компании в скандальном контексте - двойной удар!</span>
+                    </li>
+                    <li>
+                        <span class="term">Юридические последствия</span>: 
+                        Иски за нарушение ФЗ-152, законов о клевете, оскорблении или коммерческой тайне. Ответственность персональная и корпоративная.
+                    </li>
+                </ul>
+                
+                <div class="search-demo">
+                    <div class="search-bar">
+                        <i class="fas fa-search" style="color: #00eaff; margin-right: 10px;"></i>
+                        <input type="text" value="site:linkedin.com Иван Петров "АльфаБанк" внутренние проекты">
+                    </div>
+                    <div class="search-results">
+                        <p>1. Иван Петров | Senior Developer в АльфаБанк<br>
+                        <span style="color: #ae81ff;">"Работаем над секретным проектом Omega, использующем blockchain..."</span></p>
+                        <p>2. Комментарий на TechForum.ru<br>
+                        <span style="color: #ae81ff;">"У нас в Альфе такие кривые процессы CI/CD, что..."</span></p>
+                    </div>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Цифровой детектив: как OSINT-специалисты собирают информацию</h3>
+                    <p><i class="fas fa-search law-icon"></i> <span class="term">Геолокация на фото</span>: Фото из офиса → определение местоположения → график работы</p>
+                    <p><i class="fas fa-link law-icon"></i> <span class="term">Анализ связей</span>: Ваши друзья → коллеги → руководители → оргструктура компании</p>
+                    <p><i class="fas fa-history law-icon"></i> <span class="term">История изменений</span>: Старые версии профилей в веб-архиве - кладезь удаленной информации</p>
+                    <p><i class="fas fa-image law-icon"></i> <span class="term">Метаданные медиафайлов</span>: EXIF-данные фотографий раскрывают место и время съемки</p>
+                    <p class="emphasis">Ваш цифровой след - готовое досье для злоумышленника. Не кормите его!</p>
+                </div>
+                
+                <div class="solution-block">
+                    <h4>План управления цифровым следом: 5 ключевых стратегий</h4>
+                    <ul>
+                        <li><i class="fas fa-search rule-icon"></i> <span class="term">Регулярный аудит и мониторинг:</span> 
+                            Ищите себя в Google/Yandex (первые 3-5 страниц). Проверяйте настройки приватности ВО ВСЕХ аккаунтах. 
+                            <span class="emphasis">Используйте Google Alerts для отслеживания упоминаний</span>.
+                        </li>
+                        
+                        <li><i class="fas fa-eraser rule-icon"></i> <span class="term">Очистка и корректировка:</span> 
+                            Удалите компрометирующие и избыточно личные материалы. 
+                            <span class="warning">Отключите геометки в старых публикациях!</span> Обновите информацию о работе.
+                        </li>
+                        
+                        <li><i class="fas fa-brain rule-icon"></i> <span class="term">Сознательная публикация (Правило "Подумай 3 раза!"):</span> 
+                            Четко разделяйте личное и профессиональное. 
+                            <span class="term">Никогда не используйте корпоративную почту для личных регистраций!</span>
+                        </li>
+                        
+                        <li><i class="fas fa-user-secret rule-icon"></i> <span class="term">Уважение конфиденциальности:</span> 
+                            Не публикуйте ПДн коллег/клиентов без согласия. Соблюдайте правило чистого экрана на фото. 
+                            <span class="emphasis">Помните о коммерческой тайне даже в личных переписках</span>.
+                        </li>
+                        
+                        <li><i class="fas fa-building rule-icon"></i> <span class="term">Соблюдение корпоративных политик (ИБ15-1/2025):</span> 
+                            Изучите разделы о поведении в соцсетях. 
+                            <span class="warning">Немедленно сообщайте в ИБ-отдел о компрометирующих публикациях!</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Каждые 3 месяца</div>
+                        <p>Полный аудит цифрового следа: поиск себя, проверка настроек приватности</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Перед публикацией</div>
+                        <p>Проверка: нет ли конфиденциальной информации, геометок, компрометирующих деталей?</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">При смене работы</div>
+                        <p>Обновить профили, удалить конфиденциальную информацию о предыдущем месте</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">При обнаружении утечки</div>
+                        <p>Немедленное обращение в ИБ-отдел и PR-службу компании</p>
+                    </div>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Цифровой след - это татуировка в интернете: удалить сложно, а последствия остаются навсегда</p>
+                </div>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Запомните раз и навсегда:</h4>
+                    <p class="emphasis">Безответственное поведение онлайн = прямой путь к инцидентам ИБ и репутационным кризисам</p>
+                    <p>Строгое соблюдение законодательства (ФЗ-152, ФЗ "О коммерческой тайне") и корпоративных политик - неотъемлемая часть вашей профессиональной дисциплины. Помните: <span class="term">в интернете ничего не исчезает бесследно</span>.</p>
+                    <p style="text-align: center; font-size: 1.5rem; margin-top: 20px; color: #00eaff;">Публикуйте осознанно. Защищайте репутацию. Сохраняйте тайны.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/dop/test_dop6.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <div style="margin: 0 auto; width: fit-content;">
+                <a href="theory_dop5.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

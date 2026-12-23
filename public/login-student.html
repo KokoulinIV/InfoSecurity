@@ -1,0 +1,36 @@
+<div class="container">
+    <header>
+      <h1>Вход в систему</h1>
+      <p class="subtitle">Создайте новую учетную запись</p>
+    </header>
+
+    <div class="card">
+      <form id="registerForm" action="/register" method="POST">
+        <h2>Регистрация</h2>
+
+        <input type="text" name="login" id="regName" placeholder="Логин" required>
+        <input type="text" name="name" id="regName" placeholder="ФИО" required>
+        <div class="password-field">
+          <input type="password" name="password" id="regPassword" placeholder="Пароль" required>
+          <span class="toggle-pass" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <ul class="password-rules">
+          <li id="length">Минимум 8 символов</li>
+          <li id="uppercase">Хотя бы одна заглавная</li>
+          <li id="number">Хотя бы одна цифра</li>
+          <li id="special">Хотя бы один спецсимвол</li>
+        </ul>
+
+        <input type="email" name="email" id="regEmail" placeholder="Email" required>
+        <input name="role" type="hidden" value="student" />
+        <div class="form-actions">
+          <button type="submit" id="registerBtn" class="btn" disabled>Зарегистрироваться</button>
+        </div>
+      </form>
+
+      <div class="actions">
+        <a href="login.html" class="btn secondary">Вход</a>
+      </div>
+    </div>
+  </div>

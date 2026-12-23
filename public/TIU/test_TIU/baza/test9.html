@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест №9: Работа с неизвестными USB-устройствами</title>
+  <link rel="stylesheet" href="style_test_test.css">
+</head>
+<body>
+  <nav class="navigation">
+    <ul>
+      <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+      <li><a href="../../theory/theory0.html"><i class="icon-book"></i>Теория</a></li>
+      <li><a href="../test0.html"><i class="icon-test"></i>Тесты</a></li>
+  </ul>
+  <a href="../../theory/baza\theory9.html" class="back-to-lecture">← Вернуться к лекции</a>
+</nav>
+  <div class="test-container">
+    <h1>Тест №9: Работа с неизвестными USB-устройствами</h1>
+    <p>Инструкция: Выберите один или несколько правильных ответов.</p>
+
+    <div class="question" id="q1">
+      <h3>1. Вы нашли USB-флешку на столе в переговорной. Ваши ДЕЙСТВИЯ?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q1" value="a"> Подключить к своему рабочему ПК, чтобы посмотреть, чья она, и вернуть владельцу</label></li>
+        <li><label><input type="radio" name="q1" value="b"> НЕ ПОДКЛЮЧАТЬ! Немедленно сообщить в службу безопасности (СБ) и/или ИБ-отдел</label></li>
+        <li><label><input type="radio" name="q1" value="c"> Взять ее себе, так как она ничья</label></li>
+        <li><label><input type="radio" name="q1" value="d"> Отнести на ресепшн и оставить там</label></li>
+      </ul>
+      <div class="explanation" id="exp-q1"></div>
+    </div>
+
+    <div class="question" id="q2">
+      <h3>2. Какое устройство может представлять опасность при подключении к USB-порту компьютера? (Выберите несколько)</h3>
+      <ul class="options">
+        <li><label><input type="checkbox" name="q2" value="a"> Неизвестная USB-флешка</label></li>
+        <li><label><input type="checkbox" name="q2" value="b"> Незнакомый внешний жесткий диск</label></li>
+        <li><label><input type="checkbox" name="q2" value="c"> "Зарядное устройство" с USB-выходом, найденное в общественном месте</label></li>
+        <li><label><input type="checkbox" name="q2" value="d"> Кабель для синхронизации неизвестного происхождения</label></li>
+        <li><label><input type="checkbox" name="q2" value="e"> Корпоративная флешка с маркировкой ИТ-отдела</label></li>
+      </ul>
+      <div class="explanation" id="exp-q2"></div>
+    </div>
+
+    <div class="question" id="q3">
+      <h3>3. Что такое BadUSB (или устройство HID-спуфинга)?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q3" value="a"> Флешка с вирусом</label></li>
+        <li><label><input type="radio" name="q3" value="b"> Устройство, которое при подключении маскируется под клавиатуру и автоматически выполняет вредоносные команды в системе</label></li>
+        <li><label><input type="radio" name="q3" value="c"> Флешка с поврежденной файловой системой</label></li>
+        <li><label><input type="radio" name="q3" value="d"> Очень медленная флешка</label></li>
+      </ul>
+      <div class="explanation" id="exp-q3"></div>
+    </div>
+
+    <div class="question" id="q4">
+      <h3>4. Какой российский нормативный документ требует применения средств защиты, контролирующих использование съемных носителей информации?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q4" value="a"> ФЗ-149 "Об информации..."</label></li>
+        <li><label><input type="radio" name="q4" value="b"> Приказ ФСТЭК России № 239 от 25.12.2020</label></li>
+        <li><label><input type="radio" name="q4" value="c"> ФЗ-152 "О персональных данных"</label></li>
+        <li><label><input type="radio" name="q4" value="d"> Гражданский кодекс РФ</label></li>
+      </ul>
+      <div class="explanation" id="exp-q4"></div>
+    </div>
+
+    <div class="question" id="q5">
+      <h3>5. Почему запрещено пытаться проверить содержимое неизвестной флешки даже на своем домашнем компьютере?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q5" value="a"> Домашний компьютер может не открыть файлы</label></li>
+        <li><label><input type="radio" name="q5" value="b"> Это может привести к заражению домашнего компьютера, который потом заразит корпоративную сеть при подключении к VPN или переносе файлов</label></li>
+        <li><label><input type="radio" name="q5" value="c"> Это нарушает авторские права</label></li>
+        <li><label><input type="radio" name="q5" value="d"> Это займет много времени</label></li>
+      </ul>
+      <div class="explanation" id="exp-q5"></div>
+    </div>
+
+    <div class="question" id="q6">
+      <h3>6. Какая техническая мера НАИБОЛЕЕ эффективна для предотвращения подключения неавторизованных USB-устройств?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q6" value="a"> Заклеивание USB-портов скотчем</label></li>
+        <li><label><input type="radio" name="q6" value="b"> Использование средств централизованного управления (GPO, Device Control), блокирующих неразрешенные устройства</label></li>
+        <li><label><input type="radio" name="q6" value="c"> Покупка самых дорогих компьютеров</label></li>
+        <li><label><input type="radio" name="q6" value="d"> Отключение всех USB-портов навсегда</label></li>
+      </ul>
+      <div class="explanation" id="exp-q6"></div>
+    </div>
+
+    <div class="question" id="q7">
+      <h3>7. Какие устройства можно подключать к корпоративным ПК?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q7" value="a"> Любые свои личные флешки</label></li>
+        <li><label><input type="radio" name="q7" value="b"> Найденные устройства после "быстрой проверки" антивирусом</label></li>
+        <li><label><input type="radio" name="q7" value="c"> Только устройства, выданные и авторизованные ИТ/ИБ отделом, имеющие соответствующую маркировку</label></li>
+        <li><label><input type="radio" name="q7" value="d"> Устройства, принесенные доверенными коллегами</label></li>
+      </ul>
+      <div class="explanation" id="exp-q7"></div>
+    </div>
+
+    <div class="question" id="q8">
+      <h3>8. Что может произойти при подключении устройства типа "USB Killer"?</h3>
+      <ul class="options">
+        <li><label><input type="radio" name="q8" value="a"> Компьютер просто не распознает устройство</label></li>
+        <li><label><input type="radio" name="q8" value="b"> Устройство может физически сжечь компоненты материнской платы компьютера</label></li>
+        <li><label><input type="radio" name="q8" value="c"> На экране появится реклама</label></li>
+        <li><label><input type="radio" name="q8" value="d"> Файлы на компьютере будут зашифрованы</label></li>
+      </ul>
+      <div class="explanation" id="exp-q8"></div>
+    </div>
+
+    <button class="submit-btn" onclick="checkAnswers()">Проверить ответы</button>
+    <div id="result"></div>
+
+    <button id="retryBtn" onclick="resetTest()">Пройти тест заново</button>
+  </div>
+
+  <script>
+  function checkAnswers() {
+    const answers = {
+      q1: ['b'],
+      q2: ['a', 'b', 'c', 'd'],
+      q3: ['b'],
+      q4: ['b'],
+      q5: ['b'],
+      q6: ['b'],
+      q7: ['c'],
+      q8: ['b']
+    };
+
+    const explanations = {
+      q1: 'Не подключайте найденные устройства! Сообщите в СБ или ИБ-отдел.',
+      q2: 'Любое неизвестное устройство может быть опасно — даже кабель или зарядка!',
+      q3: 'BadUSB — устройство, маскирующееся под клавиатуру и выполняющее вредоносные команды.',
+      q4: 'Приказ ФСТЭК №239 требует контролировать использование съемных носителей.',
+      q5: 'Даже домашний ПК может стать источником заражения корпоративной сети.',
+      q6: 'Лучше всего — централизованное управление и блокировка неразрешённых устройств.',
+      q7: 'Только устройства, выданные и авторизованные ИТ/ИБ отделом.',
+      q8: 'USB Killer может физически вывести из строя компьютер.'
+    };
+
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    // Сброс подсветки и пояснений
+    document.querySelectorAll('.options li').forEach(li => {
+      li.style.backgroundColor = 'transparent';
+    });
+    document.querySelectorAll('.explanation').forEach(div => {
+      div.textContent = '';
+    });
+
+    for (let key in answers) {
+      const correct = answers[key];
+      const isCheckbox = key === 'q2';
+      const selected = isCheckbox
+        ? Array.from(document.querySelectorAll(`input[name="${key}"]:checked`)).map(i => i.value)
+        : Array.from(document.querySelectorAll(`input[name="${key}"]:checked`)).map(i => i.value);
+      const options = document.querySelectorAll(`#${key} .options li`);
+
+      options.forEach(li => {
+        const input = li.querySelector('input');
+        const isChecked = input.checked;
+        if (correct.includes(input.value)) {
+          li.style.backgroundColor = '#003f2f'; // зелёный для правильного
+        } else if (isChecked) {
+          li.style.backgroundColor = '#3f0000'; // красный для выбранного, но неправильного
+        }
+      });
+
+      // Проверка: все правильные выбраны и ничего лишнего не выбрано
+      if (
+        selected.length === correct.length &&
+        selected.every(val => correct.includes(val))
+      ) {
+        score++;
+      }
+
+      // Пояснение
+      const explanationEl = document.getElementById(`exp-${key}`);
+      explanationEl.textContent = explanations[key];
+      explanationEl.style.marginTop = '10px';
+      explanationEl.style.color = '#8de0d0';
+      explanationEl.style.fontStyle = 'italic';
+    }
+
+    const resultEl = document.getElementById('result');
+    resultEl.textContent = `Ваш результат: ${score} из ${total}`;
+  }
+
+  function resetTest() {
+    // Снимаем выбор
+    document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(input => {
+      input.checked = false;
+    });
+
+    // Удаляем подсветку
+    document.querySelectorAll('.options li').forEach(li => {
+      li.style.backgroundColor = 'transparent';
+    });
+
+    // Очищаем пояснения и результат
+    document.querySelectorAll('.explanation').forEach(div => {
+      div.textContent = '';
+    });
+    document.getElementById('result').textContent = '';
+  }
+  </script>

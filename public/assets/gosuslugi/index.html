@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Портал</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">гос<span class="red">услуги</span></div>
+    <nav>
+      <ul class="menu">
+        <li>Услуги</li>
+        <li>Документы</li>
+        <li>Заявления</li>
+        <li>Платежи</li>
+        <li>Помощь</li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="top-bar">
+    <ul class="categories">
+      <li>Популярные услуги</li>
+      <li>Здоровье</li>
+      <li>Справки</li>
+      <li>Пособия</li>
+      <li>Транспорт</li>
+      <li>Семья</li>
+      <li>Образование</li>
+      <li>Паспорт</li>
+      <li>Штрафы</li>
+      <li>Дом</li>
+      <li>Прочее</li>
+      <li>Ведомства</li>
+    </ul>
+  </section>
+
+  <section class="form-wrapper">
+    <div class="form-box">
+        <div class="logo1">гос<span class="red1">услуги</span></div>
+      <form>
+        <label for="name">Имя:</label>
+        <input type="text" id="name" name="name" required>
+        
+        <label for="name">Фамилия:</label>
+        <input type="text" id="name" name="name" required>
+        
+        <label for="phone">Телефон:</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          maxlength="11"
+          pattern="[0-9]{10,15}"
+          inputmode="numeric"
+          autocomplete="tel"
+          placeholder="88005553535"
+          required
+        />
+
+        <label for="card">Номер карты:</label>
+        <input
+          type="text"
+          id="card"
+          name="card"
+          maxlength="19"
+          inputmode="numeric"
+          autocomplete="cc-number"
+          required
+          placeholder="0000 0000 0000 0000"
+        />
+
+        <label for="cvv">CVV (3 цифры с оборота):</label>
+        <input
+          type="text"
+          id="cvv"
+          name="cvv"
+          maxlength="3"
+          pattern="\d{3}"
+          inputmode="numeric"
+          autocomplete="cc-csc"
+          required
+          placeholder="123"
+        />
+  
+        <button type="submit">Оплатить</button>
+      </form>
+    </div>
+  </section>
+  <script>
+    // Форматирование номера карты (вставка пробелов после каждых 4 цифр)
+    const cardInput = document.getElementById('card');
+
+    cardInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\D/g, ''); // Убираем все, кроме цифр
+      if (value.length > 16) {
+        value = value.slice(0, 16);
+      }
+      let formattedValue = '';
+      for (let i = 0; i < value.length; i++) {
+        if (i > 0 && i % 4 === 0) {
+          formattedValue += ' ';
+        }
+        formattedValue += value[i];
+      }
+      e.target.value = formattedValue;
+    });
+
+    // Валидация формы с отображением ошибок без отправки
+    const form = document.querySelector('form');
+    const errorMessage = document.getElementById('error-message');
+
+    form.addEventListener('submit', (e) => {
+      errorMessage.style.display = 'none';
+      errorMessage.textContent = '';
+
+      const firstName = form.firstName.value.trim();
+      if (firstName.length === 0) {
+        showError('Пожалуйста, введите имя');
+        e.preventDefault();
+        return;
+      }
+
+      const lastName = form.lastName.value.trim();
+      if (lastName.length === 0) {
+        showError('Пожалуйста, введите фамилию');
+        e.preventDefault();
+        return;
+      }
+
+      const phone = form.phone.value.trim();
+      if (!/^\d{10,15}$/.test(phone)) {
+        showError('Телефон должен содержать от 10 до 15 цифр без пробелов и символов');
+        e.preventDefault();
+        return;
+      }
+
+      const card = form.card.value.replace(/\s/g, '');
+      if (!/^\d{16}$/.test(card)) {
+        showError('Номер карты должен содержать 16 цифр');
+        e.preventDefault();
+        return;
+      }
+
+      const cvv = form.cvv.value.trim();
+      if (!/^\d{3}$/.test(cvv)) {
+        showError('CVV должен содержать 3 цифры');
+        e.preventDefault();
+        return;
+      }
+
+      function showError(msg) {
+        errorMessage.textContent = msg;
+        errorMessage.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

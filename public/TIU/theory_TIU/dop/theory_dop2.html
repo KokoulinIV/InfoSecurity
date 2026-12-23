@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 2: Облачные сервисы</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 20px 40px 20px;
+            font-family: 'Share Tech Mono', monospace, sans-serif;
+            background: 
+                radial-gradient(ellipse at center, #0f1114 0%, #0a0c10 100%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(28, 35, 45, 0.25) 0px,
+                    rgba(28, 35, 45, 0.25) 1px,
+                    transparent 1px,
+                    transparent 25px
+                );
+            background-blend-mode: overlay;
+            color: #d3f9f8;
+            min-height: 100vh;
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* === НАВИГАЦИЯ === */
+        .navigation {
+    background-color: rgba(22, 26, 31, 0.95);
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(0, 234, 255, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(6px);
+}
+
+.navigation ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.navigation li {
+    display: flex;
+}
+
+.navigation a {
+    color: #00eaff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 234, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.navigation a:hover {
+    background-color: rgba(0, 234, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 234, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.navigation a i {
+    font-size: 1.2rem;
+}
+
+        /* === ОБЩИЕ СТИЛИ СЕКЦИЙ === */
+        .content-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            color: #ae81ff;
+            text-shadow: 0 0 12px rgba(174, 129, 255, 0.5);
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            animation: glitch 8s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0 0 #ae81ff; }
+            2% { text-shadow: -2px 0 #ff00c8, 2px 0 #00ffea; }
+            3% { text-shadow: 0 0 #ae81ff; }
+            98% { text-shadow: 0 0 #ae81ff; }
+            99% { text-shadow: 3px 0 #ff00c8, -3px 0 #00ffea; }
+            100% { text-shadow: 0 0 #ae81ff; }
+        }
+
+        .decorative-line {
+            height: 3px;
+            width: 150px;
+            background: linear-gradient(90deg, transparent, #00eaff, transparent);
+            margin: 0 auto;
+            border-radius: 50%;
+        }
+
+        .section-content {
+            background-color: rgba(22, 26, 31, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 
+                0 0 20px rgba(0, 234, 255, 0.15),
+                0 0 40px rgba(0, 120, 255, 0.1),
+                inset 0 0 10px rgba(0, 234, 255, 0.05);
+            border: 1px solid rgba(0, 234, 255, 0.1);
+            animation: fadeIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: clamp(1.15rem, 3.5vw, 1.3rem);
+            line-height: 1.8;
+        }
+
+        h3 {
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            color: #00eaff;
+            margin: 30px 0 20px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        h3::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #ae81ff;
+            font-size: 1.6rem;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            font-size: clamp(1.1rem, 3.5vw, 1.25rem);
+        }
+
+        /* === СПЕЦИАЛЬНЫЕ БЛОКИ === */
+        .intro-block {
+            background: rgba(0, 234, 255, 0.1);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .scenario-block {
+            background: rgba(174, 129, 255, 0.12);
+            border-left: 4px solid #ae81ff;
+            padding: 25px;
+            margin: 35px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .reasons-list {
+            counter-reset: reason-counter;
+            margin: 30px 0;
+        }
+
+        .reasons-list li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            list-style: none;
+        }
+
+        .reasons-list li::before {
+            counter-increment: reason-counter;
+            content: counter(reason-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #00eaff, #ae81ff);
+            color: #161a1f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 0 10px rgba(0, 234, 255, 0.4);
+        }
+
+        .reflection-block {
+            background: rgba(0, 234, 255, 0.08);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 35px 0;
+            position: relative;
+        }
+
+        .reflection-block::before {
+            content: "!";
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            background: #00eaff;
+            color: #161a1f;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.6);
+        }
+
+        .solution-block {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0 25px;
+            text-align: center;
+        }
+
+        .digital-analogy {
+            text-align: center;
+            margin: 40px 0;
+            padding: 25px;
+            font-style: italic;
+            border-top: 2px dashed #00eaff;
+            border-bottom: 2px dashed #00eaff;
+            font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+        }
+
+        .term {
+            color: #ae81ff;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(174, 129, 255, 0.4);
+        }
+
+        .emphasis {
+            color: #00ff88;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+        }
+
+        .warning {
+            color: #ff5555;
+            font-weight: bold;
+        }
+
+        .example {
+            background: rgba(255, 85, 85, 0.1);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+
+        .rule-icon {
+            color: #00ff88;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* === СЕКЦИЯ ТЕСТА === */
+        .test-card {
+    background: rgba(0, 234, 255, 0.1);
+    border: 1px solid #00eaff;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-top: 40px;
+    text-align: center;
+    box-shadow: 0 0 20px #00eaff33;
+    transition: box-shadow 0.3s ease;
+}
+
+.test-card:hover {
+    box-shadow: 0 0 30px #00eaffcc;
+}
+
+.test-card p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #00eaff;
+}
+
+.test-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(45deg, #00eaff, #ae81ff);
+    color: #111;
+    font-weight: 700;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(174, 129, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+.test-button:hover {
+    background: linear-gradient(45deg, #ae81ff, #00eaff);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(174, 129, 255, 0.9);
+    transform: translateY(-3px);
+}
+
+        /* === ПОДВАЛ === */
+        .main-footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(0, 234, 255, 0.1);
+            font-size: 1.1rem;
+            color: #8de0d0;
+        }
+
+        /* === МЕДИА ЗАПРОСЫ === */
+        @media (max-width: 768px) {
+            .section-content {
+                padding: 25px 20px;
+            }
+            
+            .navigation ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .navigation a {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .reasons-list li {
+                padding-left: 45px;
+            }
+            
+            .reflection-block {
+                padding: 25px 20px 25px 30px;
+            }
+            
+            .test-card {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0 10px 20px;
+            }
+            
+            .section-content {
+                padding: 20px 15px;
+            }
+            
+            h3 {
+                padding-left: 25px;
+            }
+            
+            .reasons-list li::before {
+                width: 32px;
+                height: 32px;
+                font-size: 1.1rem;
+            }
+            
+            .test-button {
+                width: 100%;
+                padding: 14px;
+            }
+        }
+
+        /* === НОВЫЕ СТИЛИ ДЛЯ ОБЛАЧНОЙ ТЕМЫ === */
+        .cloud-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .cloud-card {
+            text-align: center;
+            background: rgba(0, 234, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px 15px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 234, 255, 0.2);
+        }
+        
+        .cloud-card.forbidden {
+            background: rgba(255, 85, 85, 0.1);
+            border-color: rgba(255, 85, 85, 0.3);
+        }
+        
+        .cloud-card.allowed {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+        
+        .cloud-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 234, 255, 0.2);
+        }
+        
+        .cloud-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ae81ff;
+        }
+        
+        .cloud-card.forbidden i {
+            color: #ff5555;
+        }
+        
+        .cloud-card.allowed i {
+            color: #00ff88;
+        }
+        
+        .law-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00eaff, #ae81ff);
+            color: #161a1f;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 0 5px 10px 5px;
+            font-size: 0.9rem;
+            box-shadow: 0 0 10px rgba(0, 234, 255, 0.4);
+        }
+        
+        .threat-diagram {
+            text-align: center;
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(22, 26, 31, 0.8);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 234, 255, 0.2);
+        }
+        
+        .threat-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .threat-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 120px;
+        }
+        
+        .threat-step i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ff5555;
+        }
+        
+        .threat-step.allowed i {
+            color: #00ff88;
+        }
+        
+        .threat-arrow {
+            font-size: 2rem;
+            color: #00eaff;
+        }
+        
+        .encryption-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(22, 26, 31, 0.8);
+            border-radius: 15px;
+        }
+        
+        .data-block {
+            padding: 20px;
+            background: rgba(174, 129, 255, 0.2);
+            border-radius: 10px;
+            font-family: monospace;
+            position: relative;
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .data-block.encrypted {
+            background: rgba(0, 255, 136, 0.2);
+        }
+        
+        .encryption-icon {
+            font-size: 2rem;
+            color: #00ff88;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .compliance-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .compliance-card {
+            background: rgba(0, 234, 255, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(0, 234, 255, 0.2);
+        }
+        
+        .compliance-card h4 {
+            color: #ae81ff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .policy-list {
+            margin-top: 15px;
+        }
+        
+        .policy-list li {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .policy-list li:before {
+            content: "•";
+            position: absolute;
+            left: 10px;
+            color: #00ff88;
+            font-size: 1.5rem;
+        }
+        .lecture-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 1px solid rgba(0, 234, 255, 0.2);
+    background: rgba(0, 234, 255, 0.05);
+    border-radius: 12px;
+}
+
+.nav-button {
+    background: rgba(0, 234, 255, 0.15);
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: #00eaff;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 234, 255, 0.1);
+}
+
+.nav-button:hover {
+    background-color: rgba(0, 234, 255, 0.25);
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 2: Облачные сервисы</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3><i class="fas fa-cloud"></i> Облака: Мощный инструмент или троянский конь?</h3>
+                    <p>Неконтролируемое использование облачных сервисов — прямой путь к утечкам данных и штрафам</p>
+                </div>
+                
+                <p>Облачные технологии предоставляют невероятные возможности для хранения, обработки и совместной работы с данными. Однако их удобство и доступность таят в себе серьезные риски для информационной безопасности компании, особенно при несанкционированном или небезопасном использовании сотрудниками.</p>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Критическое нарушение:</h4>
+                    <p>Перенос корпоративных данных, включая конфиденциальную информацию и персональные данные (ПДн), в личные или неподконтрольные компании облачные сервисы является грубейшим нарушением политик безопасности и законодательства РФ.</p>
+                </div>
+                
+                <h3><i class="fas fa-gavel"></i> Правовая основа работы с облаками</h3>
+                
+                <p>Работа с облачными сервисами строго регламентирована:</p>
+                
+                <div class="compliance-section">
+                    <div class="compliance-card">
+                        <h4><i class="fas fa-balance-scale"></i> Федеральный закон № 152-ФЗ "О персональных данных"</h4>
+                        <ul>
+                            <li><span class="term">Статья 18.1</span>: Требует соблюдения мер безопасности при обработке ПДн</li>
+                            <li><span class="term">Статья 19</span>: Обязывает оператора обеспечить безопасность ПДн</li>
+                            <li>Компания несет ответственность даже за данные, переданные в облако сотрудником без разрешения</li>
+                        </ul>
+                        <div class="law-badge">ФЗ-152</div>
+                    </div>
+                    
+                    <div class="compliance-card">
+                        <h4><i class="fas fa-shield-alt"></i> Приказы ФСТЭК и ФСБ России</h4>
+                        <ul>
+                            <li>Приказ ФСТЭК № 21 (Требования к защите информации в ГИС)</li>
+                            <li>Приказ ФСТЭК № 17 (Безопасность значимых объектов КИИ)</li>
+                            <li>Приказ ФСТЭК № 239 (Требования к СЗИ)</li>
+                            <li>Требования к использованию криптографии</li>
+                        </ul>
+                        <div class="law-badge">ФСТЭК</div>
+                        <div class="law-badge">ФСБ</div>
+                    </div>
+                    
+                    <div class="compliance-card">
+                        <h4><i class="fas fa-file-contract"></i> Локальные акты организации</h4>
+                        <ul class="policy-list">
+                            <li>Политика использования облачных сервисов (ИБ15-1/2025)</li>
+                            <li>Перечень разрешенных облачных сервисов</li>
+                            <li>Инструкция по безопасной работе</li>
+                            <li>Положение о защите ПДн</li>
+                            <li>Политика информационной безопасности</li>
+                        </ul>
+                        <div class="law-badge">ИБ15-1/2025</div>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-skull"></i> Основные угрозы при небезопасном использовании облаков</h3>
+                
+                <ul class="reasons-list">
+                    <li>
+                        <span class="term">Утечка конфиденциальных данных и ПДн</span>: 
+                        Взлом аккаунта сотрудника, неправомерные действия провайдера, ошибочные настройки доступа
+                    </li>
+                    <li>
+                        <span class="term">Нарушение законодательства РФ (ФЗ-152)</span>: 
+                        Хранение ПДн за пределами РФ без соблюдения исключений, отсутствие договора с оператором
+                    </li>
+                    <li>
+                        <span class="term">Потеря данных</span>: 
+                        Удаление данных сотрудником или злоумышленником, технические сбои у провайдера
+                    </li>
+                    <li>
+                        <span class="term">Риски при прекращении обслуживания</span>: 
+                        Блокировка аккаунта, сложности с переносом данных
+                    </li>
+                    <li>
+                        <span class="term">Несоответствие требованиям регуляторов</span>: 
+                        Использование несертифицированных сервисов для защищаемой информации
+                    </li>
+                </ul>
+                
+                <div class="threat-diagram">
+                    <h4><i class="fas fa-project-diagram"></i> Цепочка угроз при несанкционированном использовании облаков</h4>
+                    <div class="threat-flow">
+                        <div class="threat-step">
+                            <i class="fas fa-user"></i>
+                            <div>Сотрудник</div>
+                        </div>
+                        <div class="threat-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="threat-step">
+                            <i class="fas fa-ban"></i>
+                            <div>Личное облако</div>
+                        </div>
+                        <div class="threat-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="threat-step">
+                            <i class="fas fa-file-contract"></i>
+                            <div>Конфиденциальные данные</div>
+                        </div>
+                        <div class="threat-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="threat-step">
+                            <i class="fas fa-hacker"></i>
+                            <div>Злоумышленник</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-user-shield"></i> Ключевые принципы безопасной работы с облаками</h3>
+                
+                <div class="solution-block">
+                    <h4><i class="fas fa-cloud-check"></i> Стратегия безопасности корпоративных облаков</h4>
+                    <ul class="reasons-list">
+                        <li>
+                            <span class="term">Используйте ТОЛЬКО разрешенные сервисы</span>: 
+                            Строго соблюдайте Перечень разрешенных облачных сервисов. 
+                            <span class="warning">Запрещено использовать личные облака</span> (Google Drive, Яндекс.Диск и др.)
+                        </li>
+                        <li>
+                            <span class="term">Аутентификация и управление доступом</span>: 
+                            Обязательное использование двухфакторной аутентификации (2FA/MFA), принцип минимальных привилегий
+                        </li>
+                        <li>
+                            <span class="term">Шифрование данных</span>: 
+                            Требуйте шифрования при передаче (HTTPS/TLS) и хранении ("encryption at rest")
+                        </li>
+                        <li>
+                            <span class="term">Безопасная передача данных</span>: 
+                            Никогда не пересылайте конфиденциальные данные по незащищенным каналам
+                        </li>
+                        <li>
+                            <span class="term">Бдительность и настройки</span>: 
+                            Контролируйте настройки общего доступа, не синхронизируйте всю папку автоматически
+                        </li>
+                        <li>
+                            <span class="term">Соблюдение корпоративных процедур</span>: 
+                            Согласовывайте работу с внешними контрагентами, сообщайте о подозрительной активности
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="encryption-visual">
+                    <div class="data-block">
+                        Конфиденциальные<br>данные компании
+                    </div>
+                    <div class="encryption-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="data-block encrypted">
+                        YWxncml0aG09c2hhMjU2LG...<br>...ZGlmZmllLUhlbGxtYW4=
+                    </div>
+                </div>
+                
+                <div class="cloud-grid">
+                    <div class="cloud-card forbidden">
+                        <i class="fab fa-google-drive"></i>
+                        <h4>Google Drive</h4>
+                        <div class="warning">ЗАПРЕЩЕНО</div>
+                    </div>
+                    <div class="cloud-card forbidden">
+                        <i class="fab fa-dropbox"></i>
+                        <h4>Dropbox</h4>
+                        <div class="warning">ЗАПРЕЩЕНО</div>
+                    </div>
+                    <div class="cloud-card forbidden">
+                        <i class="fab fa-microsoft"></i>
+                        <h4>OneDrive</h4>
+                        <div class="warning">ЗАПРЕЩЕНО</div>
+                    </div>
+                    <div class="cloud-card allowed">
+                        <i class="fas fa-server"></i>
+                        <h4>Корпоративное облако</h4>
+                        <div class="emphasis">РАЗРЕШЕНО</div>
+                    </div>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3><i class="fas fa-lightbulb"></i> Заключительные положения</h3>
+                    <p>Облачные сервисы — мощный инструмент, но их использование в корпоративной среде строго регламентировано законом (ФЗ-152) и внутренними политиками компании (ИБ15-1/2025). Игнорирование этих правил ведет к катастрофическим утечкам данных, нарушению законодательства и огромным штрафам.</p>
+                    
+                    <p class="emphasis">Использование личных облаков для рабочих целей ЗАПРЕЩЕНО.</p>
+                    
+                    <p>Работайте только с разрешенными сервисами, строго соблюдайте правила аутентификации, управления доступом и настройки безопасности. Помните: безопасность данных в облаке — это ваша личная ответственность перед компанией, ее клиентами и законом.</p>
+                    
+                    <p class="term" style="text-align: center; font-size: 1.5rem; margin-top: 20px;">Облако — не ящик Пандоры! Используйте его безопасно</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/dop/test_dop2.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory_dop1.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory_dop3.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>
+</body>
+</html>

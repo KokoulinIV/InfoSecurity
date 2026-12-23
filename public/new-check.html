@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Новая рассылка</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+  <style>
+    #editor-container {
+      height: 200px;
+      width: 100%;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-top: 0.5rem;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(145deg, #353535, #1a1a1a);
+      color: #333;
+    }
+    .navbar {
+      background: #4f46e5;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .navbar h2 {
+      margin: 0;
+    }
+    .navbar nav {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .logout-form button {
+      background: #ff5757;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .content {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .form-container label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    .form-container input,
+    .form-container textarea,
+    .form-container select,
+    .form-container button {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .form-container button {
+      margin-top: 1.5rem;
+      background: #1f4e79;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .form-container button:hover {
+      background: #163d5c;
+    }
+    table, th, td {
+  border: 1px solid #000;
+    }
+    th, td {
+  padding: 8px;
+  text-align: left;
+  white-space: nowrap; 
+    }
+    #usersTable {
+      margin-top: 1rem;
+    }
+    #tableControls {
+      display: none;
+      margin-top: 10px;
+    }
+    #tableControls button {
+      width: auto;
+      display: inline-block;
+      margin-right: 1rem;
+    }
+    .table-container {
+  max-height: 300px;      
+  overflow-y: auto;       
+  overflow-x: auto;      
+  border: 1px solid #ccc;
+  margin-top: 1rem;
+  display: none;   
+}
+
+table, th, td {
+  border: 1px solid #000;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+}
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h2>Новая рассылка</h2>
+    <nav>
+      <a href="/admin.html">Главная</a>
+      <a href="/campaigns.html">Проверки</a>
+      <form action="/logout" method="POST" class="logout-form">
+        <button type="submit">Выйти</button>
+      </form>
+    </nav>
+  </div>
+
+  <div class="content">
+
+    <form id="emailForm" class="form-container">
+      <label for="campaignName">Имя проверки:</label>
+      <input id="campaignName" type="text" name="campaignName" placeholder="Например: «Штрафы ГИБДД июнь 2025»" required />
+      <label for="subject">Тема письма:</label>
+      <input id="subject" type="text" name="subject" required />
+
+      <label>Текст письма:</label>
+      <div id="editor-container"></div>
+
+      <textarea name="body" id="hidden-body" hidden></textarea>
+
+
+      <label for="from">Отправитель (email):</label>
+      <input id="from" type="email" name="from" required />
+      <!--Блок шаблонов-->
+      <!-- форма выбора шаблона-->
+      <input type="radio" name="template" value="template1" onclick="applyTemplate('template1')"> Госуслуги<br>
+      <input type="radio" name="template" value="template2" onclick="applyTemplate('template2')"> Сбербанк<br>
+      <input type="radio" name="template" value="template3" onclick="applyTemplate('template3')"> Авито<br>
+      <input type="radio" name="template" value="template4" onclick="applyTemplate('template4')"> Почта России<br>
+  <!-- форма выбора ссылки куда переходит-->
+      <label>Целевая страница перехода:</label><br>
+      <select id="select_link" name="redirectUrl">
+        <option value="">Не выбирать</option>
+        <option value="http://localhost:3000/assets/pochta/index.html">Почта России</option>
+        <option value="http://localhost:3000/assets/gosuslugi/index.html">Госуслуги</option>
+        <option value="http://localhost:3000/assets/sber/index.html">СберБанк</option>
+      </select><br><br>
+      <!--Скрипт шаблонов-->
+      <script defer>
+        function applyTemplate(template){
+        const textarea = document.getElementById('message');
+        const selectSend = document.getElementById('from');
+        const selectLink = document.getElementById('select_sender');
+      
+        if (template === 'template1') {
+        const html = `
+      <div style="font-family: Arial, sans-serif; max-width:700px; border:1px solid #ddd; padding:20px;margin-bottom:20px;">
+        <hr style=" border-top:2px solid #1a73e8; margin:10px 0;">
+        <p>Здравствуйте,</p>
+        <p>
+          Вам назначен штраф ГИБДД. Для просмотра подробной информации<br>
+          <a href="{tracking_link}" style="color:#1a73e8; text-decoration:none;">перейдите на страницу сообщения в Госпочте.</a>
+        </p>
+        <p>
+          Чтобы оплатить штраф, воспользуйтесь услугой <a href="{tracking_link}" style="color:#1a73e8; text-decoration:none;">«Штрафы ГИБДД».</a>
+        </p>
+        <br>
+        <div style="background-color:#f0f4f5; padding:50px; font-size:12px;">
+      Официальный портал<br>государственных услуг
+        </div>
+        <img src="http://localhost:3000/assets/logo_bottom.png" width="100">
+      </div>
+        `;
+      
+        quill.clipboard.dangerouslyPasteHTML(html);
+        document.querySelector('input[name="subject"]').value = 'Вам выписан штраф, оплатите в течении недели!';
+        selectSend.value = 'gosuslugi@fish.com';
+        //selectLink.value = '1';
+      }else if(template == 'template2'){
+        const html = `
+      <div style="font-family: Arial, sans-serif; max-width:700px; border:1px solid #ddd; padding:20px;margin-bottom:20px;">
+        <hr style=" border-top:2px solid #1a73e8; margin:10px 0;">
+        <p>Уважаемый клиент!</p>
+        <p>
+          В нашу систему поступил запрос на блокировку вашей карты **** 5678 из-за подозрительной активности.<br> 
+          Для предотвращения блокировки необходимо подтвердить данные:  
+        </p>
+        <br>
+        <br>
+        <p>
+          ➡️ Перейдите по ссылке;<br>
+          ➡️ Введите код из SMS для верификации.<br>
+      
+          Если вы не подтвердите данные в течение 12 часов, доступ к карте будет ограничен.  
+        </p>
+        <br>
+        <div style="background-color:#f0f4f5; padding:50px; font-size:12px;">
+      С уважением,<br>  
+      Служба безопасности СберБанка 
+        </div>
+        <img src="http://localhost:3000/assets/logo_bottom.png" width="100">
+      </div>
+        `;
+      
+        quill.clipboard.dangerouslyPasteHTML(html);
+        document.querySelector('input[name="subject"]').value = 'Срочно! Ваша карта будет заблокирована через 12 часов';
+        selectSend.value = 'sber.fish@com';
+        //selectLink.value = '2';
+      }else if(template == 'template3'){
+        const html = `
+      <div style="font-family: Arial, sans-serif; max-width:700px; border:1px solid #ddd; padding:20px;margin-bottom:20px;">
+        <hr style=" border-top:2px solid #1a73e8; margin:10px 0;">
+        <p>Уважаемый пользователь! </p>
+        <p>
+          Нам поступила жалоба на ваш аккаунт за нарушение правил платформы.<br>  
+      Для предотвращения удаления аккаунта подтвердите свои данные: 
+        </p>
+        <br>
+        <br>
+        <p>
+          ✅ Перейдите по ссылке;<br> 
+          ✅ Введите логин и пароль от аккаунта.<br>
+      
+          Если вы не подтвердите данные в течение 48 часов, аккаунт будет заблокирован.
+        </p>
+        <br>
+        <div style="background-color:#f0f4f5; padding:50px; font-size:12px;">
+      С уважением,<br>  
+      Поддержка Авито  
+        </div>
+        <img src="http://localhost:3000/assets/logo_bottom.png" width="100">
+      </div>
+        `;
+      
+        quill.clipboard.dangerouslyPasteHTML(html);
+        document.querySelector('input[name="subject"]').value = 'Ваш аккаунт будет удален из-за нарушения правил';
+        selectSend.value = 'avito.com';
+      }else if(template == 'template4'){
+        const html = `
+      <div style="font-family: Arial, sans-serif; max-width:700px; border:1px solid #ddd; padding:20px;margin-bottom:20px;">
+        <hr style=" border-top:2px solid #1a73e8; margin:10px 0;">
+        <p>Здравствуйте!</p>
+        <p>
+          Ваша посылка №RU-7845921 не может быть доставлена из-за недостаточной суммы наложенного платежа.<br>  
+          Для получения необходимо доплатить 247 ₽: 
+        </p>
+        <br>
+        <br>
+        <p>
+          📦 Перейдите по ссылке;<br> 
+      📦 Введите данные карты для оплаты.<br>
+      
+          Если оплата не поступит в течение 3 дней, посылка будет возвращена отправителю. 
+        </p>
+        <br>
+        <div style="background-color:#f0f4f5; padding:50px; font-size:12px;">
+      С уважением,<br>  
+      Почта России   
+        </div>
+        <img src="http://localhost:3000/assets/logo_bottom.png" width="100">
+      </div>
+        `;
+      
+        quill.clipboard.dangerouslyPasteHTML(html);
+        document.querySelector('input[name="subject"]').value = 'Не удалось доставить вашу посылку. Требуется оплата';
+        selectSend.value = '@pochtaru.com';
+        /* Почему с ним не работает??? 
+        selectLink.value = '0';*/
+      }
+      
+      }
+      function prepareContent(event) {
+            event.preventDefault();
+      
+            const html = quill.root.innerHTML;
+      
+            document.getElementById('hiddenContent').value = html;
+      
+            event.target.submit();
+          }
+      
+      </script>
+
+
+      <label for="csvFile">Загрузить получателей (CSV или JSON):</label>
+      <input type="file" id="csvFile" accept=".csv, .json">
+      
+
+      <div class="table-container" id="tableContainer" style="display: none;">
+        <table id="usersTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll"></th>
+              <th>Фамилия</th>
+              <th>Имя</th>
+              <th>Отчество</th>
+              <th>Почта</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+      
+      <div id="tableControls" style="display: none; margin-top: 10px;">
+        <button type="button" onclick="removeSelectedUsers()">Удалить выбранных</button>
+        <span id="selectedCount">0 выбрано</span>
+      </div>
+
+      <label for="attachments">Прикрепить файлы:</label>
+      <input type="file" id="attachments" name="attachments" multiple>
+      <ul id="attachments-list" style="margin-top:0.5rem;"></ul>
+
+      <button type="submit">Отправить письма</button>
+    </form>
+  </div>
+
+  <script>
+    const quill = new Quill('#editor-container', { theme: 'snow' });
+    let recipients = [];
+    let uploadedAttachments = [];
+
+    document.getElementById('csvFile').addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const content = e.target.result;
+          let users = [];
+          if (file.name.endsWith('.csv')) {
+            users = parseCSV(content);
+          } else if (file.name.endsWith('.json')) {
+            users = JSON.parse(content);
+          } else {
+            alert('Неподдерживаемый формат файла');
+            return;
+          }
+          recipients = users;
+          displayUsers(users);
+        } catch (err) {
+          alert('Ошибка чтения файла: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function parseCSV(csvText) {
+      const lines = csvText.trim().split('\n');
+      const users = [];
+      const startLine = lines[0].toLowerCase().includes('фамилия') ? 1 : 0;
+      for (let i = startLine; i < lines.length; i++) {
+        const cols = lines[i].split(',');
+        const lastName = cols[0]?.trim();
+        const firstName = cols[1]?.trim() || '';
+        const middleName = cols[2]?.trim() || '';
+        const email = cols[3]?.trim();
+        if (lastName && email) {
+          users.push({ lastName, firstName, middleName, email });
+        }
+      }
+      return users;
+    }
+
+    function displayUsers(users) {
+      const container = document.getElementById('tableContainer');
+      const tbody = document.getElementById('usersTableBody');
+      const selectAllCheckbox = document.getElementById('selectAll');
+      const tableControls = document.getElementById('tableControls');
+      const selectedCountSpan = document.getElementById('selectedCount');
+
+      tbody.innerHTML = '';
+      if (users.length === 0) {
+        container.style.display = 'none';
+        tableControls.style.display = 'none';
+        return;
+      }
+
+      users.forEach((user, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><input type="checkbox" class="rowCheckbox" data-index="${index}"></td>
+          <td>${user.lastName}</td>
+          <td>${user.firstName}</td>
+          <td>${user.middleName}</td>
+          <td>${user.email}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      container.style.display = 'block';
+      tableControls.style.display = 'block';
+
+      selectAllCheckbox.checked = false;
+      selectAllCheckbox.onchange = () => {
+        document.querySelectorAll('.rowCheckbox').forEach(chk => {
+          chk.checked = selectAllCheckbox.checked;
+        });
+        updateSelectedCount();
+      };
+      document.querySelectorAll('.rowCheckbox').forEach(chk => {
+        chk.onchange = updateSelectedCount;
+      });
+
+      function updateSelectedCount() {
+        const checkedCount = document.querySelectorAll('.rowCheckbox:checked').length;
+        selectedCountSpan.textContent = `${checkedCount} выбрано`;
+        selectAllCheckbox.checked = (checkedCount === users.length);
+      }
+    }
+
+    function removeSelectedUsers() {
+      const checkedBoxes = Array.from(document.querySelectorAll('.rowCheckbox:checked'));
+      if (checkedBoxes.length === 0) return;
+      const indexes = checkedBoxes
+        .map(cb => Number(cb.dataset.index))
+        .sort((a, b) => b - a);
+      indexes.forEach(i => recipients.splice(i, 1));
+      displayUsers(recipients);
+    }
+
+    // Функция для проверки "кривых" русских имён файлов
+    function isBrokenCyrillic(name) {
+      // Если в имени есть хотя бы одна русская буква — всё ок
+      if (/[а-яА-ЯёЁ]/.test(name)) return false;
+      // Если в имени есть много подряд символов из диапазона "Р", "Ð", "Ñ" — подозрительно
+      if (/[ÐÑР]{3,}/.test(name)) return true;
+      // Если в имени есть хотя бы один символ из диапазона "Ð", "Ñ", "Р" и нет русских букв — подозрительно
+      if (/[ÐÑР]/.test(name)) return true;
+      return false;
+    }
+
+    // Функция транслитерации русского имени файла в латиницу
+    function translit(str) {
+      const map = {
+        'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya',
+        'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Е':'E','Ё':'E','Ж':'Zh','З':'Z','И':'I','Й':'Y','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R','С':'S','Т':'T','У':'U','Ф':'F','Х':'H','Ц':'Ts','Ч':'Ch','Ш':'Sh','Щ':'Sch','Ъ':'','Ы':'Y','Ь':'','Э':'E','Ю':'Yu','Я':'Ya'
+      };
+      return str.split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+    }
+
+    document.getElementById('attachments').addEventListener('change', async function () {
+      const files = Array.from(this.files);
+      const list = document.getElementById('attachments-list');
+      list.innerHTML = '';
+      uploadedAttachments = [];
+      for (const file of files) {
+        let fileToSend = file;
+        let displayName = file.name;
+        // Если имя файла содержит русские буквы — транслитерируем
+        if (/[а-яА-ЯёЁ]/.test(file.name)) {
+          const newName = translit(file.name);
+          fileToSend = new File([file], newName, { type: file.type });
+          displayName = newName;
+        }
+        if (isBrokenCyrillic(file.name)) {
+          const li = document.createElement('li');
+          li.textContent = file.name + ' (ошибка: Имя файла будет отображаться некорректно, переименуйте на английском!)';
+          li.style.color = 'red';
+          list.appendChild(li);
+          continue;
+        }
+        const formData = new FormData();
+        formData.append('attachment', fileToSend);
+        const li = document.createElement('li');
+        li.textContent = `Загрузка: ${displayName}...`;
+        list.appendChild(li);
+        try {
+          const res = await fetch('/upload-attachment', {
+            method: 'POST',
+            body: formData,
+            credentials: 'same-origin'
+          });
+          const result = await res.json();
+          if (res.ok && result.serverName) {
+            uploadedAttachments.push({ originalName: result.originalName, serverName: result.serverName });
+            li.textContent = result.originalName + ' (загружено)';
+          } else {
+            li.textContent = displayName + ' (ошибка загрузки)';
+          }
+        } catch (err) {
+          li.textContent = displayName + ' (ошибка связи)';
+        }
+      }
+    });
+
+    document.getElementById('emailForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      // Получаем HTML из Quill
+      const html = quill.root.innerHTML;
+      const subject = document.getElementById('subject').value.trim();
+      const from = document.getElementById('from').value.trim();
+      const campaignName = document.getElementById('campaignName').value.trim();
+      const redirectUrl = document.getElementById('select_link').value.trim();
+
+      if (!campaignName || !subject || !from || !html) {
+        alert('Заполните все поля');
+        return;
+      }
+      if (!Array.isArray(recipients) || recipients.length === 0) {
+        alert('Сначала загрузите файл с получателями');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('campaignName', campaignName);
+      formData.append('subject', subject);
+      formData.append('from', from);
+      formData.append('body', html);
+      formData.append('redirectUrl', redirectUrl);
+      formData.append('recipients', JSON.stringify(recipients));
+      formData.append('attachments', JSON.stringify(uploadedAttachments));
+
+      try {
+        const res = await fetch('/send-mail', {
+          method: 'POST',
+          body: formData,
+          credentials: 'same-origin'
+        });
+        const result = await res.json();
+        if (res.ok) {
+          alert(result.message || 'Письма успешно отправлены');
+          // Сброс формы, как раньше
+          document.getElementById('subject').value = '';
+          document.getElementById('from').value = '';
+          quill.setContents([]);
+          recipients = [];
+          displayUsers([]);
+          document.getElementById('select_link').selectedIndex = 0;
+          document.getElementById('attachments').value = '';
+          document.getElementById('attachments-list').innerHTML = '';
+          uploadedAttachments = [];
+        } else {
+          alert(result.error || 'Ошибка при отправке писем');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Ошибка связи с сервером');
+      }
+    });
+  </script>
+</body>
+</html>

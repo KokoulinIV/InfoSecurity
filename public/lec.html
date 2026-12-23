@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор лекций</title>
+  <link rel="stylesheet" href="styles_lec.css">
+</head>
+<body>
+  <a href="/admin.html" class="home-link">Главная</a>
+  <h1 class="page-title">Конструктор лекций</h1>
+
+  <div class="lecture-container">
+    <label for="lectureTitle">Название лекции:</label>
+    <input type="text" id="lectureTitle" placeholder="Введите название...">
+
+    <div id="blocksContainer"></div>
+
+    <button class="submit-btn" onclick="addBlock()">+ Добавить блок</button>
+    <button class="submit-btn" onclick="generateLecture()">Сгенерировать лекцию</button>
+    <button class="submit-btn" onclick="generateLectureHTML()">Сгенерировать HTML</button>
+    <button class="submit-btn" onclick="downloadLectureHTML()">Скачать HTML</button>
+    <button class="submit-btn" onclick="editLecture()">Очистить предпросмотр</button>
+
+    <div id="lecture-html-output" class="code-output"></div>
+    <div id="preview" class="lecture-preview"></div>
+  </div>
+
+  <script src="gen_lec.js"></script>
+</body>
+</html>

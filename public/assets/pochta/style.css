@@ -1,0 +1,153 @@
+/* Общие стили */
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+  display: flex;
+  height: 100vh;
+  background-color: #f0f2fa;
+}
+
+/* Левая и правая часть */
+.left, .right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.left {
+  background-color: #fff;
+  flex-direction: column;
+  box-shadow: inset -1px 0 0 #e0e0e0;
+}
+
+.right {
+  background-color: #e7ecff;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* Заголовок */
+h1 {
+  color: #0047ff;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Входная форма */
+.login-box {
+  width: 320px;
+  background: #fff;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Вкладки */
+.tabs {
+  display: flex;
+  margin-bottom: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 0;
+  background: #f4f6f8;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.tab.active {
+  background: #fff;
+  color: #0047ff;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 #0047ff;
+}
+
+/* Поле ввода */
+input[type="text"], input[type="email"], input[type="tel"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* Кнопка */
+.login-button {
+  background: #0047ff;
+  color: white;
+  border: none;
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.login-button:hover {
+  background: #0033cc;
+}
+
+/* Ссылка на Госуслуги */
+.gosuslugi-link {
+  margin-top: 18px;
+  font-size: 14px;
+  text-align: center;
+  color: #444;
+}
+
+.gosuslugi-link a {
+  color: #0047ff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.gosuslugi-link a:hover {
+  text-decoration: underline;
+}
+
+/* Бонусный блок */
+.bonus-text {
+  max-width: 320px;
+  font-size: 18px;
+  color: #1f1f1f;
+}
+
+.bonus-text h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.bonus-text p {
+  font-size: 20px;
+  color: #444;
+}
+/* Анимация появления */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#bonus-text, #bonus-image {
+  opacity: 0;
+  animation: fade-in 0.6s ease forwards;
+  animation-delay: 0.2s;
+}

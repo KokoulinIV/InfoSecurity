@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Клонирование сайтов</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #353535, #1a1a1a);
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 800px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .input-group {
+      display: flex;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    input[type="url"] {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .clone-btn {
+      background-color: #2a72e8;
+      color: white;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .save-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .download-btn {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    #cloned-content {
+      margin-top: 30px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      padding: 15px;
+      border-radius: 12px;
+      max-height: 400px;
+      overflow: auto;
+    }
+
+    @media (max-width: 600px) {
+      .input-group {
+        flex-direction: column;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(0,0,0,0.1);
+      border-top-color: #2a72e8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Клонирование сайтов</h1>
+
+    <div class="input-group">
+      <input type="url" id="url-input" placeholder="Введите URL (например: https://example.com)">
+      <button class="clone-btn" id="clone-btn">Клонировать</button>
+    </div>
+
+    <div class="action-buttons">
+      <button class="save-btn" id="save-btn">Сохранить</button>
+      <button class="download-btn" id="download-btn">Скачать ZIP</button>
+    </div>
+    <div id="loading" style="display:none; margin-top: 20px; text-align: center;">
+      <div class="spinner"></div>
+      <p style="margin-top: 10px; color: #666;">Клонируем сайт, пожалуйста подождите...</p>
+    </div>
+    <iframe 
+      id="cloned-content" 
+      sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
+      style="width:100%; height:500px; border:none; border-radius: 12px; margin-top: 5%;"
+    ></iframe>
+  </div>
+
+  <script>
+    let currentUrl = '';
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('clone-btn').addEventListener('click', cloneSite);
+      document.getElementById('save-btn').addEventListener('click', saveClone);
+      document.getElementById('download-btn').addEventListener('click', downloadClone);
+    });
+
+    async function cloneSite() {
+      const urlInput = document.getElementById('url-input').value.trim();
+      const loading = document.getElementById('loading');
+      const frame = document.getElementById('cloned-content');
+
+      if (!urlInput) return alert('Введите URL сайта');
+      
+      let url;
+      try {
+        url = urlInput.startsWith('http') ? urlInput : `https://${urlInput}`;
+        new URL(url);
+      } catch {
+        return alert('Введите корректный URL (например: example.com или https://example.com)');
+      }
+
+      loading.style.display = 'block';
+      frame.src = 'about:blank';
+
+      try {
+        const response = await fetch(`/clone?url=${encodeURIComponent(url)}`);
+        
+        if (!response.ok) {
+          throw new Error(`Ошибка HTTP: ${response.status}`);
+        }
+
+        const html = await response.text();
+        
+        const blob = new Blob([html], { type: 'text/html; charset=utf-8' });
+        
+        if (frame.src && frame.src.startsWith('blob:')) {
+          URL.revokeObjectURL(frame.src);
+        }
+        
+        frame.src = URL.createObjectURL(blob);
+        currentUrl = url;
+        
+      } catch (error) {
+        console.error('Ошибка:', error);
+        
+        const errorHTML = `
+          <!DOCTYPE html>
+          <html><head><meta charset="utf-8"></head>
+          <body style="font-family: Arial; padding: 20px;">
+            <h2 style="color: #d9534f;">Ошибка при клонировании</h2>
+            <p><strong>URL:</strong> ${url}</p>
+            <p><strong>Ошибка:</strong> ${error.message}</p>
+            <button onclick="window.location.reload()">Попробовать снова</button>
+          </body></html>
+        `;
+        
+        const blob = new Blob([errorHTML], { type: 'text/html; charset=utf-8' });
+        frame.src = URL.createObjectURL(blob);
+        
+      } finally {
+        loading.style.display = 'none';
+      }
+    }
+
+    async function saveClone() {
+      if (!currentUrl) {
+        return alert('Сначала клонируйте сайт');
+      }
+
+      const frame = document.getElementById('cloned-content');
+      const loading = document.getElementById('loading');
+      
+      try {
+        loading.style.display = 'block';
+        
+        const html = await fetch(frame.src).then(r => r.text());
+        
+        const response = await fetch('/save-clone', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            url: currentUrl,
+            html: html
+          })
+        });
+
+        const result = await response.json();
+        alert(result.message || 'Клон успешно сохранен');
+        
+      } catch (error) {
+        console.error('Ошибка сохранения:', error);
+        alert('Ошибка при сохранении: ' + error.message);
+      } finally {
+        loading.style.display = 'none';
+      }
+    }
+
+    function downloadClone() {
+      if (!currentUrl) {
+        return alert('Сначала клонируйте сайт');
+      }
+      
+      try {
+        const domain = new URL(currentUrl).hostname.replace('www.', '');
+        window.open(`/download-clone?url=${encodeURIComponent(currentUrl)}`, '_blank');
+      } catch (error) {
+        console.error('Ошибка скачивания:', error);
+        alert('Ошибка при скачивании: ' + error.message);
+      }
+    }
+  </script>
+
+</body>
+</html>

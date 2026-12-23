@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 1: Цифровая безопасность | Кибербезопасность</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <style>
+        /* Дополнительные стили для улучшения визуализации */
+        .scenario-block {
+            background: rgba(174, 129, 255, 0.12);
+            border-left: 4px solid #ae81ff;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .reasons-list {
+            counter-reset: reason-counter;
+            margin: 30px 0;
+        }
+        
+        .reasons-list li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            list-style: none;
+        }
+        
+        .reasons-list li::before {
+            counter-increment: reason-counter;
+            content: counter(reason-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #00eaff, #ae81ff);
+            color: #161a1f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 0 10px rgba(0, 234, 255, 0.4);
+        }
+        
+        .reflection-block {
+            background: rgba(0, 234, 255, 0.08);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .reflection-block::before {
+            content: "!";
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            background: #00eaff;
+            color: #161a1f;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.6);
+        }
+        
+        .solution-block {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 35px 0 20px;
+            text-align: center;
+        }
+        
+        .digital-analogy {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            font-style: italic;
+            border-top: 2px dashed #00eaff;
+            border-bottom: 2px dashed #00eaff;
+        }
+        
+        .emphasis {
+            color: #00ff88;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+        }
+        
+        .term {
+            color: #ae81ff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section intro-section">
+            <div class="section-header">
+                <h2>Урок 1: Введение в ИБ</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <p>Представьте, что завтра вы просыпаетесь и обнаруживаете:</p>
+                </div>
+                
+                <div class="scenario-block">
+                    <ul class="scenario-list">
+                        <li><span class="term">Ваш банковский счет пуст.</span> Деньги, копившиеся годами, исчезли бесследно. Злоумышленники просто перевели их на свои счета, пока вы спали.</li>
+                        <li><span class="term">Ваши личные фото и переписки гуляют по интернету.</span> Интимные снимки, семейные тайны, рабочие секреты – все это выставлено на всеобщее обозрение или продается в даркнете.</li>
+                        <li><span class="term">Ваши соцсети взломаны.</span> От вашего имени рассылаются оскорбления, фейковые просьбы о деньгах друзьям, политические провокации.</li>
+                        <li><span class="term">На ваше имя оформлены кредиты или покупки</span> на огромные суммы. Вы узнаете об этом, когда коллекторы начинают названивать днем и ночью.</li>
+                        <li><span class="term">Ваш компьютер или телефон заблокирован.</span> На экране – угрожающее сообщение: "Все ваши файлы зашифрованы. Заплатите 1000$ в биткоинах, и может быть, мы их вернем".</li>
+                        <li><span class="term">Вы стали жертвой шантажа (сексторшн).</span> Кто-то угрожает разослать ваши компрометирующие фото или переписки всем вашим контактам, если вы не заплатите прямо сейчас.</li>
+                    </ul>
+                </div>
+                
+                <div class="reality-check">
+                    <p>Это не сценарий фильма. Это <span class="emphasis">РЕАЛЬНОСТЬ</span>, которая происходит с тысячами людей <span class="emphasis">КАЖДЫЙ ДЕНЬ</span>.</p>
+                </div>
+                
+                <div class="attack-reasons">
+                    <h3>Почему ЭТО происходит с обычными людьми?</h3>
+                    <p>Потому что злоумышленники знают:</p>
+                    
+                    <ol class="reasons-list">
+                        <li><span class="term">Вы – "легкая добыча".</span> Им проще найти 1000 человек, которые:
+                            <ul>
+                                <p>Кликают на любую заманчивую ссылку ("Вы выиграли iPhone!", "Срочно обновите данные карты!")</p>
+                                <p>Используют один и тот же простой пароль везде</p>
+                                <p>Качают программы с пиратских сайтов</p>
+                                <p>Охотно рассказывают о себе всё в соцсетях</p>
+                                <p>Подключаются к любому бесплатному Wi-Fi</p>
+                            </ul>
+                        </li>
+                        <li><span class="term">Ваши данные – это ДЕНЬГИ.</span> Украденные логины/пароли, номера карт, паспортные данные – все это продается на черных рынках.</li>
+                        <li><span class="term">Технологии делают атаки МАССОВЫМИ и ДЕШЕВЫМИ.</span> Автоматические программы за секунды обстреливают тысячи людей фишинговыми письмами.</li>
+                        <li><span class="term">Опасность везде:</span> Ваш смартфон, "умный" телевизор, камера видеоняни, фитнес-браслет – все это потенциальная дверь для злоумышленника.</li>
+                    </ol>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Игнорировать информационную безопасность сегодня – это как ходить по темному переулку, размахивая пачкой денег и крича: "Заберите у меня все!"</p>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Задумайтесь на минутку:</h3>
+                    <p>Сколько вашей жизни хранится в цифре? Фото? Финансы? Переписка? Работа? Репутация?</p>
+                    <p>Что будет, если ЭТО украдут, уничтожат или используют против вас?</p>
+                    <p>Цифровой мир – это не виртуальность. Это продолжение вашей реальной жизни. И угрозы здесь – самые что ни на есть <span class="emphasis">РЕАЛЬНЫЕ</span>: потеря денег, разрушенная репутация, шантаж, эмоциональная травма.</p>
+                </div>
+                
+                <div class="solution-block">
+                    <h3>Но есть и хорошие новости:</h3>
+                    <p>Вы можете <span class="emphasis">ЗАЩИТИТЬСЯ</span>. Большинства этих кошмаров можно избежать, понимая угрозы и зная простые, но <span class="emphasis">КРИТИЧЕСКИ важные правила цифровой гигиены</span>.</p>
+                    <p>Именно этому и посвящены следующие уроки.</p>
+                </div>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <div style="margin: 0 auto; width: fit-content;">
+                <a href="theory1.2.html" class="nav-button next-button">Следующая лекция →</a>
+            </div>
+        </div>
+        
+    </main>
+</body>
+</html>

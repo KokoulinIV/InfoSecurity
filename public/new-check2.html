@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебные рассылки - Админка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: #0180ff;
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: #bdc3c7;
+            font-size: 1rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        /* Стили для выбора получателей */
+        .recipients-section {
+            border: 2px solid #ecf0f1;
+            border-radius: 6px;
+            padding: 1.5rem;
+            background: #fafafa;
+        }
+        
+        .department {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .department:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .department-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .department-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .department-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+        
+        .users-list {
+            margin-left: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.25rem;
+        }
+        
+        .user-item:hover {
+            background: #ecf0f1;
+        }
+        
+        .user-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.75rem;
+        }
+        
+        .user-role {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+        
+        .role-student { background: #e8f6f3; color: #27ae60; }
+        .role-teacher { background: #e8f4fd; color: #2980b9; }
+        .role-staff { background: #fef9e7; color: #f39c12; }
+        
+        /* Статус отправки */
+        .status {
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            display: none;
+        }
+        
+        .status-success {
+            background: #d5f4e6;
+            color: #27ae60;
+            border: 1px solid #2ecc71;
+        }
+        
+        .status-error {
+            background: #fadbd8;
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+        }
+        
+        .status-info {
+            background: #d6eaf8;
+            color: #2980b9;
+            border: 1px solid #3498db;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #ecf0f1;
+            border-radius: 6px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Система рассылок</h1>
+            <div class="subtitle">Проверка осведомленности о фишинге</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Форма создания рассылки -->
+        <div class="card">
+            <h2>Создание новой рассылки</h2>
+            
+            <div id="status" class="status"></div>
+            <!-- Блок выбора шаблона -->
+        <div class="form-group">
+            <label for="templateSelect">Шаблон фишингового письма:</label>
+            <select id="templateSelect" onchange="loadTemplate(this.value)">
+                <option value="">-- Выберите шаблон --</option>
+                <!-- Шаблоны загружаются динамически -->
+            </select>
+            <div style="margin-top: 0.5rem;">
+                <button type="button" class="btn btn-small" onclick="loadTemplates()">🔄 Обновить шаблоны</button>
+                <button type="button" class="btn btn-small" onclick="showTemplateManager()">📁 Управление шаблонами</button>
+            </div>
+        </div>
+            <form id="campaignForm">
+                <!-- Выбор получателей -->
+                <div class="form-group">
+                    <label>Получатели:</label>
+                    <div class="recipients-section">
+                        <div id="departmentsList">
+                            <!-- Динамически загружаемые кафедры -->
+                            <div class="loading">Загрузка данных...</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Блок предпросмотра получателей -->
+                <div class="form-group" id="recipientsPreview" style="display: none;">
+                    <label>Предпросмотр получателей:</label>
+                    <div class="recipients-section">
+                        <div id="selectedRecipientsList" style="max-height: 200px; overflow-y: auto;">
+                            <!-- Список выбранных получателей -->
+                        </div>
+                        <div style="margin-top: 1rem; padding: 1rem; background: #e8f4fd; border-radius: 4px;">
+                            <strong>Всего выбрано получателей: <span id="recipientsCount">0</span></strong>
+                            <button type="button" class="btn btn-small" onclick="clearAllRecipients()" 
+                                    style="margin-left: 1rem; background: #e74c3c;">
+                                🗑️ Очистить всех
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-small" onclick="updateRecipientsPreview()">
+                        🔄 Обновить предпросмотр
+                    </button>
+                </div>
+                <!-- Форма письма -->
+                <div class="form-group">
+                    <label for="subject">Тема письма:</label>
+                    <input type="text" id="subject" required placeholder="Например: Срочно! Проверка вашего аккаунта">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Текст письма (HTML):</label>
+                    <textarea id="message" required placeholder="Введите текст фишингового письма..."></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn" class="btn">
+                    Отправить рассылку
+                </button>
+            </form>
+        </div>
+
+        <!-- Статистика отправки -->
+        <div class="card" id="resultsCard" style="display: none;">
+            <h2>Результаты отправки</h2>
+            <div class="stats" id="resultsStats">
+                <!-- Статистика будет здесь -->
+            </div>
+            <div id="detailedResults"></div>
+        </div>
+        
+        <!-- История рассылок -->
+        <div class="card">
+            <h2>История рассылок</h2>
+            <!-- Фильтры истории -->
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <div>
+                    <label style="display: block; font-size: 0.9rem; margin-bottom: 0.25rem;">Поиск по теме:</label>
+                    <input type="text" id="searchSubject" placeholder="Введите тему..." 
+                        style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"
+                        oninput="filterCampaigns()">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 0.9rem; margin-bottom: 0.25rem;">Дата с:</label>
+                    <input type="date" id="dateFrom" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"
+                        onchange="filterCampaigns()">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 0.9rem; margin-bottom: 0.25rem;">Дата по:</label>
+                    <input type="date" id="dateTo" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"
+                        onchange="filterCampaigns()">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 0.9rem; margin-bottom: 0.25rem;">Статус:</label>
+                    <select id="statusFilter" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"
+                            onchange="filterCampaigns()">
+                        <option value="all">Все</option>
+                        <option value="safe">Безопасно (нет кликов)</option>
+                        <option value="risk">Есть риск (есть клики)</option>
+                        <option value="high_risk">Высокий риск (>20% кликов)</option>
+                    </select>
+                </div>
+                <div style="align-self: end;">
+                    <button class="btn" onclick="loadCampaigns()">🔄 Обновить</button>
+                    <button class="btn btn-small" onclick="clearFilters()">❌ Сбросить фильтры</button>
+                </div>
+            </div>
+            <div id="campaignsList" style="margin-top: 1rem;">
+                <!-- Список рассылок -->
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let allDepartments = [];
+        let selectedRecipients = new Set();
+        let selectedGroups = [];
+        // Загрузка кафедр и пользователей при старте
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDepartments();
+            loadCampaigns();
+        });
+
+        // Загрузка списка кафедр
+        async function loadDepartments() {
+            try {
+                const response = await fetch('/api/departments');
+                allDepartments = await response.json();
+                renderDepartments();
+            } catch (error) {
+                showStatus('Ошибка загрузки данных: ' + error.message, 'error');
+            }
+        }
+
+        // Отрисовка кафедр и пользователей
+        function renderDepartments() {
+            const container = document.getElementById('departmentsList');
+            
+            if (allDepartments.length === 0) {
+                container.innerHTML = '<div class="status status-info">Нет данных о кафедрах и пользователях</div>';
+                return;
+            }
+
+            container.innerHTML = allDepartments.map(dept => `
+                <div class="department">
+                    <div class="department-header">
+                        <div class="department-name">🎓 ${dept.name}</div>
+                        <div class="department-actions">
+                            <button type="button" class="btn btn-small" onclick="selectDepartment(${dept.id}, 'all')">Вся кафедра</button>
+                            <button type="button" class="btn btn-small" onclick="selectDepartment(${dept.id}, 'student')">Только студенты</button>
+                            <button type="button" class="btn btn-small" onclick="selectDepartment(${dept.id}, 'teacher')">Только преподаватели</button>
+                        </div>
+                    </div>
+                    
+                    <div class="users-list">
+                        ${dept.Users.map(user => `
+                            <div class="user-item">
+                                <input type="checkbox" id="user_${user.id}" 
+                                       onchange="toggleUser(${user.id}, ${dept.id}, this.checked)"
+                                       data-dept="${dept.id}" data-user="${user.id}">
+                                <label for="user_${user.id}">
+                                    ${user.name} 
+                                    <span class="user-role role-${user.role}">${getRoleLabel(user.role)}</span>
+                                    <br><small>${user.email}</small>
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Вспомогательные функции
+        function getRoleLabel(role) {
+            const labels = {
+                'student': 'Студент',
+                'teacher': 'Преподаватель', 
+                'staff': 'Сотрудник'
+            };
+            return labels[role] || role;
+        }
+
+        // Выбор группы пользователей (УПРОЩЕННАЯ)
+function selectDepartment(departmentId, role) {
+    const department = allDepartments.find(d => d.id === departmentId);
+    if (!department) return;
+
+    let addedCount = 0;
+    
+    department.Users.forEach(user => {
+        if (role === 'all' || user.role === role) {
+            if (!selectedRecipients.has(user.id)) {
+                selectedRecipients.add(user.id);
+                addedCount++;
+            }
+            const checkbox = document.getElementById(`user_${user.id}`);
+            if (checkbox) checkbox.checked = true;
+        }
+    });
+
+    showStatus(`Добавлено ${addedCount} получателей: ${department.name} - ${role === 'all' ? 'все пользователи' : getRoleLabel(role)}`, 'info');
+    updateRecipientsPreview();
+}
+
+// Переключение отдельного пользователя (УПРОЩЕННАЯ)
+function toggleUser(userId, departmentId, isSelected) {
+    if (isSelected) {
+        selectedRecipients.add(userId);
+    } else {
+        selectedRecipients.delete(userId);
+    }
+    
+    updateRecipientsPreview();
+}
+
+// Очистка всего выбора (УПРОЩЕННАЯ)
+function clearAllRecipients() {
+    selectedRecipients.clear();
+    
+    // Сбрасываем все чекбоксы
+    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        checkbox.checked = false;
+    });
+    
+    updateRecipientsPreview();
+    showStatus('Все получатели очищены', 'info');
+}
+
+        // Отправка формы рассылки (ИСПРАВЛЕННАЯ)
+document.getElementById('campaignForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    if (selectedRecipients.size === 0) {
+        showStatus('❌ Не выбрано ни одного получателя!', 'error');
+        return;
+    }
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const originalText = submitBtn.innerHTML;
+    
+    try {
+        submitBtn.innerHTML = '<div class="loading"></div> Отправка...';
+        submitBtn.disabled = true;
+
+        // Преобразуем Set в массив ID пользователей
+        const selectedUserIds = Array.from(selectedRecipients);
+
+        const formData = {
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value,
+            selectedUserIds: selectedUserIds // Просто массив ID, без сложной группировки
+        };
+
+        console.log('Отправка данных:', {
+            subject: formData.subject,
+            selectedUsersCount: formData.selectedUserIds.length,
+            selectedUserIds: formData.selectedUserIds
+        });
+
+        const response = await fetch('/api/send-campaign', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showResults(result);
+            showStatus(`✅ Рассылка отправлена успешно! Отправлено писем: ${result.sent} из ${result.totalRecipients}`, 'success');
+            
+            // Сбрасываем форму и выбор
+            document.getElementById('campaignForm').reset();
+            clearAllRecipients();
+            loadCampaigns(); // Обновляем историю
+            
+            // Показываем детали отправки
+            console.log('Детали отправки:', result.results);
+            
+        } else {
+            throw new Error(result.error || 'Неизвестная ошибка');
+        }
+        
+    } catch (error) {
+        showStatus('❌ Ошибка отправки: ' + error.message, 'error');
+        console.error('Ошибка отправки:', error);
+    } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+});
+                // Обновляем предпросмотр получателей
+        // Обновляем предпросмотр получателей (С ПРОВЕРКОЙ)
+async function updateRecipientsPreview() {
+    const container = document.getElementById('selectedRecipientsList');
+    const countElement = document.getElementById('recipientsCount');
+    const previewSection = document.getElementById('recipientsPreview');
+    
+    if (selectedRecipients.size === 0) {
+        container.innerHTML = '<div style="padding: 1rem; text-align: center; color: #666;">Нет выбранных получателей</div>';
+        countElement.textContent = '0';
+        previewSection.style.display = 'none';
+        return;
+    }
+    
+    try {
+        // Получаем данные выбранных пользователей
+        const response = await fetch('/api/users');
+        const allUsers = await response.json();
+        const selectedUsers = allUsers.filter(user => selectedRecipients.has(user.id));
+        
+        // Проверяем, что нашли всех выбранных пользователей
+        if (selectedUsers.length !== selectedRecipients.size) {
+            console.warn('Не все выбранные пользователи найдены в БД');
+        }
+        
+        container.innerHTML = selectedUsers.map(user => `
+            <div class="user-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid #eee;">
+                <div>
+                    <strong>${user.name}</strong>
+                    <span class="user-role role-${user.role}">${getRoleLabel(user.role)}</span>
+                    <div style="font-size: 0.8rem; color: #666;">${user.email}</div>
+                    <div style="font-size: 0.8rem; color: #888;">${user.Department ? user.Department.name : 'Без кафедры'}</div>
+                    <div style="font-size: 0.7rem; color: #999;">ID: ${user.id}</div>
+                </div>
+                <button type="button" class="btn btn-small" style="background: #e74c3c; padding: 0.25rem 0.5rem;" 
+                        onclick="deselectUser(${user.id})">✕</button>
+            </div>
+        `).join('');
+        
+        countElement.textContent = selectedUsers.length;
+        previewSection.style.display = 'block';
+        
+        // Логируем для отладки
+        console.log('Выбранные пользователи:', selectedUsers.map(u => ({id: u.id, name: u.name})));
+        
+    } catch (error) {
+        console.error('Ошибка загрузки данных пользователей:', error);
+        container.innerHTML = '<div style="color: #e74c3c;">Ошибка загрузки данных</div>';
+    }
+}
+
+        // Удаление пользователя из выбора
+        function deselectUser(userId) {
+            selectedRecipients.delete(userId);
+            updateRecipientsPreview();
+        }
+
+        // Очистка всего выбора
+        function clearAllRecipients() {
+            selectedRecipients.clear();
+            selectedGroups = [];
+            
+            // Сбрасываем все чекбоксы
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            updateRecipientsPreview();
+            showStatus('Все получатели очищены', 'info');
+        }
+        // Показать результаты отправки
+        function showResults(result) {
+            const resultsCard = document.getElementById('resultsCard');
+            const stats = document.getElementById('resultsStats');
+            const details = document.getElementById('detailedResults');
+            
+            stats.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-number">${result.totalRecipients}</div>
+                    <div class="stat-label">Всего получателей</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #27ae60;">${result.sent}</div>
+                    <div class="stat-label">Успешно отправлено</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #e74c3c;">${result.errors}</div>
+                    <div class="stat-label">Ошибок отправки</div>
+                </div>
+            `;
+            
+            if (result.errors > 0) {
+                const errorEmails = result.results.filter(r => r.status === 'error');
+                details.innerHTML = `
+                    <h3>Ошибки отправки:</h3>
+                    <div style="max-height: 200px; overflow-y: auto; margin-top: 1rem;">
+                        ${errorEmails.map(email => `
+                            <div style="padding: 0.5rem; background: #fadbd8; margin-bottom: 0.5rem; border-radius: 4px;">
+                                <strong>${email.email}</strong>: ${email.error}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                details.innerHTML = '';
+            }
+            
+            resultsCard.style.display = 'block';
+        }
+
+        // Загрузка истории рассылок
+        async function loadCampaigns() {
+            try {
+                const response = await fetch('/api/campaigns');
+                const campaigns = await response.json();
+                
+                const container = document.getElementById('campaignsList');
+                
+                if (campaigns.length === 0) {
+                    container.innerHTML = '<div class="status status-info">Нет отправленных рассылок</div>';
+                    return;
+                }
+                
+                container.innerHTML = campaigns.map(campaign => `
+                    <div style="border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 6px;">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <strong>${campaign.subject}</strong>
+                                <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+                                    ${new Date(campaign.sentAt).toLocaleString('ru-RU')}
+                                </div>
+                            </div>
+                            <div style="background: #3498db; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">
+                                ${campaign.recipientsCount} получателей
+                            </div>
+                        </div>
+                        <div style="margin-top: 0.5rem; color: #555; font-size: 0.9rem;">
+                            ${campaign.message.substring(0, 100)}${campaign.message.length > 100 ? '...' : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Ошибка загрузки истории:', error);
+            }
+        }
+
+        // Показать статус
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = `status status-${type}`;
+            statusEl.style.display = 'block';
+            
+            setTimeout(() => {
+                statusEl.style.display = 'none';
+            }, 5000);
+        }
+        // Функция для просмотра детальной статистики
+async function viewCampaignStats(campaignId) {
+    try {
+        const response = await fetch(`/api/campaigns/${campaignId}/stats`);
+        const stats = await response.json();
+        
+        showDetailedStats(stats);
+    } catch (error) {
+        showStatus('Ошибка загрузки статистики: ' + error.message, 'error');
+    }
+}
+
+// Показать детальную статистику
+function showDetailedStats(stats) {
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    `;
+    
+    const modalContent = document.createElement('div');
+    modalContent.style.cssText = `
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        max-width: 90%;
+        max-height: 90%;
+        overflow-y: auto;
+        width: 800px;
+    `;
+    
+    const { summary, userStats, campaign } = stats;
+    
+    modalContent.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2>📊 Статистика рассылки</h2>
+            <button id="closeStatsModal" style="background: #e74c3c; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Закрыть</button>
+        </div>
+        
+        <div style="background: #f8f9fa; padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+            <strong>Тема:</strong> ${campaign.subject}<br>
+            <strong>Отправлено:</strong> ${new Date(campaign.sentAt).toLocaleString('ru-RU')}
+        </div>
+        
+        <div class="stats" style="margin-bottom: 2rem;">
+            <div class="stat-item">
+                <div class="stat-number">${summary.totalRecipients}</div>
+                <div class="stat-label">Всего получателей</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" style="color: #3498db;">${summary.uniqueOpens}</div>
+                <div class="stat-label">Уникальных открытий</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" style="color: #e74c3c;">${summary.uniqueClicks}</div>
+                <div class="stat-label">Уникальных кликов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" style="color: #27ae60;">${Math.round((summary.uniqueOpens / summary.totalRecipients) * 100)}%</div>
+                <div class="stat-label">Открытий</div>
+            </div>
+        </div>
+        
+        <h3>Детали по пользователям:</h3>
+        <div style="max-height: 400px; overflow-y: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #34495e; color: white;">
+                        <th style="padding: 0.75rem; text-align: left;">Пользователь</th>
+                        <th style="padding: 0.75rem; text-align: center;">Открытия</th>
+                        <th style="padding: 0.75rem; text-align: center;">Клики</th>
+                        <th style="padding: 0.75rem; text-align: center;">Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${Object.values(userStats).map(stat => `
+                        <tr style="border-bottom: 1px solid #ecf0f1;">
+                            <td style="padding: 0.75rem;">
+                                <strong>${stat.user.name}</strong><br>
+                                <small>${stat.user.email}</small><br>
+                                <span class="user-role role-${stat.user.role}">${getRoleLabel(stat.user.role)}</span>
+                            </td>
+                            <td style="padding: 0.75rem; text-align: center;">
+                                ${stat.opens.length}
+                                ${stat.opens.length > 0 ? `<br><small>${new Date(stat.opens[0].openedAt).toLocaleTimeString('ru-RU')}</small>` : ''}
+                            </td>
+                            <td style="padding: 0.75rem; text-align: center;">
+                                ${stat.clicks.length}
+                                ${stat.clicks.length > 0 ? `
+                                    <br><small>
+                                        ${stat.clicks.map(click => 
+                                            `<div>${new Date(click.clickedAt).toLocaleTimeString('ru-RU')}</div>`
+                                        ).join('')}
+                                    </small>
+                                ` : ''}
+                            </td>
+                            <td style="padding: 0.75rem; text-align: center;">
+                                ${stat.clicks.length > 0 ? 
+                                    '<span style="color: #e74c3c; font-weight: bold;">⚠️ Повёлся</span>' : 
+                                    stat.opens.length > 0 ? 
+                                    '<span style="color: #f39c12;">👀 Открыл</span>' : 
+                                    '<span style="color: #27ae60;">✅ Не открыл</span>'
+                                }
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <button class="btn" onclick="sendTrainingToClickedUsers(${campaign.id})">
+                📚 Отправить обучение тем, кто повёлся
+            </button>
+        </div>
+    `;
+    
+    modal.appendChild(modalContent);
+    document.body.appendChild(modal);
+    
+    // Добавляем обработчик закрытия
+    const closeButton = document.getElementById('closeStatsModal');
+    closeButton.addEventListener('click', function() {
+        document.body.removeChild(modal);
+    });
+    
+    // Закрытие по клику на overlay (вне контента)
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            document.body.removeChild(modal);
+        }
+    });
+    
+    // Закрытие по ESC
+    const closeOnEsc = function(e) {
+        if (e.key === 'Escape') {
+            document.body.removeChild(modal);
+            document.removeEventListener('keydown', closeOnEsc);
+        }
+    };
+    document.addEventListener('keydown', closeOnEsc);
+    
+    // Удаляем обработчик ESC при закрытии модалки
+    modal.addEventListener('click', function() {
+        document.removeEventListener('keydown', closeOnEsc);
+    });
+}
+
+// Обновляем отображение истории рассылок
+async function loadCampaigns() {
+    try {
+        const response = await fetch('/api/campaigns');
+        const campaigns = await response.json();
+        
+        const container = document.getElementById('campaignsList');
+        
+        if (campaigns.length === 0) {
+            container.innerHTML = '<div class="status status-info">Нет отправленных рассылок</div>';
+            return;
+        }
+        
+        container.innerHTML = campaigns.map(campaign => `
+            <div style="border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 6px; background: white;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <strong>${campaign.subject}</strong>
+                        <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+                            ${new Date(campaign.sentAt).toLocaleString('ru-RU')}
+                        </div>
+                        <div style="margin-top: 0.5rem; color: #555; font-size: 0.9rem;">
+                            ${campaign.message.substring(0, 100)}${campaign.message.length > 100 ? '...' : ''}
+                        </div>
+                    </div>
+                    <div style="margin-left: 1rem; text-align: right;">
+                        <div style="background: #3498db; color: white; padding: 0.5rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+                            <div style="font-size: 1.2rem; font-weight: bold;">${campaign.recipientsCount}</div>
+                            <div style="font-size: 0.8rem;">получателей</div>
+                        </div>
+                        <button class="btn btn-small" onclick="viewCampaignStats(${campaign.id})">
+                            📊 Статистика
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Мини-статистика -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 1rem; font-size: 0.8rem;">
+                    <div style="text-align: center; padding: 0.5rem; background: #e8f6f3; border-radius: 4px;">
+                        <div style="font-weight: bold; color: #27ae60;">${campaign.uniqueOpens}</div>
+                        <div>Открытий</div>
+                    </div>
+                    <div style="text-align: center; padding: 0.5rem; background: #fdebd0; border-radius: 4px;">
+                        <div style="font-weight: bold; color: #f39c12;">${campaign.uniqueClicks}</div>
+                        <div>Кликов</div>
+                    </div>
+                    <div style="text-align: center; padding: 0.5rem; background: ${campaign.uniqueClicks > 0 ? '#fadbd8' : '#d5f4e6'}; border-radius: 4px;">
+                        <div style="font-weight: bold; color: ${campaign.uniqueClicks > 0 ? '#e74c3c' : '#27ae60'};">${campaign.uniqueClicks > 0 ? '⚠️ Риск' : '✅ Безопасно'}</div>
+                        <div>Статус</div>
+                    </div>
+                    <div style="text-align: center; padding: 0.5rem; background: #ebf5fb; border-radius: 4px;">
+                        <div style="font-weight: bold; color: #2980b9;">${Math.round((campaign.uniqueOpens / campaign.recipientsCount) * 100)}%</div>
+                        <div>Открытий</div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Ошибка загрузки истории:', error);
+    }
+}
+// Глобальная переменная для хранения всех кампаний
+let allCampaigns = [];
+
+// Загрузка истории рассылок (ОБНОВЛЕННАЯ)
+async function loadCampaigns() {
+    try {
+        const response = await fetch('/api/campaigns');
+        allCampaigns = await response.json();
+        filterCampaigns(); // Применяем текущие фильтры
+        
+        showStatus(`Загружено рассылок: ${allCampaigns.length}`, 'info');
+    } catch (error) {
+        console.error('Ошибка загрузки истории:', error);
+        showStatus('Ошибка загрузки истории рассылок', 'error');
+    }
+}
+
+// Фильтрация кампаний
+function filterCampaigns() {
+    const searchSubject = document.getElementById('searchSubject').value.toLowerCase();
+    const dateFrom = document.getElementById('dateFrom').value;
+    const dateTo = document.getElementById('dateTo').value;
+    const statusFilter = document.getElementById('statusFilter').value;
+    
+    let filtered = allCampaigns.filter(campaign => {
+        // Фильтр по теме
+        if (searchSubject && !campaign.subject.toLowerCase().includes(searchSubject)) {
+            return false;
+        }
+        
+        // Фильтр по дате
+        const campaignDate = new Date(campaign.sentAt).toISOString().split('T')[0];
+        if (dateFrom && campaignDate < dateFrom) return false;
+        if (dateTo && campaignDate > dateTo) return false;
+        
+        // Фильтр по статусу
+        const clickRate = campaign.recipientsCount > 0 ? 
+            (campaign.uniqueClicks / campaign.recipientsCount) * 100 : 0;
+            
+        switch (statusFilter) {
+            case 'safe':
+                if (campaign.uniqueClicks > 0) return false;
+                break;
+            case 'risk':
+                if (campaign.uniqueClicks === 0) return false;
+                break;
+            case 'high_risk':
+                if (clickRate < 20) return false;
+                break;
+        }
+        
+        return true;
+    });
+    
+    displayFilteredCampaigns(filtered);
+}
+
+// Отображение отфильтрованных кампаний (ИСПРАВЛЕННАЯ)
+function displayFilteredCampaigns(campaigns) {
+    const container = document.getElementById('campaignsList');
+    
+    // ОЧИЩАЕМ КОНТЕЙНЕР ПЕРЕД ОТРИСОВКОЙ
+    container.innerHTML = '';
+    
+    if (campaigns.length === 0) {
+        container.innerHTML = '<div class="status status-info">Нет рассылок, соответствующих фильтрам</div>';
+        return;
+    }
+    
+    // Используем appendChild вместо innerHTML для каждой кампании
+    campaigns.forEach(campaign => {
+        const clickRate = campaign.recipientsCount > 0 ? 
+            Math.round((campaign.uniqueClicks / campaign.recipientsCount) * 100) : 0;
+        
+        let statusColor, statusText, statusBg;
+        if (campaign.uniqueClicks === 0) {
+            statusColor = '#27ae60'; statusText = '✅ Безопасно'; statusBg = '#d5f4e6';
+        } else if (clickRate < 10) {
+            statusColor = '#f39c12'; statusText = '⚠️ Низкий риск'; statusBg = '#fdebd0';
+        } else if (clickRate < 30) {
+            statusColor = '#e67e22'; statusText = '⚠️ Средний риск'; statusBg = '#fbeee6';
+        } else {
+            statusColor = '#e74c3c'; statusText = '🚨 Высокий риск'; statusBg = '#fadbd8';
+        }
+        
+        const campaignElement = document.createElement('div');
+        campaignElement.style.cssText = 'border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 6px; background: white;';
+        campaignElement.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div style="flex: 1;">
+                    <strong>${campaign.subject}</strong>
+                    <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+                        ${new Date(campaign.sentAt).toLocaleString('ru-RU')}
+                    </div>
+                    <div style="margin-top: 0.5rem; color: #555; font-size: 0.9rem;">
+                        ${campaign.message.substring(0, 100)}${campaign.message.length > 100 ? '...' : ''}
+                    </div>
+                </div>
+                <div style="margin-left: 1rem; text-align: right;">
+                    <div style="background: #3498db; color: white; padding: 0.5rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;">
+                        <div style="font-size: 1.2rem; font-weight: bold;">${campaign.recipientsCount}</div>
+                        <div style="font-size: 0.8rem;">получателей</div>
+                    </div>
+                    <button class="btn btn-small" onclick="viewCampaignStats(${campaign.id})">
+                        📊 Статистика
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Мини-статистика -->
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 1rem; font-size: 0.8rem;">
+                <div style="text-align: center; padding: 0.5rem; background: #e8f6f3; border-radius: 4px;">
+                    <div style="font-weight: bold; color: #27ae60;">${campaign.uniqueOpens}</div>
+                    <div>Открытий</div>
+                </div>
+                <div style="text-align: center; padding: 0.5rem; background: #fdebd0; border-radius: 4px;">
+                    <div style="font-weight: bold; color: #f39c12;">${campaign.uniqueClicks}</div>
+                    <div>Кликов</div>
+                </div>
+                <div style="text-align: center; padding: 0.5rem; background: ${statusBg}; border-radius: 4px;">
+                    <div style="font-weight: bold; color: ${statusColor};">${statusText}</div>
+                    <div>Статус</div>
+                </div>
+                <div style="text-align: center; padding: 0.5rem; background: #ebf5fb; border-radius: 4px;">
+                    <div style="font-weight: bold; color: #2980b9;">${clickRate}%</div>
+                    <div>Кликов</div>
+                </div>
+                <div style="text-align: center; padding: 0.5rem; background: #f4ecf7; border-radius: 4px;">
+                    <div style="font-weight: bold; color: #8e44ad;">${Math.round((campaign.uniqueOpens / campaign.recipientsCount) * 100)}%</div>
+                    <div>Открытий</div>
+                </div>
+            </div>
+        `;
+        
+        container.appendChild(campaignElement);
+    });
+}
+
+// Сброс фильтров
+function clearFilters() {
+    document.getElementById('searchSubject').value = '';
+    document.getElementById('dateFrom').value = '';
+    document.getElementById('dateTo').value = '';
+    document.getElementById('statusFilter').value = 'all';
+    filterCampaigns();
+}
+// Загрузка шаблонов
+async function loadTemplates() {
+    try {
+        const response = await fetch('/api/templates');
+        const templates = await response.json();
+        
+        const select = document.getElementById('templateSelect');
+        select.innerHTML = '<option value="">-- Выберите шаблон --</option>' +
+            templates.map(template => `
+                <option value="${template.id}" data-difficulty="${template.difficulty}">
+                    ${template.name} (${getDifficultyLabel(template.difficulty)})
+                </option>
+            `).join('');
+            
+        showStatus(`Загружено шаблонов: ${templates.length}`, 'info');
+    } catch (error) {
+        showStatus('Ошибка загрузки шаблонов: ' + error.message, 'error');
+    }
+}
+
+// Загрузка конкретного шаблона
+async function loadTemplate(templateId) {
+    if (!templateId) return;
+    
+    try {
+        const response = await fetch(`/api/templates/${templateId}`);
+        const template = await response.json();
+        
+        document.getElementById('subject').value = template.subject;
+        document.getElementById('message').value = template.htmlContent;
+        
+        showStatus(`Загружен шаблон: "${template.name}"`, 'success');
+    } catch (error) {
+        showStatus('Ошибка загрузки шаблона: ' + error.message, 'error');
+    }
+}
+
+// Вспомогательная функция для отображения сложности
+function getDifficultyLabel(difficulty) {
+    const labels = {
+        'low': '🟢 Легкий',
+        'medium': '🟡 Средний', 
+        'high': '🔴 Сложный'
+    };
+    return labels[difficulty] || difficulty;
+}
+
+// Менеджер шаблонов
+function showTemplateManager() {
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    `;
+    
+    modal.innerHTML = `
+        <div style="background: white; padding: 10rem; border-radius: 8px; max-width: 90%; max-height: 90%; overflow-y: auto; width: 800px;">
+            <h2>📁 Управление шаблонами</h2>
+            <div id="templatesList" style="margin: 1rem 0; max-height: 400px; overflow-y: auto;">
+                Загрузка...
+            </div>
+            <button class="btn" onclick="loadTemplatesManager()">🔄 Обновить</button>
+            <button class="btn" onclick="showNewTemplateForm()">➕ Новый шаблон</button>
+            <button class="btn btn-danger" onclick="this.closest('div').parentElement.remove()">Закрыть</button>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    loadTemplatesManager();
+}
+
+async function loadTemplatesManager() {
+    try {
+        const response = await fetch('/api/templates');
+        const templates = await response.json();
+        
+        const container = document.getElementById('templatesList');
+        container.innerHTML = templates.map(template => `
+            <div style="border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 6px;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0;">${template.name}</h4>
+                        <div style="color: #666; font-size: 0.9rem;">
+                            <span class="user-role role-${template.difficulty}">${getDifficultyLabel(template.difficulty)}</span>
+                            • ${template.category} • ${template.tags}
+                        </div>
+                        <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+                            <strong>Тема:</strong> ${template.subject}
+                        </div>
+                    </div>
+                    <div style="margin-left: 1rem;">
+                        <button class="btn btn-small" onclick="useTemplate(${template.id})">Использовать</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        document.getElementById('templatesList').innerHTML = 'Ошибка загрузки шаблонов';
+    }
+}
+
+function useTemplate(templateId) {
+    loadTemplate(templateId);
+    document.querySelector('div[style*="position: fixed"]').remove();
+}
+    </script>
+</body>
+</html>

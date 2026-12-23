@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 9: Безопасность USB-устройств</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Убираем маркеры у всех списков */
+        ul, ol {
+            list-style-type: none !important;
+        }
+        
+        /* Явно задаем цифры для нумерованных списков */
+        ol {
+            list-style-type: decimal !important;
+            padding-left: 30px !important;
+        }
+        
+        .warning-icon {
+            color: #ff5555;
+            margin-right: 8px;
+        }
+        .rule-icon {
+            color: #00ff88;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        .security-rule {
+            background: rgba(0, 234, 255, 0.1);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .security-rule h4 {
+            color: #00eaff;
+            margin-top: 0;
+        }
+        .usb-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            vertical-align: middle;
+            color: #ae81ff;
+        }
+        
+        /* Дополнительные отступы для компенсации отсутствия маркеров */
+        .reasons-list li,
+        .attack-list li,
+        .scenario-block li,
+        .reflection-block li,
+        .security-rule li {
+            padding-left: 10px;
+        }
+        
+        /* Специальные стили для нумерованного списка */
+        .reasons-list {
+            counter-reset: item;
+            padding-left: 30px;
+        }
+        .reasons-list li {
+            display: block;
+            margin-bottom: 15px;
+            padding-left: 50px;
+        }
+        .reasons-list li:before {
+            content: counter(item);
+            counter-increment: item;
+            font-weight: bold;
+            color: #00eaff;
+            margin-right: 10px;
+        }
+        
+        /* Новые стили для визуализации угроз */
+        .threat-card {
+            background: rgba(255, 85, 85, 0.1);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .threat-card::before {
+            content: "⚠️ ОПАСНОСТЬ";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ff5555;
+            color: #161a1f;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 0 0 0 10px;
+        }
+        
+        .regulation-highlight {
+            background: rgba(174, 129, 255, 0.15);
+            border-left: 4px solid #ae81ff;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .absolute-ban {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255,85,85,0.2), rgba(161,0,0,0.2));
+            border: 2px solid #ff5555;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffaaaa;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 9: Безопасность USB-устройств</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Неизвестные USB: Не находка, а оружие кибератаки</h3>
+                    <p>Подключение найденных устройств = добровольная сдача ваших данных злоумышленникам</p>
+                </div>
+                
+                <p><i class="fas fa-usb usb-icon"></i> Найденная в офисе, парковке или почтовом ящике USB-флешка, внешний жесткий диск или даже "зарядка" могут представлять собой не находку, а целенаправленную кибератаку. Подключение таких устройств к корпоративному компьютеру — один из самых опасных векторов заражения, нарушающий требования <span class="term">Федерального закона № 152-ФЗ "О персональных данных"</span> и корпоративных политик безопасности.</p>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-radiation-alt warning-icon"></i> Реальные последствия подключения:</h4>
+                    <ul>
+                        <li><span class="warning">Массовое заражение</span> корпоративной сети вирусами и шифровальщиками</li>
+                        <li><span class="warning">Кража конфиденциальных данных</span> и персональной информации клиентов</li>
+                        <li><span class="warning">Физическое повреждение</span> оборудования через USB Killer</li>
+                        <li><span class="warning">Юридическая ответственность</span> за нарушение ФЗ-152 и политик безопасности</li>
+                    </ul>
+                </div>
+                
+                <p class="emphasis">Игнорирование этого риска может привести к катастрофическим последствиям для вас и вашей организации.</p>
+                
+                <h3>Почему это так опасно? Угрозы от неизвестных USB-устройств</h3>
+                
+                <ol class="reasons-list">
+                    <li><span class="term">Авторан (Autorun) вредоносного ПО</span>: Устройство автоматически запускает вирус, троян или шифровальщик при подключении (пример: вирус Conficker, 2008)</li>
+                    
+                    <li><span class="term">Скрытые исполняемые файлы</span>: Вредоносные .exe файлы маскируются под документы (Документ.docx.exe) или папки</li>
+                    
+                    <li><span class="term">Устройства HID-спуфинга (BadUSB)</span>: Специальные устройства имитируют клавиатуру и выполняют вредоносные команды (USB Rubber Ducky, O.MG Cable)</li>
+                    
+                    <li><span class="term">Кража данных</span>: Скрытое ПО копирует конфиденциальные файлы с компьютера на устройство</li>
+                    
+                    <li><span class="term">Киберфизические атаки</span>: Устройства вроде USB Killer физически выжигают материнскую плату компьютера</li>
+                    
+                    <li><span class="term">Заражение "цепной реакцией"</span>: Инфицированный компьютер заражает другие USB-устройства, распространяя угрозу по сети</li>
+                    
+                    <li><span class="term">Нарушение конфиденциальности ПДн</span>: Заражение приводит к утечке персональных данных, что нарушает ФЗ-152 и влечет ответственность по ст. 13.11 КоАП РФ</li>
+                </ol>
+                
+                <div class="regulation-highlight">
+                    <h3><i class="fas fa-gavel"></i> Нормативная база:</h3>
+                    <ul>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">ФЗ-152 "О персональных данных" (ст. 19)</span>: Требует защиты ПДн от неправомерного доступа, включая контроль за подключаемыми устройствами</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">Приказ ФСТЭК России № 239</span>: Требует применения СЗИ, контролирующих использование съемных носителей</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">Корпоративные политики</span>: Четко регламентируют использование съемных носителей и запрещают неавторизованные устройства</li>
+                    </ul>
+                </div>
+                
+                <div class="absolute-ban">
+                    <i class="fas fa-ban"></i> АБСОЛЮТНЫЙ ЗАПРЕТ НА ПОДКЛЮЧЕНИЕ НЕИЗВЕСТНЫХ USB-УСТРОЙСТВ
+                </div>
+                
+                <h3>Ключевые правила безопасности</h3>
+                
+                <div class="solution-block">
+                    <div class="security-rule">
+                        <h4><i class="fas fa-plug rule-icon"></i> 1. НИКОГДА НЕ ПОДКЛЮЧАЙТЕ!</h4>
+                        <ul>
+                            <li>Запрет на подключение любых найденных USB-устройств к корпоративным и личным компьютерам</li>
+                            <li>Не доверяйте устройствам, полученным от неизвестных или непроверенных лиц</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-hands rule-icon"></i> 2. Не берите в руки без защиты</h4>
+                        <ul>
+                            <li>По возможности не трогайте устройство голыми руками</li>
+                            <li>Используйте перчатки или салфетку для сохранения возможных отпечатков</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-bullhorn rule-icon"></i> 3. Немедленно сообщите</h4>
+                        <ul>
+                            <li>Срочно информируйте службу безопасности и ИБ-отдел</li>
+                            <li>Укажите точное место обнаружения и описание устройства</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-box-open rule-icon"></i> 4. Изолируйте устройство</h4>
+                        <ul>
+                            <li>Аккуратно переместите устройство в изолированное место (только по указанию СБ/ИБ)</li>
+                            <li>Используйте специальный контейнер для потенциально опасных устройств</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-laptop-medical rule-icon"></i> 5. Не пытайтесь "проверить"</h4>
+                        <ul>
+                            <li>Никаких самостоятельных попыток посмотреть содержимое</li>
+                            <li>Запрет на подключение к домашним компьютерам или ноутбукам коллег</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-check-circle rule-icon"></i> 6. Используйте только разрешенные устройства</h4>
+                        <ul>
+                            <li>Работайте только с USB-носителями, выданными ИТ/ИБ отделом</li>
+                            <li>Проверяйте уникальную маркировку разрешенных устройств</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-shield-alt rule-icon"></i> 7. Технические меры защиты</h4>
+                        <ul>
+                            <li>Отключение Autorun/Autoplay на всех ПК</li>
+                            <li>Групповые политики (GPO) для ограничения съемных носителей</li>
+                            <li>Средства контроля устройств (Device Control)</li>
+                            <li>Физическая блокировка портов USB port locks</li>
+                            <li>Регулярное обучение сотрудников</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-history"></i> Исторический пример атаки:</h4>
+                    <p><span class="term">"Операция Buckshot Yankee" (2008)</span>: В Министерстве обороны США на парковке были разбросаны зараженные USB-флешки. Любопытный сотрудник подобрал одну и подключил к служебному ноутбуку, что привело к масштабному заражению секретных сетей вирусом Agent.btz. Этот инцидент потребовал <span class="warning">14 месяцев</span> работы по очистке систем и привел к созданию специального киберкомандования США.</p>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Подключение неизвестного USB-устройства — это как подбор случайного шприца на улице и инъекция себе его содержимого</p>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Заключение:</h3>
+                    <p><span class="emphasis">Безопасность начинается с личной ответственности каждого сотрудника.</span></p>
+                    <p>Помните: ваша минутная любознательность может обернуться многомиллионными убытками для компании, утечкой конфиденциальных данных и потерей репутации. Если вы нашли USB-устройство — <span class="warning">не трогайте его и немедленно сообщите в службу безопасности</span>.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/baza/test9.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory8.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory10.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

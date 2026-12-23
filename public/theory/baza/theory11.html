@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 11: Кибератаки и способы защиты | Кибербезопасность</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .attack-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 25px;
+            list-style: none;
+        }
+        
+        .attack-list li::before {
+            content: "⚔️";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.5rem;
+        }
+        
+        .protection-icon {
+            color: #00ff88;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        .regulation-icon {
+            color: #ae81ff;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 11: Кибератаки и способы защиты</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Эволюция угроз в киберпространстве</h3>
+                    <p>Понимание механизмов атак — базовый навык для специалиста ИБ</p>
+                </div>
+                
+                <p>Киберпространство постоянно развивается, и вместе с ним эволюционируют угрозы. Современные атаки становятся все более изощренными и целевыми, требуя от специалистов по информационной безопасности глубокого понимания их механизмов и способов противодействия. Знание этих атак напрямую связано с требованиями <span class="term">Федерального закона № 187-ФЗ</span> "О безопасности критической информационной инфраструктуры РФ", <span class="term">ФЗ-152</span> "О персональных данных" и Приказов ФСТЭК России.</p>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-shield-alt"></i> Основные типы кибератак:</h4>
+                    <ol>
+                        <li>Фишинг (Phishing) и целевой фишинг (Spear Phishing)</li>
+                        <li>Вредоносное ПО (Malware)</li>
+                        <li>Атаки на доступ (Brute-Force, Credential Stuffing)</li>
+                        <li>Атаки "Человек посередине" (MitM)</li>
+                        <li>Эксплуатация уязвимостей ПО</li>
+                        <li>Атаки отказа в обслуживании (DoS/DDoS)</li>
+                        <li>Инсайдерские угрозы</li>
+                    </ol>
+                </div>
+                
+                <h3>Фишинг и целевой фишинг</h3>
+                <p><span class="term">Суть</span>: Поддельные письма и сообщения, имитирующие легитимные источники с целью выманивания данных или запуска вредоносного ПО.</p>
+                <p><span class="term">Пример</span>: Массовые рассылки "от Сбербанка" с фальшивыми ссылками (2023 г.) или целевые атаки на финансовых директоров.</p>
+                
+                <div class="solution-block">
+                    <h4><i class="fas fa-user-shield"></i> Защита от фишинга:</h4>
+                    <ul>
+                        <li><i class="fas fa-brain protection-icon"></i> Критическое мышление и проверка отправителя</li>
+                        <li><i class="fas fa-graduation-cap protection-icon"></i> Регулярное обучение пользователей</li>
+                        <li><i class="fas fa-filter protection-icon"></i> Фильтрация почты и веб-трафика</li>
+                        <li><i class="fas fa-lock protection-icon"></i> Обязательное использование MFA</li>
+                        <li><i class="fas fa-clipboard-check protection-icon"></i> Двойная проверка финансовых операций</li>
+                    </ul>
+                </div>
+                
+                <h3>Вредоносное ПО (Malware)</h3>
+                <p><span class="term">Суть</span>: Вирусы, черви, трояны, шифровальщики, выполняющие несанкционированные действия.</p>
+                <p><span class="term">Пример</span>: Глобальная эпидемия шифровальщика WannaCry (2017), использовавшего уязвимость Windows.</p>
+                
+                <div class="reflection-block">
+                    <h3>Защита от вредоносного ПО:</h3>
+                    <p><i class="fas fa-shield-virus protection-icon"></i> <span class="term">Антивирус/EDR решения</span> на всех конечных точках</p>
+                    <p><i class="fas fa-sync-alt protection-icon"></i> <span class="term">Своевременное обновление</span> ОС и приложений</p>
+                    <p><i class="fas fa-user-lock protection-icon"></i> <span class="term">Принцип минимальных привилегий</span> для пользователей</p>
+                    <p><i class="fas fa-firewall protection-icon"></i> Многоуровневая <span class="term">фильтрация трафика</span></p>
+                    <p><i class="fas fa-database protection-icon"></i> Регулярное <span class="emphasis">резервное копирование</span> с изолированными копиями</p>
+                </div>
+                
+                <h3>Цикл реагирования на инциденты</h3>
+                <p>Ключевой процесс для ИБ-специалиста согласно требованиям ФСТЭК и ФЗ-187:</p>
+                
+                <ul class="attack-list">
+                    <li>
+                        <span class="term">1. Подготовка</span><br>
+                        Разработка плана реагирования (IRP), настройка инструментов мониторинга
+                    </li>
+                    <li>
+                        <span class="term">2. Обнаружение и анализ</span><br>
+                        Сбор данных (логи, дампы), определение масштаба атаки
+                    </li>
+                    <li>
+                        <span class="term">3. Сдерживание</span><br>
+                        Изоляция зараженных систем, блокировка вредоносных IP
+                    </li>
+                    <li>
+                        <span class="term">4. Устранение</span><br>
+                        Удаление вредоносов, восстановление из резервных копий
+                    </li>
+                    <li>
+                        <span class="term">5. Восстановление</span><br>
+                        Возвращение систем в эксплуатацию, тестирование безопасности
+                    </li>
+                    <li>
+                        <span class="term">6. Пост-инцидентный анализ</span><br>
+                        Разбор причин, обновление политик, уведомление регуляторов
+                    </li>
+                </ul>
+                
+                <div class="digital-analogy">
+                    <p>Безопасность — не разовое мероприятие, а непрерывный процесс адаптации к новым угрозам</p>
+                </div>
+                
+                <h3>Нормативная база и стандарты</h3>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-gavel regulation-icon"></i> Ключевые документы:</h4>
+                    <ul>
+                        <li><i class="fas fa-file-contract regulation-icon"></i> <span class="term">ФЗ-187</span> "О безопасности КИИ"</li>
+                        <li><i class="fas fa-file-contract regulation-icon"></i> <span class="term">ФЗ-152</span> "О персональных данных"</li>
+                        <li><i class="fas fa-file-contract regulation-icon"></i> <span class="term">Приказ ФСТЭК №239</span> (требования к СЗИ)</li>
+                        <li><i class="fas fa-file-contract regulation-icon"></i> <span class="term">ГОСТ Р ИСО/МЭК 27001</span> (СМИБ)</li>
+                        <li><i class="fas fa-file-contract regulation-icon"></i> Отраслевые стандарты (СТО БР ИББС, требования ФСТЭК)</li>
+                    </ul>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Роль ИБ-специалиста:</h3>
+                    <p>Быть на передовой киберзащиты означает не только предотвращать атаки, но и:</p>
+                    <ul>
+                        <li>Оперативно обнаруживать инциденты</li>
+                        <li>Эффективно реагировать на угрозы</li>
+                        <li>Постоянно совершенствовать систему защиты</li>
+                        <li>Обеспечивать соответствие нормативным требованиям</li>
+                    </ul>
+                    <p class="emphasis">В условиях современных киберугроз пассивная защита неэффективна — необходимы активный мониторинг и готовность к реагированию</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/baza/test11.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory10.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory12.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>
+
+</body>
+</html>

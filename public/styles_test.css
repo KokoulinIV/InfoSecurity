@@ -1,0 +1,303 @@
+/* Базовые настройки и сброс */
+html {
+  box-sizing: border-box;
+  font-size: 16px; /* базовый размер для rem */
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none; /* чтобы текст не выделялся по умолчанию, кроме input */
+}
+
+body {
+  font-family: 'Share Tech Mono', monospace;
+  background: radial-gradient(ellipse at center, #0f1114 0%, #0a0c10 100%);
+  color: #d3f9f8;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.8;
+  user-select: text; /* разрешаем выделение текста в body */
+}
+
+/* Ссылка домой */
+a.home-link {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  text-decoration: none;
+  color: #55ff55;
+  font-weight: bold;
+  border: 2px solid #55ff55;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 1.3rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  z-index: 1000;
+  user-select: none;
+}
+a.home-link:hover {
+  background-color: #55ff55;
+  color: #121518;
+}
+
+/* Контейнер теста */
+.test-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: #161a1f;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.15);
+}
+
+/* Метки */
+label {
+  display: block;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #00eaff;
+  user-select: text;
+}
+
+/* Поля ввода текста и textarea */
+input[type="text"],
+textarea {
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  padding: 10px;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  border: 1px solid #00ff88;
+  background-color: #0a0c10;
+  color: #d3f9f8;
+  user-select: text;
+  transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  border-color: #00eaff;
+  outline: none;
+}
+
+/* Кнопки отправки */
+.submit-btn {
+  display: inline-block;
+  margin: 10px 5px;
+  padding: 12px 24px;
+  font-size: 1.4rem;
+  background-color: transparent;
+  border: 2px solid #00ff88;
+  border-radius: 8px;
+  color: #00ff88;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+.submit-btn:hover {
+  background-color: #00ff88;
+  color: #161a1f;
+}
+
+/* Заголовки */
+h2 {
+  color: #ae81ff;
+  font-size: 1.6rem;
+  margin-top: 40px;
+  margin-bottom: 10px;
+  user-select: text;
+}
+
+/* Вывод теста */
+textarea#output {
+  background-color: #0a0c10;
+  padding: 20px;
+  border: 1px solid #00ff88;
+  border-radius: 10px;
+  color: #00ff88;
+  font-family: monospace;
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 150px;
+  user-select: text;
+}
+
+#testPreview {
+  background-color: #0f1114;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #00eaff;
+  margin-top: 20px;
+  user-select: text;
+}
+
+/* Блок одного вопроса */
+.question-block {
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 1px solid #00ff88;
+  border-radius: 12px;
+  background-color: #161a1f;
+  user-select: text;
+}
+
+/* Поле ввода текста вопроса */
+.question-block input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #00eaff;
+  background-color: #0a0c10;
+  color: #d3f9f8;
+  user-select: text;
+  transition: border-color 0.2s ease;
+}
+
+.question-block input[type="text"]:focus {
+  border-color: #00ff88;
+  outline: none;
+}
+
+/* Блок варианта ответа */
+.answer-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* Радиокнопка */
+.answer-option input[type="radio"] {
+  accent-color: #00ff88;
+  margin-right: 10px;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+/* Поле ввода ответа */
+.answer-option input[type="text"] {
+  flex: 1;
+  margin-right: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #00ff88;
+  background-color: #0a0c10;
+  color: #d3f9f8;
+  font-size: 1rem;
+  user-select: text;
+  transition: border-color 0.2s ease;
+}
+
+.answer-option input[type="text"]:focus {
+  border-color: #00eaff;
+  outline: none;
+}
+
+/* Кнопка удаления варианта */
+.answer-option button {
+  background-color: transparent;
+  border: 1px solid #ff5f5f;
+  color: #ff5f5f;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+.answer-option button:hover {
+  background-color: #ff5f5f;
+  color: #0f1114;
+}
+
+/* Список ответов */
+.answers-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 15px 0;
+}
+
+.answers-list li {
+  display: flex;
+  align-items: center;
+  background: #1e1e1e;
+  border: 1px solid #2a8cff;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+/* Радиокнопка в списке ответов */
+.answers-list li input[type="radio"] {
+  margin-right: 12px;
+  width: 18px;
+  height: 18px;
+  accent-color: #2a8cff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Поле ввода текста ответа */
+.answers-list li input.answer-text {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #2a8cff;
+  color: #eee;
+  font-size: 14px;
+  padding: 4px 6px;
+  outline: none;
+  user-select: text;
+}
+
+.answers-list li input.answer-text::placeholder {
+  color: #777;
+}
+
+/* Кнопка удаления ответа в списке */
+.answers-list li button.remove-answer-btn {
+  background: transparent;
+  border: none;
+  color: #ff4d4d;
+  font-weight: bold;
+  font-size: 35px;
+  line-height: 1;
+  cursor: pointer;
+  margin-left: 10px;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  user-select: none;
+}
+
+.answers-list li button.remove-answer-btn:hover {
+  color: #ff1a1a;
+}
+
+/* Кнопка добавления ответа */
+.add-answer-btn {
+  display: inline-block;
+  background: #2a8cff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 6px;
+  user-select: none;
+}
+
+.add-answer-btn:hover {
+  background: #1d66d1;
+}

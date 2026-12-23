@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 5: Парольная защита</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Специальные стили для данной лекции */
+        .password-icon {
+            color: #00eaff;
+            margin-right: 8px;
+        }
+        .vulnerability-card {
+            background: rgba(255, 85, 85, 0.15);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .rule-card {
+            background: rgba(0, 255, 136, 0.12);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .rule-card h4 {
+            color: #00ff88;
+            margin-top: 0;
+        }
+        .password-strength-meter {
+            display: flex;
+            gap: 5px;
+            margin: 15px 0;
+            height: 10px;
+        }
+        .strength-bar {
+            flex: 1;
+            background: #444;
+            border-radius: 5px;
+        }
+        .strength-text {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .password-examples {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        .bad-password, .good-password {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .bad-password {
+            background: rgba(255, 85, 85, 0.15);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+        }
+        .good-password {
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        .password-check {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .password-check i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .fa-circle-xmark {
+            color: #ff5555;
+        }
+        .fa-circle-check {
+            color: #00ff88;
+        }
+        .manager-card {
+            background: rgba(0, 234, 255, 0.15);
+            border: 1px solid rgba(0, 234, 255, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .mfa-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00eaff, #ae81ff);
+            color: #161a1f;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 5px 0;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 5: Парольная защита</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Пароли: Ключи к вашей цифровой безопасности</h3>
+                    <p>Как создать и защитить надежные пароли для корпоративных систем</p>
+                </div>
+                
+                <p><i class="fas fa-key password-icon"></i> Пароли остаются ключом к большинству систем и данных, несмотря на развитие биометрии и MFA. Слабая защита паролей — прямая угроза конфиденциальности, целостности и доступности информации.</p>
+                
+                <div class="regulation-highlight">
+                    <h3><i class="fas fa-gavel"></i> Нормативная база:</h3>
+                    <ul>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">ФЗ-152 "О персональных данных" (ст. 19)</span>: Требует использования средств защиты информации, включая системы аутентификации</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">Приказ ФСТЭК России № 239 от 25.12.2020</span>: Требования к СЗИ, включая управление аутентификацией</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">ГОСТ Р ИСО/МЭК 27001-2022 (Раздел 9.4)</span>: Управление правами доступа аутентифицированных пользователей</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">Локальные акты организации</span>: Политика парольной защиты, Регламент управления учетными записями</li>
+                    </ul>
+                </div>
+                
+                <h3>Почему пароли уязвимы?</h3>
+                
+                <div class="vulnerability-card">
+                    <div class="reasons-list">
+                        <li><i class="fas fa-ban"></i> <span class="term">Слабые и предсказуемые пароли</span>: Использование простых комбинаций (123456, password, qwerty), словарных слов, личной информации. Такие пароли легко подбираются методом brute-force или dictionary attack.</li>
+                        <li><i class="fas fa-clone"></i> <span class="term">Повторное использование паролей</span>: Один и тот же пароль для работы, личной почты, соцсетей, интернет-магазинов. Компрометация одного сервиса дает доступ ко всем аккаунтам.</li>
+                        <li><i class="fas fa-sticky-note"></i> <span class="term">Небезопасное хранение</span>: Запись паролей на бумажках, в незашифрованных файлах (passwords.txt), передача по почте или в мессенджерах.</li>
+                        <li><i class="fas fa-fish"></i> <span class="term">Фишинг и социальная инженерия</span>: Пользователей обманом заставляют добровольно раскрыть свои пароли через поддельные страницы входа или телефонные звонки "из техподдержки".</li>
+                        <li><i class="fas fa-user-lock"></i> <span class="term">Отсутствие MFA</span>: Даже сложный пароль может быть скомпрометирован. MFA добавляет критически важный второй барьер.</li>
+                    </div>
+                    
+                    <div class="scenario-block">
+                        <h4><i class="fas fa-database"></i> Пример:</h4>
+                        <p>Множество утечек баз данных (например, коллекция Collection #1 в 2019 г.) показали, что <span class="warning">123456 и password</span> остаются самыми популярными паролями годами.</p>
+                    </div>
+                </div>
+                
+                <h3>Ключевые правила создания и управления паролями</h3>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-ruler-combined rule-icon"></i> 1. Создавайте СЛОЖНЫЕ и ДЛИННЫЕ пароли</h4>
+                    <ul>
+                        <li><i class="fas fa-arrows-left-right"></i> <span class="emphasis">Минимум 12 символов</span>. Чем длиннее, тем лучше</li>
+                        <li><i class="fas fa-keyboard"></i> Используйте все группы символов: Заглавные (A-Z), строчные (a-z), цифры (0-9), спецсимволы (!@#$%^&*)</li>
+                        <li><i class="fas fa-brain"></i> Избегайте предсказуемости: Никаких словарных слов, имен, дат, последовательностей клавиш</li>
+                    </ul>
+                    
+                    <div class="password-examples">
+                        <div class="bad-password">
+                            <h5><i class="fas fa-circle-xmark"></i> Плохие пароли:</h5>
+                            <ul>
+                                <li>123456789</li>
+                                <li>qwertyuiop</li>
+                                <li>ivan1985</li>
+                                <li>password</li>
+                                <li>CompanyName2024</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="good-password">
+                            <h5><i class="fas fa-circle-check"></i> Хорошие пароли:</h5>
+                            <ul>
+                                <li>ХолодныйЧайВкружку!2024</li>
+                                <li>Kot_v_sapog@h#7dL</li>
+                                <li>3.14_Pi_Round&Delicious</li>
+                                <li>Moscow@never#Sleeps$2024</li>
+                                <li>Jf$8kDp!2wQa*5zN</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p class="emphasis">Рекомендуемый подход: Парольные фразы</p>
+                    <p>Легче запомнить длинную фразу, чем случайный набор символов. <span class="term">ХолодныйЧайВкружку!2024</span> гораздо надежнее, чем <span class="warning">Jfh$7aKd</span>. Меняйте слова или добавляйте символы для разных сервисов.</p>
+                    
+                    <div class="password-strength-meter">
+                        <div class="strength-bar" style="background: #ff5555"></div>
+                        <div class="strength-bar" style="background: #ffaa55"></div>
+                        <div class="strength-bar" style="background: #aaff55"></div>
+                        <div class="strength-bar" style="background: #00ff88"></div>
+                    </div>
+                    <div class="strength-text">
+                        Слабый → Средний → Хороший → Отличный
+                    </div>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-fingerprint rule-icon"></i> 2. УНИКАЛЬНОСТЬ — ОБЯЗАТЕЛЬНА</h4>
+                    <p>Каждый важный аккаунт (рабочий email, банк, корпоративные системы) должен иметь свой уникальный пароль. Это предотвращает "эффект домино" при взломе одного сервиса.</p>
+                    <div class="password-check">
+                        <i class="fas fa-circle-xmark"></i>
+                        <span>Один пароль для всех сервисов</span>
+                    </div>
+                    <div class="password-check">
+                        <i class="fas fa-circle-check"></i>
+                        <span>Уникальный пароль для каждого важного аккаунта</span>
+                    </div>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-lock rule-icon"></i> 3. Используйте Менеджер паролей</h4>
+                    <p>Это специальное зашифрованное хранилище (например, KeePass, Bitwarden, 1Password, корпоративные решения).</p>
+                    
+                    <div class="manager-card">
+                        <h5><i class="fas fa-shield-alt"></i> Преимущества менеджера паролей:</h5>
+                        <ul>
+                            <li><i class="fas fa-key"></i> Генерация и хранение сложных уникальных паролей</li>
+                            <li><i class="fas fa-brain"></i> Запоминание только одного мастер-пароля</li>
+                            <li><i class="fas fa-bolt"></i> Автоматическое заполнение форм входа</li>
+                            <li><i class="fas fa-sync-alt"></i> Синхронизация между устройствами</li>
+                        </ul>
+                        <p class="warning">Никогда не храните пароли в браузере! Это менее безопасно.</p>
+                    </div>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-shield-halved rule-icon"></i> 4. Включите Многофакторную Аутентификацию (MFA/2FA)</h4>
+                    <p><span class="mfa-badge">Требование ФСТЭК для критичных систем</span></p>
+                    <p>Это второй обязательный фактор после пароля:</p>
+                    <ul>
+                        <li><i class="fas fa-mobile-screen"></i> Мобильное приложение-аутентификатор (Google Authenticator, Microsoft Authenticator)</li>
+                        <li><i class="fas fa-key"></i> Аппаратный токен (YubiKey)</li>
+                        <li><i class="fas fa-message"></i> Код из SMS (менее предпочтительно из-за рисков SIM-свопинга)</li>
+                    </ul>
+                    <p class="emphasis">Даже если пароль украден, без второго фактора доступ получить сложно.</p>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-user-secret rule-icon"></i> 5. Дополнительные правила безопасности</h4>
+                    <ul>
+                        <li><i class="fas fa-user-xmark"></i> Никогда никому не сообщайте свой пароль: Ни начальнику, ни коллеге, ни "специалисту техподдержки". Легитимные службы никогда не запрашивают пароль.</li>
+                        <li><i class="fas fa-eye-slash"></i> Будьте осторожны при вводе пароля: Следите за "подглядыванием" (shoulder surfing), особенно в общественных местах.</li>
+                        <li><i class="fas fa-rotate"></i> Смена пароля: Меняйте пароль немедленно при подозрении на компрометацию. Следуйте корпоративной политике!</li>
+                        <li><i class="fas fa-unlock"></i> Безопасное восстановление: Настройте безопасные методы восстановления доступа (резервные коды MFA, ответы на "секретные вопросы").</li>
+                    </ul>
+                </div>
+                
+                <div class="responsibility-block">
+                    <h3><i class="fas fa-user-shield"></i> Ответственность сотрудника</h3>
+                    <p>Надежный пароль — это не просто требование, это ваша личная ответственность за безопасность корпоративных данных и персональных данных, которые вы обрабатываете.</p>
+                    <p class="term">Ваш пароль = Первая линия обороны компании</p>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Слабый пароль — это как оставить ключи от офиса в замочной скважине</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/baza/test5.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory4.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory6.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 10: Безопасность в соцсетях</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Убираем маркеры у всех списков */
+        ul, ol {
+            list-style-type: none !important;
+        }
+        
+        /* Явно задаем цифры для нумерованных списков */
+        ol {
+            list-style-type: decimal !important;
+            padding-left: 30px !important;
+        }
+        
+        .warning-icon {
+            color: #ff5555;
+            margin-right: 8px;
+        }
+        .rule-icon {
+            color: #00ff88;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        .security-rule {
+            background: rgba(0, 234, 255, 0.1);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .security-rule h4 {
+            color: #00eaff;
+            margin-top: 0;
+        }
+        .social-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        /* Дополнительные отступы для компенсации отсутствия маркеров */
+        .reasons-list li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            list-style: none;
+        }
+
+        .attack-list li,
+        .scenario-block li,
+        .reflection-block li,
+        .security-rule li {
+            padding-left: 10px;
+        }
+        
+        /* Специальные стили для нумерованного списка в блоке "Роль ИБ-отдела" */
+        .reasons-list {
+            counter-reset: item;
+            padding-left: 30px;
+        }
+        .reasons-list li {
+            display: block;
+            margin-bottom: 15px;
+        }
+        .reasons-list li:before {
+            content: counter(item); /* ← точка удалена */
+            counter-increment: item;
+            font-weight: bold;
+            color: #00eaff;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 10: Безопасность в соцсетях</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Соцсети: Невидимая угроза для вас и вашей компании</h3>
+                    <p>Как ваши посты могут стать оружием в руках злоумышленников</p>
+                </div>
+                
+                <p>Социальные сети <i class="fab fa-vk social-icon"></i> <i class="fab fa-telegram social-icon"></i> <i class="fab fa-whatsapp social-icon"></i> <i class="fab fa-linkedin social-icon"></i> стали неотъемлемой частью нашей жизни, но они представляют огромные риски как для личной безопасности, так и для организаций. Неосторожное поведение в соцсетях — это богатый источник информации для злоумышленников, который используется в целевых атаках и сборе разведданных.</p>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-exclamation-triangle warning-icon"></i> Реальные угрозы соцсетей:</h4>
+                    <ul>
+                        <li><span class="term">Сбор информации для целевых атак</span>: Злоумышленники изучают профили сотрудников, их должности, проекты и связи</li>
+                        <li><span class="term">Социальная инженерия</span>: Использование личной информации для восстановления доступа к аккаунтам</li>
+                        <li><span class="term">Утечка конфиденциальных данных</span>: Случайная или умышленная публикация служебной информации</li>
+                        <li><span class="term">Фишинг и мошенничество</span>: Поддельные группы, аккаунты поддержки и вредоносные ссылки</li>
+                    </ul>
+                </div>
+                
+                <p class="emphasis">Каждый пост, фотография или отметка места может стать частью пазла для атаки на вас или вашу организацию.</p>
+                
+                <h3>Основные угрозы и риски в соцсетях</h3>
+                
+                <ol class="reasons-list">
+                    <li><span class="term">Сбор информации для целевых атак (Spear Phishing)</span>: Пример атаки через LinkedIn с фальшивым профилем и "фишинговым" предложением</li>
+                    <li><span class="term">Социальная инженерия</span>: Использование личной информации для подделки доверительных отношений</li>
+                    <li><span class="term">Утечка конфиденциальной информации</span>: Фото рабочего стола с документами, упоминание закрытых проектов</li>
+                    <li><span class="term">Фишинг и мошенничество</span>: Поддельные группы поддержки и "благотворительные" сборы</li>
+                    <li><span class="term">Компрометация учетных записей</span>: Взлом личного аккаунта для доступа к корпоративным системам</li>
+                    <li><span class="term">Репутационный ущерб</span>: Неуместные высказывания и критика работодателя</li>
+                </ol>
+                
+                <div class="reflection-block">
+                    <h3>Нарушение ФЗ-152 "О персональных данных"</h3>
+                    <p>Публикация ПДн клиентов или коллег без согласия — прямое нарушение закона:</p>
+                    <ul>
+                        <li><span class="warning">Паспортные данные, ИНН, СНИЛС</span> в открытом доступе</li>
+                        <li><span class="warning">Медицинская информация</span> о сотрудниках или клиентах</li>
+                        <li><span class="warning">Финансовые документы</span> с личными данными</li>
+                    </ul>
+                    <p class="emphasis">Требуется письменное согласие субъекта ПДн (ст. 9 ФЗ-152)!</p>
+                </div>
+                
+                <h3>7 ключевых правил безопасности в соцсетях</h3>
+                
+                <div class="solution-block">
+                    <div class="security-rule">
+                        <h4><i class="fas fa-user-friends rule-icon"></i> 1. Разделяйте личное и профессиональное</h4>
+                        <ul>
+                            <li>Используйте корпоративную почту для рабочих задач</li>
+                            <li>Ограничьте дружбу с коллегами в личных соцсетях</li>
+                            <li>Создайте отдельный профессиональный профиль (LinkedIn)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-file-contract rule-icon"></i> 2. Соблюдайте корпоративную политику</h4>
+                        <ul>
+                            <li>Знайте правила упоминания компании в профилях</li>
+                            <li>Запрет на разглашение служебной информации и ПДн</li>
+                            <li>Правила общения с клиентами в соцсетях</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-lock rule-icon"></i> 3. Максимальные настройки приватности</h4>
+                        <ul>
+                            <li>Ограничьте видимость профиля только для друзей</li>
+                            <li>Отключите поиск по номеру телефона/email</li>
+                            <li>Регулярно обновляйте настройки приватности</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-eye rule-icon"></i> 4. Контролируйте публикуемую информацию</h4>
+                        <ul>
+                            <li>Никогда не публикуйте внутренние проекты и технологии</li>
+                            <li>Избегайте фото/видео с рабочего места</li>
+                            <li>Не указывайте точные должности и проекты</li>
+                            <li>Осторожно с геометками и отметками офиса</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-shield-alt rule-icon"></i> 5. Будьте скептичны и бдительны</h4>
+                        <ul>
+                            <li>Не переходите по подозрительным ссылкам</li>
+                            <li>Верифицируйте необычные запросы по телефону</li>
+                            <li>Ограничьте доступ приложений к вашему профилю</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-key rule-icon"></i> 6. Надежные пароли и MFA</h4>
+                        <ul>
+                            <li>Используйте сложные уникальные пароли</li>
+                            <li>Включите многофакторную аутентификацию</li>
+                            <li>Регулярно обновляйте пароли</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-bell rule-icon"></i> 7. Немедленная отчетность</h4>
+                        <ul>
+                            <li>Сообщайте о попытках выведать информацию</li>
+                            <li>Информируйте о подозрительных аккаунтах</li>
+                            <li>Немедленно сообщайте о взломе аккаунта</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>Роль ИБ-отдела в защите от угроз в соцсетях</h3>
+                
+                <ol class="reasons-list">
+                    <li><span class="term">Разработка политик безопасности</span>: Четкие правила использования соцсетей</li>
+                    <li><span class="term">Мониторинг открытых источников (OSINT)</span>: Поиск утечек данных и фальшивых аккаунтов</li>
+                    <li><span class="term">Обучение сотрудников</span>: Регулярные тренинги по рискам и правилам поведения</li>
+                    <li><span class="term">Реагирование на инциденты</span>: Удаление вредоносного контента и взаимодействие с правоохранительными органами</li>
+                </ol>
+                
+                <div class="digital-analogy">
+                    <p>Соцсети — мощный инструмент, но их неконтролируемое использование создает бреши в обороне компании</p>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Заключение:</h3>
+                    <p><span class="emphasis">Осознанное поведение каждого сотрудника в соцсетях — залог безопасности всей организации.</span></p>
+                    <p>Помните: информация, размещенная в соцсетях, остается там навсегда и может быть использована против вас. Прежде чем сделать пост, отметку или комментарий — подумайте о последствиях.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/baza/test10.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory9.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory11.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

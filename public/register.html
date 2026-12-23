@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_register.css">
+</head>
+<body>
+  <a href="index.html" class="back-btn">← Назад</a>
+  <div class="container">
+    <header>
+      <h1>Вход в систему</h1>
+      <p class="subtitle">Создайте новую учетную запись</p>
+    </header>
+
+    <div class="card">
+      <form id="registerForm" action="/register" method="POST">
+        <h2>Регистрация</h2>
+
+        <input type="text" name="login" id="regName" placeholder="Логин" required>
+        <input type="text" name="name" id="regName" placeholder="ФИО" required>
+        <div class="password-field">
+          <input type="password" name="password" id="regPassword" placeholder="Пароль" required>
+          <span class="toggle-pass" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <ul class="password-rules">
+          <li id="length">Минимум 8 символов</li>
+          <li id="uppercase">Хотя бы одна заглавная</li>
+          <li id="number">Хотя бы одна цифра</li>
+          <li id="special">Хотя бы один спецсимвол</li>
+        </ul>
+
+        <input type="email" name="email" id="regEmail" placeholder="Email" required>
+
+        <div class="form-actions">
+          <button type="submit" id="registerBtn" class="btn" disabled>Зарегистрироваться</button>
+        </div>
+      </form>
+
+      <div class="actions">
+        <a href="login.html" class="btn secondary">Вход</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+// показать / скрыть пароль
+function togglePassword() {
+  const pass = document.getElementById('regPassword');
+  pass.type = pass.type === 'password' ? 'text' : 'password';
+}
+
+const password = document.getElementById('regPassword');
+const registerBtn = document.getElementById('registerBtn');
+
+const rules = {
+  length: document.getElementById('length'),
+  uppercase: document.getElementById('uppercase'),
+  number: document.getElementById('number'),
+  special: document.getElementById('special')
+};
+
+// --- Проверка пароля ---
+function validatePassword() {
+  const val = password.value;
+
+  const validLength = val.length >= 8;
+  const validUpper = /[A-ZА-Я]/.test(val);
+  const validNumber = /\d/.test(val);
+  const validSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(val);
+
+  rules.length.classList.toggle('valid', validLength);
+  rules.uppercase.classList.toggle('valid', validUpper);
+  rules.number.classList.toggle('valid', validNumber);
+  rules.special.classList.toggle('valid', validSpecial);
+
+  registerBtn.disabled = !(validLength && validUpper && validNumber && validSpecial);
+}
+
+password.addEventListener('input', validatePassword);
+
+// --- Сохранение пользователя в localStorage и переход ---
+/*document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (registerBtn.disabled) return;
+
+    const userData = {
+        name: document.getElementById("regName").value.trim(),
+        password: password.value.trim(),
+        email: document.getElementById("regEmail").value.trim(),
+        loggedIn: true
+    };
+
+    localStorage.setItem("user", JSON.stringify(userData));
+
+    window.location.href = "index.html";
+});
+*/
+</script>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 7: Deepfake угрозы</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Убираем маркеры у всех списков */
+        ul, ol {
+            list-style-type: none !important;
+        }
+        
+        /* Явно задаем цифры для нумерованных списков */
+        ol {
+            list-style-type: decimal !important;
+            padding-left: 30px !important;
+        }
+        
+        .warning-icon {
+            color: #ff5555;
+            margin-right: 8px;
+        }
+        .rule-icon {
+            color: #00ff88;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        .security-rule {
+            background: rgba(0, 234, 255, 0.1);
+            border: 1px solid rgba(0, 234, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .security-rule h4 {
+            color: #00eaff;
+            margin-top: 0;
+        }
+        .ai-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            vertical-align: middle;
+            color: #ae81ff;
+        }
+        
+        /* Дополнительные отступы для компенсации отсутствия маркеров */
+        .reasons-list li,
+        .attack-list li,
+        .scenario-block li,
+        .reflection-block li,
+        .security-rule li {
+            padding-left: 10px;
+        }
+        
+        /* Специальные стили для нумерованного списка */
+        .reasons-list {
+            counter-reset: item;
+            padding-left: 30px;
+        }
+        .reasons-list li {
+            display: block;
+            margin-bottom: 15px;
+        }
+        .reasons-list li:before {
+            content: counter(item);
+            counter-increment: item;
+            font-weight: bold;
+            color: #00eaff;
+            margin-right: 10px;
+        }
+        
+        /* Новые стили для визуализации */
+        .threat-card {
+            background: rgba(255, 85, 85, 0.1);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .deepfake-example {
+            background: rgba(174, 129, 255, 0.15);
+            border-left: 4px solid #ae81ff;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            font-family: monospace;
+        }
+        
+        .regulation-highlight {
+            background: rgba(0, 234, 255, 0.15);
+            border: 1px dashed #00eaff;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .detection-tip {
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid #00ff88;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .glitch-effect {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-effect::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 2px;
+            text-shadow: -1px 0 red;
+            top: 0;
+            color: white;
+            background: rgba(22, 26, 31, 0.95);
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0);
+            animation: noise-anim 2s infinite linear alternate-reverse;
+        }
+        
+        .glitch-effect::before {
+            content: attr(data-text);
+            position: absolute;
+            left: -2px;
+            text-shadow: 1px 0 blue;
+            top: 0;
+            color: white;
+            background: rgba(22, 26, 31, 0.95);
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0);
+            animation: noise-anim 3s infinite linear alternate-reverse;
+        }
+        
+        @keyframes noise-anim {
+            0% { clip: rect(61px, 9999px, 119px, 0); }
+            5% { clip: rect(33px, 9999px, 14px, 0); }
+            10% { clip: rect(121px, 9999px, 115px, 0); }
+            15% { clip: rect(144px, 9999px, 9px, 0); }
+            20% { clip: rect(65px, 9999px, 53px, 0); }
+            25% { clip: rect(8px, 9999px, 103px, 0); }
+            30% { clip: rect(95px, 9999px, 130px, 0); }
+            35% { clip: rect(92px, 9999px, 91px, 0); }
+            40% { clip: rect(33px, 9999px, 54px, 0); }
+            45% { clip: rect(61px, 9999px, 58px, 0); }
+            50% { clip: rect(121px, 9999px, 144px, 0); }
+            55% { clip: rect(6px, 9999px, 67px, 0); }
+            60% { clip: rect(48px, 9999px, 128px, 0); }
+            65% { clip: rect(133px, 9999px, 45px, 0); }
+            70% { clip: rect(32px, 9999px, 19px, 0); }
+            75% { clip: rect(85px, 9999px, 10px, 0); }
+            80% { clip: rect(2px, 9999px, 76px, 0); }
+            85% { clip: rect(76px, 9999px, 133px, 0); }
+            90% { clip: rect(111px, 9999px, 99px, 0); }
+            95% { clip: rect(101px, 9999px, 52px, 0); }
+            100% { clip: rect(97px, 9999px, 84px, 0); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2><span class="glitch-effect" data-text="Deepfake">Deepfake</span> угрозы</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Deepfake: Когда реальность становится подделкой</h3>
+                    <p>Как ИИ создает фальшивые миры и почему это опасно</p>
+                </div>
+                
+                <p><i class="fas fa-robot ai-icon"></i> <span class="term">Deepfake</span> (от "deep learning" + "fake") — это синтетический медиаконтент, созданный с помощью искусственного интеллекта. Технология позволяет с высокой точностью подменять лица, голоса и манеру речи реальных людей, создавая убедительные подделки.</p>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-exclamation-triangle warning-icon"></i> Основные угрозы Deepfake:</h4>
+                    <ul>
+                        <li><span class="warning">Финансовое мошенничество</span>: Поддельные звонки руководителей с приказами о срочных переводах</li>
+                        <li><span class="warning">Репутационный ущерб</span>: Компрометирующие фальшивые видео публичных лиц</li>
+                        <li><span class="warning">Дезинформация</span>: Фальшивые заявления политиков и бизнес-лидеров</li>
+                        <li><span class="warning">Целевые атаки</span>: Фальшивые указания "руководства" сотрудникам</li>
+                        <li><span class="warning">Нарушение прав личности</span>: Несанкционированное использование образа человека</li>
+                    </ul>
+                </div>
+                
+                <h3>Как создаются Deepfake?</h3>
+                
+                <div class="solution-block">
+                    <div class="security-rule">
+                        <h4><i class="fas fa-video rule-icon"></i> Видео Deepfake</h4>
+                        <ul>
+                            <li>Используются ИИ-алгоритмы (GANs)</li>
+                            <li>Анализируются тысячи изображений и видео целевого человека</li>
+                            <li>Лицо и мимика "накладываются" на тело другого актера</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-microphone-alt rule-icon"></i> Аудио Deepfake</h4>
+                        <ul>
+                            <li>ИИ обучается на образцах голоса человека</li>
+                            <li>Имитируется тембр, интонации и акцент</li>
+                            <li>Современные алгоритмы работают всего с несколькими секундами записи</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="deepfake-example">
+                    <h4><i class="fas fa-money-bill-wave warning-icon"></i> Реальный случай мошенничества (2019):</h4>
+                    <p>Генеральный директор британской компании перевел <span class="warning">$243,000</span> после звонка, где он "узнал" голос своего начальника. Голос был подделан с помощью ИИ.</p>
+                </div>
+                
+                <h3>Нормативный контекст в РФ</h3>
+                
+                <div class="regulation-highlight">
+                    <ul>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">ФЗ-152 "О персональных данных"</span>: Биометрические ПДн (лицо, голос) требуют письменного согласия</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">ФЗ-149 "Об информации"</span>: Требует маркировки и удаления дипфейк-контента</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">КоАП РФ (ст. 13.11)</span>: Штрафы за нарушение обработки ПДн</li>
+                        <li><i class="fas fa-file-contract"></i> <span class="term">УК РФ</span>: Клевета, мошенничество, незаконное получение коммерческой тайны</li>
+                    </ul>
+                </div>
+                
+                <h3>Как защититься от Deepfake?</h3>
+                
+                <div class="solution-block">
+                    <div class="security-rule">
+                        <h4><i class="fas fa-search rule-icon"></i> 1. Критическое восприятие информации</h4>
+                        <div class="detection-tip">
+                            <p><i class="fas fa-video"></i> <span class="term">Видео-артефакты</span>: Неестественные движения губ, размытые края лица, странное моргание</p>
+                            <p><i class="fas fa-microphone"></i> <span class="term">Аудио-артефакты</span>: Неестественные интонации, роботизированные паузы, отсутствие фоновых шумов</p>
+                        </div>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-check-double rule-icon"></i> 2. Верификация источника</h4>
+                        <ul>
+                            <li>Всегда перепроверяйте неожиданные запросы</li>
+                            <li>Используйте второй независимый канал связи</li>
+                            <li>Фраза: "Перезвоню вам на официальный номер для подтверждения"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-shield-alt rule-icon"></i> 3. Защита биометрических данных</h4>
+                        <ul>
+                            <li>Ограничьте публикацию фото/видео/аудио в открытом доступе</li>
+                            <li>Осторожно относитесь к приложениям с "забавными" фильтрами</li>
+                            <li>Используйте настройки приватности в соцсетях</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-microchip rule-icon"></i> 4. Технические решения</h4>
+                        <ul>
+                            <li>Детекторы дипфейков (развивающаяся область)</li>
+                            <li>Цифровые водяные знаки для легитимного контента</li>
+                            <li>Системы аутентификации с несколькими факторами</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-graduation-cap rule-icon"></i> 5. Обучение и осведомленность</h4>
+                        <ul>
+                            <li>Регулярное обучение сотрудников угрозам дипфейков</li>
+                            <li>Четкие процедуры для подтверждения финансовых транзакций</li>
+                            <li>План реагирования на инциденты с дипфейками</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Ключевой принцип защиты:</h3>
+                    <p><span class="emphasis">"Доверяй, но перепроверяй" — главное правило в эпоху Deepfake.</span></p>
+                    <p>Никогда не выполняйте срочные запросы на перевод средств или передачу конфиденциальной информации без дополнительной верификации через независимый канал связи.</p>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Deepfake — это цифровой хамелеон, который может принять облик любого человека. Ваша бдительность — единственный надежный детектор.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/baza/test7.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory6.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory8.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Зависимости
+node_modules/
+
+# Пользовательские загрузки
+uploads/
+
+# Старые версии и архивы
+old version/
+*.zip
+*.tar.gz
+
+# Логи и окружение
+*.log
+.env
+.env.*
+
+# Системное
+.DS_Store
+Thumbs.db

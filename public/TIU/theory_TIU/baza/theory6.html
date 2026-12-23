@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 6: Обработка персональных данных</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Специальные стили для данной лекции */
+        .legal-icon {
+            color: #ae81ff;
+            margin-right: 8px;
+        }
+        .principle-card {
+            background: rgba(174, 129, 255, 0.12);
+            border: 1px solid rgba(174, 129, 255, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .principle-card h4 {
+            color: #ae81ff;
+            margin-top: 0;
+        }
+        .responsibility-block {
+            background: rgba(0, 234, 255, 0.15);
+            border: 2px solid #00eaff;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .penalty-card {
+            background: rgba(255, 85, 85, 0.15);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .definition-block {
+            background: rgba(0, 234, 255, 0.1);
+            border-left: 4px solid #00eaff;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 6: Обработка персональных данных (ФЗ-152)</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>ФЗ-152: Основа защиты личной информации</h3>
+                    <p>Как закон регулирует обработку ПДн и почему это касается каждого</p>
+                </div>
+                
+                <p><i class="fas fa-balance-scale legal-icon"></i> Обработка персональных данных (ПДн) — любая информация, относящаяся к прямо или косвенно определенному физическому лицу — строго регулируется в Российской Федерации. <span class="term">Федеральный закон № 152-ФЗ "О персональных данных"</span> является основополагающим документом, устанавливающим требования к их сбору, хранению, использованию, передаче и защите.</p>
+                
+                <div class="penalty-card">
+                    <h4><i class="fas fa-exclamation-triangle warning-icon"></i> Риски несоблюдения ФЗ-152:</h4>
+                    <ul>
+                        <li><i class="fas fa-user-shield"></i> Ущерб репутации и потеря доверия клиентов</li>
+                        <li><i class="fas fa-ruble-sign"></i> Крупные штрафы Роскомнадзора (до 6 млн. рублей для юрлиц по ст. 13.11 КоАП РФ)</li>
+                        <li><i class="fas fa-gavel"></i> Уголовная ответственность (ст. 137 УК РФ)</li>
+                        <li><i class="fas fa-chart-line-down"></i> Потеря деловой репутации</li>
+                    </ul>
+                    <p class="emphasis">Для ИБ-специалистов понимание и обеспечение соответствия ФЗ-152 — прямая профессиональная обязанность.</p>
+                </div>
+                
+                <h3>Ключевые понятия ФЗ-152 (ст. 3)</h3>
+                
+                <div class="definition-block">
+                    <h4><i class="fas fa-user-circle legal-icon"></i> Персональные данные (ПДн):</h4>
+                    <p>Любая информация, относящаяся к прямо или косвенно определенному или определяемому физическому лицу (субъекту ПДн).</p>
+                    <p class="term">Примеры:</p>
+                    <ul>
+                        <li><i class="fas fa-id-card"></i> ФИО, паспортные данные, ИНН, СНИЛС</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Адрес, телефон, email</li>
+                        <li><i class="fas fa-fingerprint"></i> Биометрия, фото/видео</li>
+                        <li><i class="fas fa-shopping-cart"></i> История покупок, здоровье, зарплата</li>
+                    </ul>
+                </div>
+                
+                <div class="definition-block">
+                    <h4><i class="fas fa-building legal-icon"></i> Оператор:</h4>
+                    <p>Государственный орган, муниципальный орган, юридическое или физическое лицо, самостоятельно или совместно с другими лицами организующие и (или) осуществляющие обработку ПДн, а также определяющие цели обработки ПДн.</p>
+                    <p class="term">Пример:</p>
+                    <p>Ваша компания, если она обрабатывает данные сотрудников, клиентов или контрагентов.</p>
+                </div>
+                
+                <div class="definition-block">
+                    <h4><i class="fas fa-cogs legal-icon"></i> Обработка ПДн:</h4>
+                    <p>Любое действие (операция) или совокупность действий (операций), совершаемых с ПДн с использованием средств автоматизации или без них.</p>
+                    <p class="term">Включает:</p>
+                    <p>Сбор, запись, систематизацию, накопление, хранение, уточнение, использование, передачу, обезличивание, блокирование, удаление, уничтожение ПДн.</p>
+                </div>
+                
+                <div class="definition-block">
+                    <h4><i class="fas fa-user legal-icon"></i> Субъект ПДн:</h4>
+                    <p>Физическое лицо, к которому относятся ПДн (клиент, сотрудник, посетитель сайта и т.д.).</p>
+                </div>
+                
+                <h3>Основные принципы обработки ПДн (ст. 5 ФЗ-152)</h3>
+                
+                <div class="principle-card">
+                    <h4><i class="fas fa-scale-balanced legal-icon"></i> 1. Законность и справедливость</h4>
+                    <p>Обработка должна осуществляться на законных основаниях с уважением прав субъектов ПДн.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4><i class="fas fa-bullseye legal-icon"></i> 2. Ограничение цели обработки</h4>
+                    <p>ПДн собираются для заранее определенных и законных целей. Не допускается обработка, несовместимая с первоначальными целями сбора.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4><i class="fas fa-ruler-combined legal-icon"></i> 3. Соответствие объема и характера целям обработки</h4>
+                    <p>Нельзя собирать избыточные ПДн - только необходимые для заявленных целей.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4><i class="fas fa-rotate legal-icon"></i> 4. Достоверность и актуальность</h4>
+                    <p>Оператор обязан принимать меры по уточнению или удалению неполных или неактуальных ПДн.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4><i class="fas fa-hourglass-half legal-icon"></i> 5. Ограничение хранения</h4>
+                    <p>Хранение в форме, позволяющей определить субъекта ПДн не дольше, чем этого требуют цели обработки.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4><i class="fas fa-lock legal-icon"></i> 6. Конфиденциальность</h4>
+                    <p>Обязательство оператора не раскрывать ПДн третьим лицам без согласия субъекта (кроме установленных законом случаев).</p>
+                </div>
+                
+                <h3>Обязанности оператора (Ключевые требования к защите - ст. 19 ФЗ-152)</h3>
+                
+                <div class="reasons-list">
+                    <li><span class="term">Определение перечня ПДн и целей их обработки</span>: Четкое документирование всех видов обрабатываемых данных.</li>
+                    <li><span class="term">Получение согласия субъекта ПДн</span>: В предусмотренной законом форме, за исключением случаев, когда согласие не требуется по закону.</li>
+                    <li><span class="term">Публикация политики обработки ПДн</span>: Обеспечение неограниченного доступа к документу, определяющему политику оператора.</li>
+                    <li><span class="term">Назначение ответственного лица</span>: Приказом назначается лицо, ответственное за организацию обработки ПДн.</li>
+                    <li class="pulse"><span class="emphasis">Принятие мер защиты ПДн</span>: Организационных и технических мер для защиты от неправомерного доступа.</li>
+                </div>
+                
+                <div class="solution-block">
+                    <h3><i class="fas fa-shield-alt"></i> Меры защиты ПДн (Ядро работы ИБ-специалиста)</h3>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-users-cog rule-icon"></i> Организационные меры:</h4>
+                        <ul>
+                            <li>Разработка локальных актов (Положение об обработке ПДн, инструкции, регламенты)</li>
+                            <li>Обучение сотрудников</li>
+                            <li>Проведение внутренних аудитов</li>
+                            <li>Заключение поручений на обработку с контрагентами</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-microchip rule-icon"></i> Технические меры:</h4>
+                        <ul>
+                            <li>СЗИ (антивирусы, DLP, межсетевые экраны)</li>
+                            <li>Шифрование данных</li>
+                            <li>Разграничение прав доступа</li>
+                            <li>Резервное копирование</li>
+                            <li>Журналирование действий</li>
+                            <li>Средства обнаружения и предотвращения вторжений (IDS/IPS)</li>
+                            <li>Обеспечение физической безопасности носителей и помещений</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-rule">
+                        <h4><i class="fas fa-file-contract rule-icon"></i> Правовые меры:</h4>
+                        <ul>
+                            <li>Согласование обработки с Роскомнадзором (если требуется)</li>
+                            <li>Заключение необходимых договоров с субъектами и обработчиками</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="regulation-highlight">
+                    <h3><i class="fas fa-tasks"></i> Дополнительные обязанности оператора:</h3>
+                    <ul>
+                        <li><i class="fas fa-bell"></i> Оценка вреда субъектам ПДн в случае нарушения безопасности</li>
+                        <li><i class="fas fa-exclamation-circle"></i> Уведомление Роскомнадзора об инцидентах с ПДн в течение 72 часов (если инцидент может причинить вред субъектам)</li>
+                        <li><i class="fas fa-user-check"></i> Обеспечение прав субъекта ПДн: доступ к своим данным, их уточнение, блокирование, уничтожение, отзыв согласия</li>
+                    </ul>
+                </div>
+                
+                <div class="responsibility-block">
+                    <h3><i class="fas fa-user-secret"></i> Роль ИБ-специалиста</h3>
+                    <p>Обеспечить выполнение требований ст.19 ФЗ-152 путем внедрения и поддержки необходимых организационных и технических мер защиты, соответствующих уровню защищенности ПДн (устанавливается постановлением Правительства РФ № 1119 от 01.11.2012).</p>
+                    <p class="emphasis">Включает оценку угроз (модель угроз), выбор СЗИ, аттестацию/сертификацию, реагирование на инциденты с ПДн.</p>
+                </div>
+                
+                <div class="scenario-block">
+                    <h4><i class="fas fa-exclamation-triangle warning-icon"></i> Пример нарушения:</h4>
+                    <p>Крупная торговая сеть получила штраф от Роскомнадзора за сбор биометрических данных (фото покупателей для "умных" тележек) без надлежащего информирования и получения явного письменного согласия субъектов ПДн, что является грубым нарушением принципов ФЗ-152.</p>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Заключение</h3>
+                    <p><span class="emphasis">Соблюдение ФЗ-152 — не просто юридическая формальность, а основа доверия и безопасности в цифровой среде.</span></p>
+                    <p>ИБ-специалист играет ключевую роль в построении и поддержке системы защиты ПДн в организации.</p>
+                    <p class="term">Ваша компетентность = защита персональных данных = безопасность компании</p>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Обработка ПДн без соблюдения ФЗ-152 — это как строительство здания без фундамента: рано или поздно оно рухнет</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="test-card">
+                <p>Закрепите изученный материал, пройдя практический тест</p>
+                <a href="../../test/baza/test6.html" class="test-button">Пройти тест</a>
+            </div>
+        </section>
+        <div class="lecture-nav">
+            <a href="theory5.html" class="nav-button prev-button">← Предыдущая лекция</a>
+            <a href="theory7.html" class="nav-button next-button">Следующая лекция →</a>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 1: Безопасность электронной почты и веб-браузинга | Основы кибербезопасности</title>
+    <link rel="stylesheet" href="style_theory_lec.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Специальные стили для данной лекции */
+        .email-icon {
+            color: #00eaff;
+            margin-right: 8px;
+        }
+        .threat-card {
+            background: rgba(255, 85, 85, 0.15);
+            border: 1px solid rgba(255, 85, 85, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            position: relative;
+        }
+        .threat-card::before {
+            content: "⚠";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #ff5555;
+            color: #161a1f;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .rule-card {
+            background: rgba(0, 255, 136, 0.12);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .rule-card h4 {
+            color: #00ff88;
+            margin-top: 0;
+        }
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .sign-item {
+            background: rgba(255, 85, 85, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        .sign-item i {
+            color: #ff5555;
+        }
+        .phishing-visual {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .email-example {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid;
+        }
+        .legit-email {
+            background: rgba(0, 234, 255, 0.1);
+            border-color: rgba(0, 234, 255, 0.3);
+        }
+        .phishing-email {
+            background: rgba(255, 85, 85, 0.1);
+            border-color: rgba(255, 85, 85, 0.3);
+        }
+        .email-header {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .email-subject {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #d3f9f8;
+        }
+        .email-content {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .email-link {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .legit-email .email-link {
+            background: rgba(0, 234, 255, 0.2);
+            color: #00eaff;
+        }
+        .phishing-email .email-link {
+            background: rgba(255, 85, 85, 0.2);
+            color: #ff5555;
+        }
+        .warning-sign {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            color: #ff5555;
+            font-size: 0.9rem;
+        }
+        .security-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00eaff, #ae81ff);
+            color: #161a1f;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navigation">
+        <ul>
+            <li><a href="../../index.html"><i class="icon-home"></i>Главная</a></li>
+            <li><a href="../theory0.html"><i class="icon-book"></i>Теория</a></li>
+            <li><a href="../../test/test0.html"><i class="icon-test"></i>Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        <section class="theory-section">
+            <div class="section-header">
+                <h2>Урок 1: Безопасность электронной почты и веб-браузинга</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="section-content">
+                <div class="intro-block">
+                    <h3>Электронная почта и веб-браузинг: Защита на передовой</h3>
+                    <p>Ключевые инструменты работы и основные векторы атак на организацию</p>
+                </div>
+                
+                <p><i class="fas fa-envelope email-icon"></i> Электронная почта и веб-браузинг – ключевые инструменты работы, но и основные векторы атак на организацию. Понимание рисков и соблюдение правил безопасности критически важны для защиты конфиденциальной информации, включая персональные данные (ПДн), регламентированные <span class="term">Федеральным законом № 152-ФЗ "О персональных данных"</span>, и коммерческую тайну.</p>
+                
+                <h3>Основные угрозы</h3>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-fish"></i> 1. Фишинг</h4>
+                    <p>Мошеннические письма, маскирующиеся под легитимные (от коллег, банков, госорганов, поставщиков). Цель – выманить учетные данные, финансовую информацию или заставить запустить вредоносное ПО.</p>
+                    
+                    <div class="scenario-block">
+                        <p><i class="fas fa-exclamation-circle"></i> Пример: В 2017 году масштабная фишинговая атака на сотрудников "РЖД" привела к компрометации учетных записей и доступу к внутренним системам. Письма выглядели как служебные уведомления.</p>
+                    </div>
+                    
+                    <h4>Признаки фишинга:</h4>
+                    <div class="signs-grid">
+                        <div class="sign-item"><i class="fas fa-exclamation-triangle"></i> Срочность ("Срочно обновите пароль!")</div>
+                        <div class="sign-item"><i class="fas fa-exclamation-triangle"></i> Угрозы ("Ваш аккаунт будет заблокирован!")</div>
+                        <div class="sign-item"><i class="fas fa-user-times"></i> Незнакомые отправители</div>
+                        <div class="sign-item"><i class="fas fa-globe"></i> Странные адреса (support@bank-sber.ru.com)</div>
+                        <div class="sign-item"><i class="fas fa-font"></i> Грамматические ошибки</div>
+                        <div class="sign-item"><i class="fas fa-paperclip"></i> Подозрительные вложения</div>
+                        <div class="sign-item"><i class="fas fa-link"></i> Подозрительные ссылки</div>
+                    </div>
+                </div>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-virus"></i> 2. Вредоносное ПО (Malware)</h4>
+                    <p>Вирусы, трояны, вымогатели (Ransomware). Распространяются через вложения (документы, архивы, исполняемые файлы) или зараженные веб-сайты.</p>
+                    
+                    <div class="scenario-block">
+                        <p><i class="fas fa-exclamation-circle"></i> Пример: Атака вымогателя WannaCry (2017) распространялась, в том числе, через фишинговые письма с вредоносными вложениями, парализовав работу многих организаций по всему миру.</p>
+                    </div>
+                </div>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-user-secret"></i> 3. Угон сессий / Кража учетных данных</h4>
+                    <p>Перехват данных для входа в системы через незащищенные соединения или скомпрометированные устройства.</p>
+                </div>
+                
+                <div class="threat-card">
+                    <h4><i class="fas fa-cloud-download-alt"></i> 4. Утечка данных</h4>
+                    <p>Непреднамеренная отправка конфиденциальной информации не тому адресату или размещение ее на небезопасных ресурсах. <span class="warning">Нарушает требования 152-ФЗ и локальных политик обработки ПДн.</span></p>
+                </div>
+                
+                <h3>Визуализация фишинга</h3>
+                
+                <div class="phishing-visual">
+                    <div class="email-example legit-email">
+                        <div class="email-header">
+                            <div><strong>От:</strong> Служба безопасности &lt;security@company.com&gt;</div>
+                            <div>Сегодня, 10:30</div>
+                        </div>
+                        <div class="email-subject">Обновление политики безопасности</div>
+                        <div class="email-content">
+                            <p>Уважаемые сотрудники,</p>
+                            <p>В связи с обновлением политики безопасности компании, просим вас ознакомиться с новыми правилами работы с электронной почтой.</p>
+                            <p>Документ доступен на нашем внутреннем портале в разделе "Безопасность".</p>
+                        </div>
+                        <a href="#" class="email-link">Перейти на внутренний портал</a>
+                    </div>
+                    
+                    <div class="email-example phishing-email">
+                        <div class="email-header">
+                            <div><strong>От:</strong> Служба безопаности &lt;security@company-support.ru&gt;</div>
+                            <div>Сегодня, 10:31</div>
+                        </div>
+                        <div class="email-subject">СРОЧНО: Ваш аккаунт будет заблокирован!</div>
+                        <div class="email-content">
+                            <p>Уважаемый пользователь,</p>
+                            <p>Ваша учетная запись будет заблокирована в течение 24 часов из-за нарушений политики безопасности.</p>
+                            <p>Для предотвращения блокировки немедленно обновите ваши данные по ссылке ниже:</p>
+                        </div>
+                        <a href="#" class="email-link">Обновить данные сейчас</a>
+                        <div class="warning-sign">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Подозрительный адрес отправителя</span>
+                        </div>
+                        <div class="warning-sign">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Срочность и угрозы</span>
+                        </div>
+                        <div class="warning-sign">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Ошибка в слове "безопасности"</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Ключевые правила безопасности</h3>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-envelope rule-icon"></i> 1. Внимательность к отправителю</h4>
+                    <p>Всегда проверяйте точный адрес электронной почты отправителя, а не только имя.</p>
+                    <ul>
+                        <li><i class="fas fa-ban"></i> Остерегайтесь писем от незнакомцев</li>
+                        <li><i class="fas fa-globe"></i> Проверяйте домен отправителя</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Обращайте внимание на необычные адреса</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-link rule-icon"></i> 2. Осторожность с вложениями и ссылками</h4>
+                    <ul>
+                        <li><i class="fas fa-ban"></i> НИКОГДА не открывайте вложения и не переходите по ссылкам в неожиданных или подозрительных письмах</li>
+                        <li><i class="fas fa-mouse-pointer"></i> Перед переходом по ссылке наведите на нее курсор</li>
+                        <li><i class="fas fa-check-circle"></i> Проверяйте реальный URL</li>
+                        <li><i class="fas fa-cloud-download-alt"></i> Загружайте файлы только из доверенных источников</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-lock rule-icon"></i> 3. Проверка HTTPS</h4>
+                    <p>При вводе любых учетных данных или работе с конфиденциальной информацией убедитесь, что адрес сайта начинается с <span class="term">https://</span> и в адресной строке браузера есть значок замка.</p>
+                    <div class="security-badge">Соответствует ГОСТ Р 56546-2015 / ISO/IEC 27001:2013</div>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-comment-slash rule-icon"></i> 4. Ограничение раскрытия информации</h4>
+                    <ul>
+                        <li><i class="fas fa-ban"></i> Не публикуйте служебную или личную конфиденциальную информацию в открытом доступе</li>
+                        <li><i class="fas fa-users"></i> Избегайте публикации структуры компании</li>
+                        <li><i class="fas fa-project-diagram"></i> Не раскрывайте внутренние проекты</li>
+                        <li><i class="fas fa-shield-alt"></i> Это может быть использовано для таргетированных атак (Spear Phishing)</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-file-contract rule-icon"></i> 5. Соблюдение политик</h4>
+                    <p>Неукоснительно соблюдайте корпоративные политики информационной безопасности, регламенты использования интернета и электронной почты, политики обработки ПДн.</p>
+                    <div class="regulation-highlight">
+                        <p><i class="fas fa-gavel"></i> Основано на требованиях:</p>
+                        <ul>
+                            <li><i class="fas fa-file-contract"></i> ФЗ-152 "О персональных данных"</li>
+                            <li><i class="fas fa-file-contract"></i> ФЗ-187 "О безопасности КИИ"</li>
+                            <li><i class="fas fa-file-contract"></i> ГОСТы и внутренние стандарты</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-user-shield rule-icon"></i> 6. Принцип минимальных привилегий</h4>
+                    <p>Работайте в сети интернет и с почтой под учетной записью с минимально необходимыми для выполнения задач правами.</p>
+                    <ul>
+                        <li><i class="fas fa-user"></i> Используйте обычные учетные записи для повседневных задач</li>
+                        <li><i class="fas fa-user-cog"></i> Административные права - только когда это абсолютно необходимо</li>
+                    </ul>
+                </div>
+                
+                <div class="rule-card">
+                    <h4><i class="fas fa-bell rule-icon"></i> 7. Немедленная отчётность</h4>
+                    <p>При любых подозрительных событиях немедленно сообщайте в ИБ-отдел или службу поддержки:</p>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Подозрительные письма</li>
+                        <li><i class="fas fa-fish"></i> Попытки фишинга</li>
+                        <li><i class="fas fa-globe"></i> Сомнительные сайты</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Необычное поведение системы</li>
+                    </ul>
+                </div>
+                
+                <div class="reflection-block">
+                    <h3>Важно помнить</h3>
+                    <p>Безопасность в сети начинается с осознанных действий каждого пользователя. Фильтрация почты и веб-трафика на корпоративном уровне – важная мера, но не отменяет личной бдительности.</p>
+                    <p class="term">Ваша внимательность - ключ к защите корпоративных данных</p>
+                </div>
+                
+                <div class="digital-analogy">
+                    <p>Открытие фишингового письма - как впустить грабителя в дом через парадную дверь</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="test-section">
+            <div class="section-header">
+                <h2>Проверьте свои знания</h2>
+                <div class="decorative-line"></div>
+            </div>
+            <section>
+                <div class="test-card">
+                    <p>Закрепите изученный материал, пройдя практический тест</p>
+                    <a href="../../test/baza/test1.html" class="test-button">Пройти тест</a>
+                </div>
+            </section>
+            <div class="lecture-nav">
+                <a href="theory1.1.html" class="nav-button prev-button">← Предыдущая лекция</a>
+                <a href="theory2.html" class="nav-button next-button">Следующая лекция →</a>
+            </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

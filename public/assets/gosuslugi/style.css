@@ -1,0 +1,148 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%; /* важно! чтобы градиент растягивался на всю высоту */
+  font-family: sans-serif;
+  background: linear-gradient(to bottom, #0f59d1, #73a9ff);
+  color: white;
+}
+body {
+  /* чтобы контент растягивался по высоте */
+  flex-grow: 1;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  color: black;
+  padding: 10px 20px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.logo {
+  color: rgb(38, 0, 255);
+}
+.red {
+  color: red;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.menu li {
+  cursor: pointer;
+}
+
+.login {
+  background: #eee;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.top-bar {
+  background: #1a64d1;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.categories {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+}
+
+.categories li {
+  cursor: pointer;
+}
+
+.search-block {
+  padding: 20px;
+  text-align: center;
+}
+
+.search-block input {
+  padding: 10px;
+  width: 40%;
+  border-radius: 5px;
+  border: none;
+}
+
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.form-box {
+  background: rgba(255, 255, 255, 0.15); /* Полупрозрачный блок */
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px); /* Стеклянный эффект */
+  color: white;
+}
+
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.form-box label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+.form-box input,
+.form-box textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  background-color: #0c3dcf;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.form-box button:hover {
+  background-color: #092f9c;
+}
+
+
+.logo1 {
+  font-weight: bold;
+  font-size: 40px;
+  margin-left: 100px;
+}
+
+.logo1 {
+  color: rgb(38, 0, 255);
+}
+.red1 {
+  color: red;
+}
